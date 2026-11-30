@@ -44,13 +44,15 @@ void MonitoredNode::changeStateReconnect(std::unique_ptr<IConnection> conn,
 
 
 void MonitoredNode::changeStateSession(std::unique_ptr<IConnection> conn, 
-		std::shared_ptr<IStateContext> ctx, UserAuth userAuth) {
+		std::shared_ptr<IStateContext> ctx, SessionConfig sessConf) {
 
 	oldConn = std::move(connection);
 	auto session = 
-		std::make_shared<Session>(std::move(conn), ctx, userAuth, timer);
+		std::make_shared<Session>(std::move(conn), ctx, sessConf.authData, timer);
 
-	registry->addSession(session->getId(), userAuth);
+	this->subscribedTopic = sessConf.topic;
+
+	registry->addSession(session->getId(), sessConf);
 	connection = std::move(session);
 }
 
@@ -81,6 +83,11 @@ bool MonitoredNode::isConsumer() const {
 
 	return(false);
 }
+
+std::string MonitoredNode::getTopic() const {
+	return(subscribedTopic);
+}
+
 
 int MonitoredNode::getDescriptor() const {
 	return(connection->getDescriptor());

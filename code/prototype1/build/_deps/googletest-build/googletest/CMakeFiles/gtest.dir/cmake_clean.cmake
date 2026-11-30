@@ -1,5 +1,5 @@
 file(REMOVE_RECURSE
-  "../../../bin/libgtest.pdb"
+  "../../../bin/libgtestpdb_debug_postfix-NOTFOUND.pdb"
   "../../../lib/.1.12.1"
   "../../../lib/libgtest.so"
   "../../../lib/libgtest.so.1.12.1"

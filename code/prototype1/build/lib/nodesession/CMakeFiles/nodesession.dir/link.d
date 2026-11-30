@@ -11,6 +11,7 @@ libnodesession.so: \
   CMakeFiles/nodesession.dir/src/TerminatedState.cpp.o \
   CMakeFiles/nodesession.dir/src/SessionClient.cpp.o \
   CMakeFiles/nodesession.dir/src/TimerQueue.cpp.o \
+  CMakeFiles/nodesession.dir/src/DatabaseAccessor.cpp.o \
   ../decorator/libdecorator.so \
   ../SQLiteCpp/libSQLiteCpp.so.1 \
   ../networking/libnetworking.so \
@@ -65,6 +66,8 @@ CMakeFiles/nodesession.dir/src/TerminatedState.cpp.o:
 CMakeFiles/nodesession.dir/src/SessionClient.cpp.o:
 
 CMakeFiles/nodesession.dir/src/TimerQueue.cpp.o:
+
+CMakeFiles/nodesession.dir/src/DatabaseAccessor.cpp.o:
 
 ../decorator/libdecorator.so:
 

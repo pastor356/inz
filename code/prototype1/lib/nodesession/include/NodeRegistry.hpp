@@ -6,12 +6,14 @@
 
 
 class NodeRegistry {
-	std::unordered_map<uint16_t, UserAuth> registry;
-	std::mutex mut;
-public: 
-	bool isEmpty(UserAuth const& auth) const;
+    std::unordered_map<uint16_t, SessionConfig> registry;
+    mutable std::mutex mut;
 
-	UserAuth findSession(const uint16_t sessionId);
-	UserAuth removeSession(const uint16_t sessionId);
-	void addSession(const uint16_t sessionId, UserAuth const& user);
+public:
+    bool isEmpty(SessionConfig const& config) const;
+
+    SessionConfig findSession(const uint16_t sessionId) const;
+    SessionConfig removeSession(const uint16_t sessionId);
+    void addSession(const uint16_t sessionId, SessionConfig const& config);
 };
+

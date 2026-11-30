@@ -8,9 +8,6 @@ tests: \
   CMakeFiles/tests.dir/utest/test_network.cpp.o \
   CMakeFiles/tests.dir/utest/first_mock.cpp.o \
   CMakeFiles/tests.dir/utest/QosMockTest.cpp.o \
-  CMakeFiles/tests.dir/utest/session_test.cpp.o \
-  CMakeFiles/tests.dir/utest/integrationQosSessionTest.cpp.o \
-  CMakeFiles/tests.dir/utest/reactor_test.cpp.o \
   ../lib/reactor/libreactor.so \
   ../lib/libgtest_main.so.1.12.1 \
   ../lib/libgmock.so.1.12.1 \
@@ -67,12 +64,6 @@ CMakeFiles/tests.dir/utest/test_network.cpp.o:
 CMakeFiles/tests.dir/utest/first_mock.cpp.o:
 
 CMakeFiles/tests.dir/utest/QosMockTest.cpp.o:
-
-CMakeFiles/tests.dir/utest/session_test.cpp.o:
-
-CMakeFiles/tests.dir/utest/integrationQosSessionTest.cpp.o:
-
-CMakeFiles/tests.dir/utest/reactor_test.cpp.o:
 
 ../lib/reactor/libreactor.so:
 

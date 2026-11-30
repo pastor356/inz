@@ -6,5 +6,5 @@ CXX_DEFINES = -DSQLITE_ENABLE_COLUMN_METADATA -DSQLiteCpp_EXPORTS
 
 CXX_INCLUDES = -I/home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/SQLiteCpp/include -I/home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/SQLiteCpp/sqlite3
 
-CXX_FLAGS =     -O0    -Wall    -Wextra    -Wno-error=maybe-uninitialized    -Wcast-align    -Winvalid-pch    -Wmissing-include-dirs	-g -Wall -Wextra -Wpedantic -Wswitch-enum -Wshadow -Wno-long-long -O2 -g -DNDEBUG -std=c++17 -fPIC -fPIC -fstack-protector
+CXX_FLAGS =     -O0    -Wall    -Wextra    -Wno-error=maybe-uninitialized    -Wcast-align    -Winvalid-pch    -Wmissing-include-dirs	-g -Wall -Wextra -Wpedantic -Wswitch-enum -Wshadow -Wno-long-long -g -std=c++17 -fPIC -fPIC -fstack-protector
 

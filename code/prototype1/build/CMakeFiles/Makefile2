@@ -65,6 +65,7 @@ CMAKE_BINARY_DIR = /home/pastor/Public/books/VI_sem/inz/code/prototype1/build
 # The main recursive "all" target.
 all: CMakeFiles/prototype1.dir/all
 all: CMakeFiles/client.dir/all
+all: CMakeFiles/cons_client.dir/all
 all: lib/common/all
 all: lib/networking/all
 all: lib/decorator/all
@@ -78,6 +79,7 @@ all: test/all
 # The main recursive "codegen" target.
 codegen: CMakeFiles/prototype1.dir/codegen
 codegen: CMakeFiles/client.dir/codegen
+codegen: CMakeFiles/cons_client.dir/codegen
 codegen: lib/common/codegen
 codegen: lib/networking/codegen
 codegen: lib/decorator/codegen
@@ -102,6 +104,7 @@ preinstall: test/preinstall
 # The main recursive "clean" target.
 clean: CMakeFiles/prototype1.dir/clean
 clean: CMakeFiles/client.dir/clean
+clean: CMakeFiles/cons_client.dir/clean
 clean: lib/common/clean
 clean: lib/networking/clean
 clean: lib/decorator/clean
@@ -448,7 +451,7 @@ CMakeFiles/prototype1.dir/all: _deps/googletest-build/googletest/CMakeFiles/gtes
 CMakeFiles/prototype1.dir/all: _deps/googletest-build/googletest/CMakeFiles/gtest_main.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/prototype1.dir/build.make CMakeFiles/prototype1.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/prototype1.dir/build.make CMakeFiles/prototype1.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/pastor/Public/books/VI_sem/inz/code/prototype1/build/CMakeFiles --progress-num=68,69 "Built target prototype1"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/pastor/Public/books/VI_sem/inz/code/prototype1/build/CMakeFiles --progress-num=70,71 "Built target prototype1"
 .PHONY : CMakeFiles/prototype1.dir/all
 
 # Build rule for subdir invocation for target.
@@ -465,7 +468,7 @@ prototype1: CMakeFiles/prototype1.dir/rule
 # codegen rule for target.
 CMakeFiles/prototype1.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/prototype1.dir/build.make CMakeFiles/prototype1.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/pastor/Public/books/VI_sem/inz/code/prototype1/build/CMakeFiles --progress-num=68,69 "Finished codegen for target prototype1"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/pastor/Public/books/VI_sem/inz/code/prototype1/build/CMakeFiles --progress-num=70,71 "Finished codegen for target prototype1"
 .PHONY : CMakeFiles/prototype1.dir/codegen
 
 # clean rule for target.
@@ -484,9 +487,6 @@ CMakeFiles/client.dir/all: lib/nodesession/CMakeFiles/nodesession.dir/all
 CMakeFiles/client.dir/all: lib/reactor/CMakeFiles/reactor.dir/all
 CMakeFiles/client.dir/all: lib/SQLiteCpp/CMakeFiles/SQLiteCpp.dir/all
 CMakeFiles/client.dir/all: lib/SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/all
-CMakeFiles/client.dir/all: _deps/googletest-build/googlemock/CMakeFiles/gmock.dir/all
-CMakeFiles/client.dir/all: _deps/googletest-build/googletest/CMakeFiles/gtest.dir/all
-CMakeFiles/client.dir/all: _deps/googletest-build/googletest/CMakeFiles/gtest_main.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/client.dir/build.make CMakeFiles/client.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/client.dir/build.make CMakeFiles/client.dir/build
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/pastor/Public/books/VI_sem/inz/code/prototype1/build/CMakeFiles --progress-num=22,23 "Built target client"
@@ -494,7 +494,7 @@ CMakeFiles/client.dir/all: _deps/googletest-build/googletest/CMakeFiles/gtest_ma
 
 # Build rule for subdir invocation for target.
 CMakeFiles/client.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/pastor/Public/books/VI_sem/inz/code/prototype1/build/CMakeFiles 54
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/pastor/Public/books/VI_sem/inz/code/prototype1/build/CMakeFiles 48
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/client.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /home/pastor/Public/books/VI_sem/inz/code/prototype1/build/CMakeFiles 0
 .PHONY : CMakeFiles/client.dir/rule
@@ -513,6 +513,44 @@ CMakeFiles/client.dir/codegen:
 CMakeFiles/client.dir/clean:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/client.dir/build.make CMakeFiles/client.dir/clean
 .PHONY : CMakeFiles/client.dir/clean
+
+#=============================================================================
+# Target rules for target CMakeFiles/cons_client.dir
+
+# All Build rule for target.
+CMakeFiles/cons_client.dir/all: lib/common/CMakeFiles/common.dir/all
+CMakeFiles/cons_client.dir/all: lib/networking/CMakeFiles/networking.dir/all
+CMakeFiles/cons_client.dir/all: lib/decorator/CMakeFiles/decorator.dir/all
+CMakeFiles/cons_client.dir/all: lib/nodesession/CMakeFiles/nodesession.dir/all
+CMakeFiles/cons_client.dir/all: lib/reactor/CMakeFiles/reactor.dir/all
+CMakeFiles/cons_client.dir/all: lib/SQLiteCpp/CMakeFiles/SQLiteCpp.dir/all
+CMakeFiles/cons_client.dir/all: lib/SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/all
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cons_client.dir/build.make CMakeFiles/cons_client.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cons_client.dir/build.make CMakeFiles/cons_client.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/pastor/Public/books/VI_sem/inz/code/prototype1/build/CMakeFiles --progress-num=38,39 "Built target cons_client"
+.PHONY : CMakeFiles/cons_client.dir/all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/cons_client.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/pastor/Public/books/VI_sem/inz/code/prototype1/build/CMakeFiles 48
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/cons_client.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/pastor/Public/books/VI_sem/inz/code/prototype1/build/CMakeFiles 0
+.PHONY : CMakeFiles/cons_client.dir/rule
+
+# Convenience name for target.
+cons_client: CMakeFiles/cons_client.dir/rule
+.PHONY : cons_client
+
+# codegen rule for target.
+CMakeFiles/cons_client.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cons_client.dir/build.make CMakeFiles/cons_client.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/pastor/Public/books/VI_sem/inz/code/prototype1/build/CMakeFiles --progress-num=38,39 "Finished codegen for target cons_client"
+.PHONY : CMakeFiles/cons_client.dir/codegen
+
+# clean rule for target.
+CMakeFiles/cons_client.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cons_client.dir/build.make CMakeFiles/cons_client.dir/clean
+.PHONY : CMakeFiles/cons_client.dir/clean
 
 #=============================================================================
 # Target rules for target lib/common/CMakeFiles/common.dir
@@ -553,7 +591,7 @@ lib/common/CMakeFiles/common.dir/clean:
 lib/networking/CMakeFiles/networking.dir/all: lib/common/CMakeFiles/common.dir/all
 	$(MAKE) $(MAKESILENT) -f lib/networking/CMakeFiles/networking.dir/build.make lib/networking/CMakeFiles/networking.dir/depend
 	$(MAKE) $(MAKESILENT) -f lib/networking/CMakeFiles/networking.dir/build.make lib/networking/CMakeFiles/networking.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/pastor/Public/books/VI_sem/inz/code/prototype1/build/CMakeFiles --progress-num=50,51,52,53,54,55 "Built target networking"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/pastor/Public/books/VI_sem/inz/code/prototype1/build/CMakeFiles --progress-num=52,53,54,55,56,57 "Built target networking"
 .PHONY : lib/networking/CMakeFiles/networking.dir/all
 
 # Build rule for subdir invocation for target.
@@ -570,7 +608,7 @@ networking: lib/networking/CMakeFiles/networking.dir/rule
 # codegen rule for target.
 lib/networking/CMakeFiles/networking.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f lib/networking/CMakeFiles/networking.dir/build.make lib/networking/CMakeFiles/networking.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/pastor/Public/books/VI_sem/inz/code/prototype1/build/CMakeFiles --progress-num=50,51,52,53,54,55 "Finished codegen for target networking"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/pastor/Public/books/VI_sem/inz/code/prototype1/build/CMakeFiles --progress-num=52,53,54,55,56,57 "Finished codegen for target networking"
 .PHONY : lib/networking/CMakeFiles/networking.dir/codegen
 
 # clean rule for target.
@@ -586,7 +624,7 @@ lib/decorator/CMakeFiles/decorator.dir/all: lib/common/CMakeFiles/common.dir/all
 lib/decorator/CMakeFiles/decorator.dir/all: lib/networking/CMakeFiles/networking.dir/all
 	$(MAKE) $(MAKESILENT) -f lib/decorator/CMakeFiles/decorator.dir/build.make lib/decorator/CMakeFiles/decorator.dir/depend
 	$(MAKE) $(MAKESILENT) -f lib/decorator/CMakeFiles/decorator.dir/build.make lib/decorator/CMakeFiles/decorator.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/pastor/Public/books/VI_sem/inz/code/prototype1/build/CMakeFiles --progress-num=38,39,40,41 "Built target decorator"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/pastor/Public/books/VI_sem/inz/code/prototype1/build/CMakeFiles --progress-num=40,41,42,43 "Built target decorator"
 .PHONY : lib/decorator/CMakeFiles/decorator.dir/all
 
 # Build rule for subdir invocation for target.
@@ -603,7 +641,7 @@ decorator: lib/decorator/CMakeFiles/decorator.dir/rule
 # codegen rule for target.
 lib/decorator/CMakeFiles/decorator.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f lib/decorator/CMakeFiles/decorator.dir/build.make lib/decorator/CMakeFiles/decorator.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/pastor/Public/books/VI_sem/inz/code/prototype1/build/CMakeFiles --progress-num=38,39,40,41 "Finished codegen for target decorator"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/pastor/Public/books/VI_sem/inz/code/prototype1/build/CMakeFiles --progress-num=40,41,42,43 "Finished codegen for target decorator"
 .PHONY : lib/decorator/CMakeFiles/decorator.dir/codegen
 
 # clean rule for target.
@@ -622,7 +660,7 @@ lib/nodesession/CMakeFiles/nodesession.dir/all: lib/SQLiteCpp/CMakeFiles/SQLiteC
 lib/nodesession/CMakeFiles/nodesession.dir/all: lib/SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/all
 	$(MAKE) $(MAKESILENT) -f lib/nodesession/CMakeFiles/nodesession.dir/build.make lib/nodesession/CMakeFiles/nodesession.dir/depend
 	$(MAKE) $(MAKESILENT) -f lib/nodesession/CMakeFiles/nodesession.dir/build.make lib/nodesession/CMakeFiles/nodesession.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/pastor/Public/books/VI_sem/inz/code/prototype1/build/CMakeFiles --progress-num=56,57,58,59,60,61,62,63,64,65,66,67 "Built target nodesession"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/pastor/Public/books/VI_sem/inz/code/prototype1/build/CMakeFiles --progress-num=58,59,60,61,62,63,64,65,66,67,68,69 "Built target nodesession"
 .PHONY : lib/nodesession/CMakeFiles/nodesession.dir/all
 
 # Build rule for subdir invocation for target.
@@ -639,7 +677,7 @@ nodesession: lib/nodesession/CMakeFiles/nodesession.dir/rule
 # codegen rule for target.
 lib/nodesession/CMakeFiles/nodesession.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f lib/nodesession/CMakeFiles/nodesession.dir/build.make lib/nodesession/CMakeFiles/nodesession.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/pastor/Public/books/VI_sem/inz/code/prototype1/build/CMakeFiles --progress-num=56,57,58,59,60,61,62,63,64,65,66,67 "Finished codegen for target nodesession"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/pastor/Public/books/VI_sem/inz/code/prototype1/build/CMakeFiles --progress-num=58,59,60,61,62,63,64,65,66,67,68,69 "Finished codegen for target nodesession"
 .PHONY : lib/nodesession/CMakeFiles/nodesession.dir/codegen
 
 # clean rule for target.
@@ -659,7 +697,7 @@ lib/reactor/CMakeFiles/reactor.dir/all: lib/SQLiteCpp/CMakeFiles/SQLiteCpp.dir/a
 lib/reactor/CMakeFiles/reactor.dir/all: lib/SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/all
 	$(MAKE) $(MAKESILENT) -f lib/reactor/CMakeFiles/reactor.dir/build.make lib/reactor/CMakeFiles/reactor.dir/depend
 	$(MAKE) $(MAKESILENT) -f lib/reactor/CMakeFiles/reactor.dir/build.make lib/reactor/CMakeFiles/reactor.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/pastor/Public/books/VI_sem/inz/code/prototype1/build/CMakeFiles --progress-num=70,71,72,73,74,75,76,77,78,79,80 "Built target reactor"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/pastor/Public/books/VI_sem/inz/code/prototype1/build/CMakeFiles --progress-num=72,73,74,75,76,77,78,79,80,81,82 "Built target reactor"
 .PHONY : lib/reactor/CMakeFiles/reactor.dir/all
 
 # Build rule for subdir invocation for target.
@@ -676,7 +714,7 @@ reactor: lib/reactor/CMakeFiles/reactor.dir/rule
 # codegen rule for target.
 lib/reactor/CMakeFiles/reactor.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f lib/reactor/CMakeFiles/reactor.dir/build.make lib/reactor/CMakeFiles/reactor.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/pastor/Public/books/VI_sem/inz/code/prototype1/build/CMakeFiles --progress-num=70,71,72,73,74,75,76,77,78,79,80 "Finished codegen for target reactor"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/pastor/Public/books/VI_sem/inz/code/prototype1/build/CMakeFiles --progress-num=72,73,74,75,76,77,78,79,80,81,82 "Finished codegen for target reactor"
 .PHONY : lib/reactor/CMakeFiles/reactor.dir/codegen
 
 # clean rule for target.
@@ -962,7 +1000,7 @@ lib/SQLiteCpp/CMakeFiles/SQLiteCpp_cppcheck.dir/clean:
 lib/SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/all:
 	$(MAKE) $(MAKESILENT) -f lib/SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/build.make lib/SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/depend
 	$(MAKE) $(MAKESILENT) -f lib/SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/build.make lib/SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/pastor/Public/books/VI_sem/inz/code/prototype1/build/CMakeFiles --progress-num=81,82 "Built target sqlite3"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/pastor/Public/books/VI_sem/inz/code/prototype1/build/CMakeFiles --progress-num=83,84 "Built target sqlite3"
 .PHONY : lib/SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/all
 
 # Build rule for subdir invocation for target.
@@ -979,7 +1017,7 @@ sqlite3: lib/SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/rule
 # codegen rule for target.
 lib/SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f lib/SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/build.make lib/SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/pastor/Public/books/VI_sem/inz/code/prototype1/build/CMakeFiles --progress-num=81,82 "Finished codegen for target sqlite3"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/pastor/Public/books/VI_sem/inz/code/prototype1/build/CMakeFiles --progress-num=83,84 "Finished codegen for target sqlite3"
 .PHONY : lib/SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/codegen
 
 # clean rule for target.
@@ -1003,12 +1041,12 @@ test/CMakeFiles/tests.dir/all: _deps/googletest-build/googletest/CMakeFiles/gtes
 test/CMakeFiles/tests.dir/all: _deps/googletest-build/googletest/CMakeFiles/gtest_main.dir/all
 	$(MAKE) $(MAKESILENT) -f test/CMakeFiles/tests.dir/build.make test/CMakeFiles/tests.dir/depend
 	$(MAKE) $(MAKESILENT) -f test/CMakeFiles/tests.dir/build.make test/CMakeFiles/tests.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/pastor/Public/books/VI_sem/inz/code/prototype1/build/CMakeFiles --progress-num=83,84,85,86,87,88,89,90,91,92 "Built target tests"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/pastor/Public/books/VI_sem/inz/code/prototype1/build/CMakeFiles --progress-num=85,86,87,88,89,90,91 "Built target tests"
 .PHONY : test/CMakeFiles/tests.dir/all
 
 # Build rule for subdir invocation for target.
 test/CMakeFiles/tests.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/pastor/Public/books/VI_sem/inz/code/prototype1/build/CMakeFiles 62
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/pastor/Public/books/VI_sem/inz/code/prototype1/build/CMakeFiles 59
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test/CMakeFiles/tests.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /home/pastor/Public/books/VI_sem/inz/code/prototype1/build/CMakeFiles 0
 .PHONY : test/CMakeFiles/tests.dir/rule
@@ -1020,7 +1058,7 @@ tests: test/CMakeFiles/tests.dir/rule
 # codegen rule for target.
 test/CMakeFiles/tests.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f test/CMakeFiles/tests.dir/build.make test/CMakeFiles/tests.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/pastor/Public/books/VI_sem/inz/code/prototype1/build/CMakeFiles --progress-num=83,84,85,86,87,88,89,90,91,92 "Finished codegen for target tests"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/pastor/Public/books/VI_sem/inz/code/prototype1/build/CMakeFiles --progress-num=85,86,87,88,89,90,91 "Finished codegen for target tests"
 .PHONY : test/CMakeFiles/tests.dir/codegen
 
 # clean rule for target.
@@ -1035,7 +1073,7 @@ test/CMakeFiles/tests.dir/clean:
 _deps/googletest-build/googlemock/CMakeFiles/gmock.dir/all: _deps/googletest-build/googletest/CMakeFiles/gtest.dir/all
 	$(MAKE) $(MAKESILENT) -f _deps/googletest-build/googlemock/CMakeFiles/gmock.dir/build.make _deps/googletest-build/googlemock/CMakeFiles/gmock.dir/depend
 	$(MAKE) $(MAKESILENT) -f _deps/googletest-build/googlemock/CMakeFiles/gmock.dir/build.make _deps/googletest-build/googlemock/CMakeFiles/gmock.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/pastor/Public/books/VI_sem/inz/code/prototype1/build/CMakeFiles --progress-num=42,43 "Built target gmock"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/pastor/Public/books/VI_sem/inz/code/prototype1/build/CMakeFiles --progress-num=44,45 "Built target gmock"
 .PHONY : _deps/googletest-build/googlemock/CMakeFiles/gmock.dir/all
 
 # Build rule for subdir invocation for target.
@@ -1052,7 +1090,7 @@ gmock: _deps/googletest-build/googlemock/CMakeFiles/gmock.dir/rule
 # codegen rule for target.
 _deps/googletest-build/googlemock/CMakeFiles/gmock.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f _deps/googletest-build/googlemock/CMakeFiles/gmock.dir/build.make _deps/googletest-build/googlemock/CMakeFiles/gmock.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/pastor/Public/books/VI_sem/inz/code/prototype1/build/CMakeFiles --progress-num=42,43 "Finished codegen for target gmock"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/pastor/Public/books/VI_sem/inz/code/prototype1/build/CMakeFiles --progress-num=44,45 "Finished codegen for target gmock"
 .PHONY : _deps/googletest-build/googlemock/CMakeFiles/gmock.dir/codegen
 
 # clean rule for target.
@@ -1068,7 +1106,7 @@ _deps/googletest-build/googlemock/CMakeFiles/gmock_main.dir/all: _deps/googletes
 _deps/googletest-build/googlemock/CMakeFiles/gmock_main.dir/all: _deps/googletest-build/googletest/CMakeFiles/gtest.dir/all
 	$(MAKE) $(MAKESILENT) -f _deps/googletest-build/googlemock/CMakeFiles/gmock_main.dir/build.make _deps/googletest-build/googlemock/CMakeFiles/gmock_main.dir/depend
 	$(MAKE) $(MAKESILENT) -f _deps/googletest-build/googlemock/CMakeFiles/gmock_main.dir/build.make _deps/googletest-build/googlemock/CMakeFiles/gmock_main.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/pastor/Public/books/VI_sem/inz/code/prototype1/build/CMakeFiles --progress-num=44,45 "Built target gmock_main"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/pastor/Public/books/VI_sem/inz/code/prototype1/build/CMakeFiles --progress-num=46,47 "Built target gmock_main"
 .PHONY : _deps/googletest-build/googlemock/CMakeFiles/gmock_main.dir/all
 
 # Build rule for subdir invocation for target.
@@ -1085,7 +1123,7 @@ gmock_main: _deps/googletest-build/googlemock/CMakeFiles/gmock_main.dir/rule
 # codegen rule for target.
 _deps/googletest-build/googlemock/CMakeFiles/gmock_main.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f _deps/googletest-build/googlemock/CMakeFiles/gmock_main.dir/build.make _deps/googletest-build/googlemock/CMakeFiles/gmock_main.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/pastor/Public/books/VI_sem/inz/code/prototype1/build/CMakeFiles --progress-num=44,45 "Finished codegen for target gmock_main"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/pastor/Public/books/VI_sem/inz/code/prototype1/build/CMakeFiles --progress-num=46,47 "Finished codegen for target gmock_main"
 .PHONY : _deps/googletest-build/googlemock/CMakeFiles/gmock_main.dir/codegen
 
 # clean rule for target.
@@ -1100,7 +1138,7 @@ _deps/googletest-build/googlemock/CMakeFiles/gmock_main.dir/clean:
 _deps/googletest-build/googletest/CMakeFiles/gtest.dir/all:
 	$(MAKE) $(MAKESILENT) -f _deps/googletest-build/googletest/CMakeFiles/gtest.dir/build.make _deps/googletest-build/googletest/CMakeFiles/gtest.dir/depend
 	$(MAKE) $(MAKESILENT) -f _deps/googletest-build/googletest/CMakeFiles/gtest.dir/build.make _deps/googletest-build/googletest/CMakeFiles/gtest.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/pastor/Public/books/VI_sem/inz/code/prototype1/build/CMakeFiles --progress-num=46,47 "Built target gtest"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/pastor/Public/books/VI_sem/inz/code/prototype1/build/CMakeFiles --progress-num=48,49 "Built target gtest"
 .PHONY : _deps/googletest-build/googletest/CMakeFiles/gtest.dir/all
 
 # Build rule for subdir invocation for target.
@@ -1117,7 +1155,7 @@ gtest: _deps/googletest-build/googletest/CMakeFiles/gtest.dir/rule
 # codegen rule for target.
 _deps/googletest-build/googletest/CMakeFiles/gtest.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f _deps/googletest-build/googletest/CMakeFiles/gtest.dir/build.make _deps/googletest-build/googletest/CMakeFiles/gtest.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/pastor/Public/books/VI_sem/inz/code/prototype1/build/CMakeFiles --progress-num=46,47 "Finished codegen for target gtest"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/pastor/Public/books/VI_sem/inz/code/prototype1/build/CMakeFiles --progress-num=48,49 "Finished codegen for target gtest"
 .PHONY : _deps/googletest-build/googletest/CMakeFiles/gtest.dir/codegen
 
 # clean rule for target.
@@ -1132,7 +1170,7 @@ _deps/googletest-build/googletest/CMakeFiles/gtest.dir/clean:
 _deps/googletest-build/googletest/CMakeFiles/gtest_main.dir/all: _deps/googletest-build/googletest/CMakeFiles/gtest.dir/all
 	$(MAKE) $(MAKESILENT) -f _deps/googletest-build/googletest/CMakeFiles/gtest_main.dir/build.make _deps/googletest-build/googletest/CMakeFiles/gtest_main.dir/depend
 	$(MAKE) $(MAKESILENT) -f _deps/googletest-build/googletest/CMakeFiles/gtest_main.dir/build.make _deps/googletest-build/googletest/CMakeFiles/gtest_main.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/pastor/Public/books/VI_sem/inz/code/prototype1/build/CMakeFiles --progress-num=48,49 "Built target gtest_main"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/pastor/Public/books/VI_sem/inz/code/prototype1/build/CMakeFiles --progress-num=50,51 "Built target gtest_main"
 .PHONY : _deps/googletest-build/googletest/CMakeFiles/gtest_main.dir/all
 
 # Build rule for subdir invocation for target.
@@ -1149,7 +1187,7 @@ gtest_main: _deps/googletest-build/googletest/CMakeFiles/gtest_main.dir/rule
 # codegen rule for target.
 _deps/googletest-build/googletest/CMakeFiles/gtest_main.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f _deps/googletest-build/googletest/CMakeFiles/gtest_main.dir/build.make _deps/googletest-build/googletest/CMakeFiles/gtest_main.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/pastor/Public/books/VI_sem/inz/code/prototype1/build/CMakeFiles --progress-num=48,49 "Finished codegen for target gtest_main"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/pastor/Public/books/VI_sem/inz/code/prototype1/build/CMakeFiles --progress-num=50,51 "Finished codegen for target gtest_main"
 .PHONY : _deps/googletest-build/googletest/CMakeFiles/gtest_main.dir/codegen
 
 # clean rule for target.

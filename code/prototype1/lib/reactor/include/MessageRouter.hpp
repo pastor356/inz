@@ -1,7 +1,10 @@
 #pragma once
+#include <unordered_set>
+#include <algorithm>
 #include "EventHandler.hpp"
 #include "IPoll.hpp"
 #include "Reactor.hpp"
+
 
 
 #define MSGTYPE_TOPICDATA		(uint8_t)(0xa << MsgType_Pos)
@@ -19,7 +22,13 @@ private:
 	using NodeSet = std::vector<std::shared_ptr<IStateContext>>;
 	std::weak_ptr<Reactor> reactor;
 
+	// shows topics and sub
 	std::unordered_map<std::string, NodeSet> topicsToConnections;
+
+	// shows each node's subscriptions
+	std::unordered_map<std::shared_ptr<IStateContext>, 
+						std::unordered_set<std::string>> nodeToTopics;
+
 
 	DataHeader parseMsg(Packet const& packet) const;
 	void trimDataHeader(Packet& packet);
@@ -31,6 +40,8 @@ public:
 	MessageRouter(std::shared_ptr<Reactor> poll, int recvflag = 0, int sendflag = 0);
 
 	void registerNode(std::string const& topic, std::shared_ptr<IStateContext> node);
+	void deregisterNode(std::string const& topic, std::shared_ptr<IStateContext> node);
+	void deregisterNode(std::shared_ptr<IStateContext> node);
 
 	void handleRead(std::shared_ptr<IStateContext> node) override;
 	void handleWrite(std::shared_ptr<IStateContext> node) override;

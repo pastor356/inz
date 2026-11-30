@@ -70,9 +70,7 @@ lib/SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/sqlite3.c.o: /home/pastor/Public/bo
   /usr/include/bits/stdint-intn.h \
   /usr/include/bits/stdint-least.h \
   /usr/include/bits/stdint-uintn.h \
-  /usr/include/bits/stdio.h \
   /usr/include/bits/stdio_lim.h \
-  /usr/include/bits/stdlib-bsearch.h \
   /usr/include/bits/stdlib-float.h \
   /usr/include/bits/struct_mutex.h \
   /usr/include/bits/struct_rwlock.h \
@@ -229,10 +227,6 @@ lib/SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/sqlite3.c.o:
 
 /usr/include/linux/sockios.h:
 
-/usr/include/linux/sched/types.h:
-
-/usr/include/linux/posix_types.h:
-
 /usr/include/bits/mman_ext.h:
 
 /usr/include/bits/types/error_t.h:
@@ -254,6 +248,8 @@ lib/SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/sqlite3.c.o:
 /usr/include/bits/mathcalls-helper-functions.h:
 
 /usr/include/bits/libc-header-start.h:
+
+/usr/include/linux/posix_types.h:
 
 /usr/include/bits/iscanonical.h:
 
@@ -278,8 +274,6 @@ lib/SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/sqlite3.c.o:
 /usr/include/strings.h:
 
 /usr/include/bits/fcntl-linux.h:
-
-/usr/include/bits/stdio.h:
 
 /usr/include/bits/unistd_ext.h:
 
@@ -336,6 +330,8 @@ lib/SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/sqlite3.c.o:
 /usr/include/sys/stat.h:
 
 /usr/include/bits/types/struct_FILE.h:
+
+/usr/include/linux/sched/types.h:
 
 /usr/include/bits/fp-fast.h:
 
@@ -428,8 +424,6 @@ lib/SQLiteCpp/sqlite3/CMakeFiles/sqlite3.dir/sqlite3.c.o:
 /usr/include/bits/stdint-least.h:
 
 /usr/include/bits/types/struct_timeval.h:
-
-/usr/include/bits/stdlib-bsearch.h:
 
 /usr/include/bits/types/__FILE.h:
 

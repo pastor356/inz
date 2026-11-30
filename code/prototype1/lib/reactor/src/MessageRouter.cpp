@@ -6,8 +6,9 @@ MessageRouter::MessageRouter(std::shared_ptr<Reactor> poll, int recvflag, int se
 
 void MessageRouter::handleRead(std::shared_ptr<IStateContext> node) {
 	const char* methodName = "MessageRouter::handleRead(std::shared_ptr<IStateContext>)";
-	Packet packet;
-	auto status = node->recv(packet, recvFlag);
+	Packet packet; 
+	node->recv(packet, recvFlag);
+
 
 	logInfo << std::string{methodName} + ": got pack: " + packet.payload;
 
@@ -84,6 +85,8 @@ void MessageRouter::handleHup(std::shared_ptr<IStateContext> node) {
 	if(auto strong = reactor.lock()) {
 		strong->deregisterNode(node);
 	}
+
+	this->deregisterNode(node);
 }
 
 void MessageRouter::handleError(std::shared_ptr<IStateContext> node) {
@@ -105,6 +108,52 @@ void MessageRouter::registerNode(std::string const& topic, std::shared_ptr<IStat
 			logError << std::string{methodName} + " failed to emplace new topic";
 		}
 	}
+
+	nodeToTopics[node].insert(topic);
 }
 
 
+void MessageRouter::deregisterNode(std::string const& topic, std::shared_ptr<IStateContext> node) {
+	const char* methodName = 
+		"MessageRouter::deregisterNode(std::string const&, std::shared_ptr<IStateContext>)";
+
+	std::unordered_map<std::shared_ptr<IStateContext>, 
+						std::unordered_set<std::string>>::iterator topics = nodeToTopics.find(node);
+
+	if(topics != nodeToTopics.end()) {
+		std::unordered_set<std::string>::iterator top_it;
+		std::unordered_map<std::string, NodeSet>::iterator con_it;
+
+		if((top_it = topics->second.find(topic)) != topics->second.end()) {
+
+			if((con_it = topicsToConnections.find(*top_it)) != topicsToConnections.end()) {
+
+				auto& nodes = con_it->second;
+				nodes.erase(std::remove(nodes.begin(), nodes.end(), node), nodes.end());
+
+				if(nodes.empty()) topicsToConnections.erase(con_it);
+
+				topics->second.erase(top_it);
+			}
+		}
+
+	} else {
+		logError << std::string{methodName} + " failed: node tries to unsubcribe, "
+			"but it never subsribed to any topic";
+	}
+}
+
+
+void MessageRouter::deregisterNode(std::shared_ptr<IStateContext> node) {
+	std::unordered_map<
+		std::shared_ptr<IStateContext>, 
+		std::unordered_set<std::string>>::iterator it = nodeToTopics.find(node);
+
+	std::vector<std::string> topics(it->second.begin(), it->second.end());
+
+	if(it != nodeToTopics.end()) {
+		for(auto& t: topics) {
+			deregisterNode(t, node);
+		}
+	}
+}

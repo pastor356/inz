@@ -12,6 +12,8 @@
 
 class MonitoredNode: public IStateContext {
 	int role = ROLE_CONS;
+	std::string subscribedTopic;
+
 	std::shared_ptr<IConnectionHandler> connection;
 	std::shared_ptr<IConnectionHandler> oldConn;
 
@@ -25,7 +27,6 @@ public:
 			std::shared_ptr<IDataAccessor> storage, 
 			std::shared_ptr<NodeRegistry> registry);
 
-
 	MonitoredNode(std::shared_ptr<IConnectionHandler> initial,
 			std::shared_ptr<IDataAccessor> storage, 
 			std::shared_ptr<NodeRegistry> registry,
@@ -38,6 +39,7 @@ public:
 	bool isConsumer() const override;
 
 	IConnectionHandler* getHandler() const override;
+	std::string getTopic() const override;
 	
 	void changeStateHandshake(std::unique_ptr<IConnection> conn,
 			std::shared_ptr<IStateContext> ctx) override;
@@ -46,7 +48,7 @@ public:
 			std::shared_ptr<IStateContext> ctx) override;
 
 	void changeStateSession(std::unique_ptr<IConnection> conn,
-			std::shared_ptr<IStateContext> ctx, UserAuth authUser) override;
+			std::shared_ptr<IStateContext> ctx, SessionConfig sessConf) override;
 
 	void changeStateTerminated(std::shared_ptr<IStateContext> ctx, 
 			UserAuth authUser) override;

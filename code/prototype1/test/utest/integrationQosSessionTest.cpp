@@ -45,7 +45,7 @@ TEST_F(SessionTest, TransitionToSession) {
 
 	auto nodeAuth = nodeRegistry->findSession(handler->getId());
 
-	EXPECT_EQ(nodeAuth.login, std::string{"login"});
+	EXPECT_EQ(nodeAuth.authData.login, std::string{"login"});
 }
 
 
@@ -56,7 +56,9 @@ TEST_F(SessionTest, TransitionToTerminated) {
 	auth.secret = std::move(std::string{"secret"});
 	auth.rights = RIGHTS_USR;
 
-	monitoredNode->changeStateSession(state->getConnection(), monitoredNode, auth);
+	SessionConfig sc{};
+	sc.authData = auth;
+	monitoredNode->changeStateSession(state->getConnection(), monitoredNode, sc);
 
 	auto* session = dynamic_cast<Session*>(monitoredNode->getHandler());
 
@@ -72,9 +74,9 @@ TEST_F(SessionTest, TransitionToTerminated) {
 	EXPECT_NE(handler, nullptr);
 
 	auto nodeAuth = nodeRegistry->findSession(session->getId());
-	EXPECT_EQ(nodeAuth.login, std::string{"login"});
-	EXPECT_EQ(nodeAuth.password, std::string{"password"});
-	EXPECT_EQ(nodeAuth.secret, std::string{"secret"});
+	EXPECT_EQ(nodeAuth.authData.login, std::string{"login"});
+	EXPECT_EQ(nodeAuth.authData.password, std::string{"password"});
+	EXPECT_EQ(nodeAuth.authData.secret, std::string{"secret"});
 }
 
 
@@ -143,12 +145,12 @@ TEST_F(SessionTest, TransitionInitToSession) {
 	EXPECT_NE(sessionHandler, nullptr);
 
 	auto newSessionAuth = nodeRegistry->findSession(sessionHandler->getId());
-	EXPECT_EQ(newSessionAuth.login, "login");
-	EXPECT_EQ(newSessionAuth.password, "password");
-	EXPECT_EQ(newSessionAuth.secret, "secret");
-	EXPECT_EQ(newSessionAuth.rights, RIGHTS_USR);
+	EXPECT_EQ(newSessionAuth.authData.login, "login");
+	EXPECT_EQ(newSessionAuth.authData.password, "password");
+	EXPECT_EQ(newSessionAuth.authData.secret, "secret");
+	EXPECT_EQ(newSessionAuth.authData.rights, RIGHTS_USR);
 
-	auto node = dataAccessor->getUser(newSessionAuth.login);
+	auto node = dataAccessor->getUser(newSessionAuth.authData.login);
 	EXPECT_EQ(node.login, "login");
 	EXPECT_EQ(node.password, "password");
 	EXPECT_EQ(node.secret, "secret");

@@ -12,6 +12,7 @@
 #include "EchoRouter.hpp"
 #include "AcceptorSocket.hpp"
 #include "NodeInitializer.hpp"
+#include "DatabaseAccessor.hpp"
 
 #include "Reactor.hpp"
 #include "Demultiplexer.hpp"
@@ -21,11 +22,14 @@
 
 #include <signal.h>
 
-void sigint(int signo);
 std::shared_ptr<Reactor> reactor;
 
+void sigint(int signo) {
+	if(signo == SIGINT) reactor->quit();
+}
+
 int main() {
-	enableLogger();
+	//enableLogger();
 	configureLogger("BROKER");
 
 	sigset_t sigset;
@@ -50,7 +54,7 @@ int main() {
 	tcpSocket->bind();
 	tcpSocket->listen(5);
 
-	std::shared_ptr<IDataAccessor> dataAccessor = std::make_shared<CacheAccessor>();
+	std::shared_ptr<IDataAccessor> dataAccessor = std::make_shared<DatabaseAccessor>("data/inz.db");
 	std::shared_ptr<NodeRegistry> nodeRegistry = std::make_shared<NodeRegistry>();
 
 	std::shared_ptr<IPoll> poller = 
@@ -74,16 +78,9 @@ int main() {
 		 reactor, dataAccessor, nodeRegistry, nodeInitializer, timer);
 
 
-
 	reactor->registerNode(timer, timerHandler);
 	reactor->registerNode(acceptorNode, acceptorSocket);
-
 	reactor->run();
 
 	return(0);
 };
-
-
-void sigint(int signo) {
-	if(signo == SIGINT) reactor->quit();
-}

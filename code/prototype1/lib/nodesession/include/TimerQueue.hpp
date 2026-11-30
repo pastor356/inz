@@ -50,7 +50,7 @@ public:
 
 	void changeStateSession(std::unique_ptr<IConnection> conn,
 							std::shared_ptr<IStateContext> ctx,
-							UserAuth authUser) override {
+							SessionConfig authUser) override {
 		(void)conn;
 		(void)ctx;
 		(void)authUser;
@@ -65,6 +65,8 @@ public:
 	IConnectionHandler* getHandler() const override {
 		return nullptr;
 	}
+
+	std::string getTopic() const override { return(std::string{}); } 
 
 	void setRole(uint8_t role) override {
 		(void)role;

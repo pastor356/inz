@@ -6,5 +6,5 @@ C_DEFINES = -DSQLITE_ENABLE_COLUMN_METADATA -Dsqlite3_EXPORTS
 
 C_INCLUDES = -I/home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/SQLiteCpp/sqlite3
 
-C_FLAGS = -O2 -g -DNDEBUG -fPIC -fPIC -fstack-protector -ffunction-sections -Wimplicit-fallthrough=0 -Wno-cast-function-type
+C_FLAGS = -g -fPIC -fPIC -fstack-protector -ffunction-sections -Wimplicit-fallthrough=0 -Wno-cast-function-type
 

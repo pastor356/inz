@@ -40,8 +40,8 @@ add_subdirectory(lib/SQLiteCpp)
 add_subdirectory(test)
 
 add_executable(${PROJECT_NAME}  ${SOURCES} ${HEADERS})
-
 add_executable(client src/main_client.cpp)
+add_executable(cons_client src/main_cons_client.cpp)
 
 target_link_libraries(${PROJECT_NAME}
         common
@@ -59,6 +59,14 @@ target_link_libraries(client
         decorator
         nodesession
         reactor
-        GTest::gtest_main
-        GTest::gmock
 )
+
+
+target_link_libraries(cons_client
+        common
+        networking
+        decorator
+        nodesession
+        reactor
+)
+

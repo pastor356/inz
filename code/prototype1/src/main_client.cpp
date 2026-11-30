@@ -21,8 +21,22 @@
 #include <signal.h>
 #include <unistd.h>
 
+void sigint(int signo) {
+	(void) signo;
+}
+
 int main(int argc, char* argv[]) {
-	enableLogger();
+	sigset_t mask;
+	struct sigaction act;
+
+	sigfillset(&mask);
+	sigdelset(&mask, SIGINT);
+	act.sa_flags = 0;
+	act.sa_handler = sigint;
+	sigfillset(&act.sa_mask);
+	sigaction(SIGINT, &act, NULL);
+
+	//enableLogger();
 	configureLogger("CLIENT");
 
 	if(argc < 6) {
@@ -49,17 +63,17 @@ int main(int argc, char* argv[]) {
 	packet = Serializer::serializeHandshake(
 		ROLE_PROD,
 		1,
-		true,
-		true,
+		false,
+		false,
 		RIGHTS_USR,
 		argv[1], // topic
 		argv[2], // login
 		argv[3], // password
-		"secret");
+		"dupa");
 	
 	conn->send(packet); // Handshake
 	Packet incoming;
-	auto status = conn->recv(incoming); // handshake ack
+	conn->recv(incoming); // handshake ack
 
 	//conn = std::make_unique<LiveMonitor>(std::move(conn), timer);
 	conn = std::make_unique<Qos1>(std::move(conn), timer);
@@ -83,8 +97,12 @@ int main(int argc, char* argv[]) {
 		sess->recv(incoming, MSG_DONTWAIT);
 	}
 
-	pause();
+	sigset_t suspendmask;
+	sigfillset(&suspendmask);
+	sigdelset(&suspendmask, SIGINT);
+	sigsuspend(&suspendmask);
+
+	std::cout << "\nCLIENT QUITS\n";
 
 	return(0);
 }
-

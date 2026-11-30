@@ -29,7 +29,7 @@ IConnection::Status ReconnectState::recv(Packet& packet, int flag) {
 		std::to_string(packet.header.size()) + " and " + 
 		std::to_string(packet.payload.size());
 
-	UserAuth sessionData = registry->findSession(reconHeader.sessionId);
+	auto sessionData = registry->findSession(reconHeader.sessionId);
 
 	if(registry->isEmpty(sessionData)) {
 		logError << "session's not found";

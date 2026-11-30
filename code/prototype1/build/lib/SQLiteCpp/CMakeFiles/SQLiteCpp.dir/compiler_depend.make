@@ -42,9 +42,7 @@ lib/SQLiteCpp/CMakeFiles/SQLiteCpp.dir/src/Backup.cpp.o: /home/pastor/Public/boo
   /usr/include/bits/stdint-intn.h \
   /usr/include/bits/stdint-least.h \
   /usr/include/bits/stdint-uintn.h \
-  /usr/include/bits/stdio.h \
   /usr/include/bits/stdio_lim.h \
-  /usr/include/bits/stdlib-bsearch.h \
   /usr/include/bits/stdlib-float.h \
   /usr/include/bits/struct_mutex.h \
   /usr/include/bits/struct_rwlock.h \
@@ -308,9 +306,7 @@ lib/SQLiteCpp/CMakeFiles/SQLiteCpp.dir/src/Column.cpp.o: /home/pastor/Public/boo
   /usr/include/bits/stdint-intn.h \
   /usr/include/bits/stdint-least.h \
   /usr/include/bits/stdint-uintn.h \
-  /usr/include/bits/stdio.h \
   /usr/include/bits/stdio_lim.h \
-  /usr/include/bits/stdlib-bsearch.h \
   /usr/include/bits/stdlib-float.h \
   /usr/include/bits/struct_mutex.h \
   /usr/include/bits/struct_rwlock.h \
@@ -557,9 +553,7 @@ lib/SQLiteCpp/CMakeFiles/SQLiteCpp.dir/src/Database.cpp.o: /home/pastor/Public/b
   /usr/include/bits/stdint-intn.h \
   /usr/include/bits/stdint-least.h \
   /usr/include/bits/stdint-uintn.h \
-  /usr/include/bits/stdio.h \
   /usr/include/bits/stdio_lim.h \
-  /usr/include/bits/stdlib-bsearch.h \
   /usr/include/bits/stdlib-float.h \
   /usr/include/bits/struct_mutex.h \
   /usr/include/bits/struct_rwlock.h \
@@ -818,9 +812,7 @@ lib/SQLiteCpp/CMakeFiles/SQLiteCpp.dir/src/Exception.cpp.o: /home/pastor/Public/
   /usr/include/bits/pthreadtypes.h \
   /usr/include/bits/select.h \
   /usr/include/bits/stdint-intn.h \
-  /usr/include/bits/stdio.h \
   /usr/include/bits/stdio_lim.h \
-  /usr/include/bits/stdlib-bsearch.h \
   /usr/include/bits/stdlib-float.h \
   /usr/include/bits/struct_mutex.h \
   /usr/include/bits/struct_rwlock.h \
@@ -991,9 +983,7 @@ lib/SQLiteCpp/CMakeFiles/SQLiteCpp.dir/src/Savepoint.cpp.o: /home/pastor/Public/
   /usr/include/bits/stdint-intn.h \
   /usr/include/bits/stdint-least.h \
   /usr/include/bits/stdint-uintn.h \
-  /usr/include/bits/stdio.h \
   /usr/include/bits/stdio_lim.h \
-  /usr/include/bits/stdlib-bsearch.h \
   /usr/include/bits/stdlib-float.h \
   /usr/include/bits/struct_mutex.h \
   /usr/include/bits/struct_rwlock.h \
@@ -1261,9 +1251,7 @@ lib/SQLiteCpp/CMakeFiles/SQLiteCpp.dir/src/Statement.cpp.o: /home/pastor/Public/
   /usr/include/bits/stdint-intn.h \
   /usr/include/bits/stdint-least.h \
   /usr/include/bits/stdint-uintn.h \
-  /usr/include/bits/stdio.h \
   /usr/include/bits/stdio_lim.h \
-  /usr/include/bits/stdlib-bsearch.h \
   /usr/include/bits/stdlib-float.h \
   /usr/include/bits/struct_mutex.h \
   /usr/include/bits/struct_rwlock.h \
@@ -1532,9 +1520,7 @@ lib/SQLiteCpp/CMakeFiles/SQLiteCpp.dir/src/Transaction.cpp.o: /home/pastor/Publi
   /usr/include/bits/stdint-intn.h \
   /usr/include/bits/stdint-least.h \
   /usr/include/bits/stdint-uintn.h \
-  /usr/include/bits/stdio.h \
   /usr/include/bits/stdio_lim.h \
-  /usr/include/bits/stdlib-bsearch.h \
   /usr/include/bits/stdlib-float.h \
   /usr/include/bits/struct_mutex.h \
   /usr/include/bits/struct_rwlock.h \
@@ -1846,7 +1832,15 @@ lib/SQLiteCpp/CMakeFiles/SQLiteCpp.dir/src/Database.cpp.o:
 
 /usr/include/sys/types.h:
 
-/usr/include/sys/select.h:
+/usr/include/c++/15/bits/fstream.tcc:
+
+/usr/include/c++/15/bits/memoryfwd.h:
+
+/usr/include/asm-generic/int-ll64.h:
+
+/usr/include/c++/15/bits/memory_resource.h:
+
+/usr/include/c++/15/bits/atomic_lockfree_defines.h:
 
 /usr/lib/gcc/x86_64-redhat-linux/15/include/stddef.h:
 
@@ -1912,13 +1906,7 @@ lib/SQLiteCpp/CMakeFiles/SQLiteCpp.dir/src/Column.cpp.o:
 
 /usr/include/c++/15/map:
 
-/usr/include/c++/15/bits/atomic_lockfree_defines.h:
-
-/usr/include/c++/15/bits/memory_resource.h:
-
 /usr/include/c++/15/bits/atomic_base.h:
-
-/usr/include/bits/stdio.h:
 
 /usr/include/pthread.h:
 
@@ -1962,10 +1950,6 @@ lib/SQLiteCpp/CMakeFiles/SQLiteCpp.dir/src/Column.cpp.o:
 
 /usr/include/bits/types/locale_t.h:
 
-/usr/include/c++/15/bits/charconv.h:
-
-/usr/include/bits/types/clock_t.h:
-
 /usr/include/c++/15/x86_64-redhat-linux/bits/error_constants.h:
 
 /usr/include/bits/errno.h:
@@ -1985,18 +1969,6 @@ lib/SQLiteCpp/CMakeFiles/SQLiteCpp.dir/src/Column.cpp.o:
 /usr/include/asm-generic/types.h:
 
 /usr/include/asm-generic/errno-base.h:
-
-/usr/include/bits/types/__sigset_t.h:
-
-lib/SQLiteCpp/CMakeFiles/SQLiteCpp.dir/src/Savepoint.cpp.o:
-
-/usr/include/c++/15/bit:
-
-/usr/include/c++/15/bits/allocator.h:
-
-/usr/include/asm-generic/posix_types.h:
-
-/usr/include/stdc-predef.h:
 
 /usr/include/bits/floatn.h:
 
@@ -2019,12 +1991,6 @@ lib/SQLiteCpp/CMakeFiles/SQLiteCpp.dir/src/Savepoint.cpp.o:
 /usr/include/c++/15/x86_64-redhat-linux/bits/gthr-default.h:
 
 /usr/include/bits/stdlib-float.h:
-
-/home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/SQLiteCpp/include/SQLiteCpp/Assertion.h:
-
-/usr/include/bits/types/__fpos_t.h:
-
-/home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/SQLiteCpp/src/Backup.cpp:
 
 /usr/include/bits/uintn-identity.h:
 
@@ -2052,11 +2018,7 @@ lib/SQLiteCpp/CMakeFiles/SQLiteCpp.dir/src/Savepoint.cpp.o:
 
 /usr/include/c++/15/x86_64-redhat-linux/bits/ctype_inline.h:
 
-/usr/include/asm-generic/int-ll64.h:
-
-/usr/include/c++/15/bits/fstream.tcc:
-
-/usr/include/c++/15/bits/memoryfwd.h:
+/usr/include/bits/types/__sigset_t.h:
 
 /usr/include/bits/pthread_stack_min-dynamic.h:
 
@@ -2078,9 +2040,29 @@ lib/SQLiteCpp/CMakeFiles/SQLiteCpp.dir/src/Savepoint.cpp.o:
 
 /usr/include/asm-generic/errno.h:
 
+/home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/SQLiteCpp/include/SQLiteCpp/Assertion.h:
+
+/home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/SQLiteCpp/src/Backup.cpp:
+
+/usr/include/bits/types/__fpos_t.h:
+
+/usr/include/c++/15/bits/charconv.h:
+
+/usr/include/bits/types/clock_t.h:
+
 /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/SQLiteCpp/include/SQLiteCpp/SQLiteCppExport.h:
 
 /usr/include/c++/15/cstdint:
+
+lib/SQLiteCpp/CMakeFiles/SQLiteCpp.dir/src/Savepoint.cpp.o:
+
+/usr/include/c++/15/bit:
+
+/usr/include/c++/15/bits/allocator.h:
+
+/usr/include/asm-generic/posix_types.h:
+
+/usr/include/stdc-predef.h:
 
 /usr/include/c++/15/bits/node_handle.h:
 
@@ -2130,10 +2112,6 @@ lib/SQLiteCpp/CMakeFiles/SQLiteCpp.dir/src/Savepoint.cpp.o:
 
 /usr/include/bits/select.h:
 
-/usr/include/sys/cdefs.h:
-
-/usr/include/c++/15/debug/assertions.h:
-
 /usr/include/bits/types/timer_t.h:
 
 /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/SQLiteCpp/include/SQLiteCpp/Statement.h:
@@ -2151,10 +2129,6 @@ lib/SQLiteCpp/CMakeFiles/SQLiteCpp.dir/src/Savepoint.cpp.o:
 /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/SQLiteCpp/include/SQLiteCpp/Database.h:
 
 /usr/include/c++/15/bits/utility.h:
-
-/usr/include/bits/stdlib-bsearch.h:
-
-/usr/include/c++/15/x86_64-redhat-linux/bits/c++config.h:
 
 /usr/include/c++/15/bits/locale_facets_nonio.h:
 
@@ -2366,6 +2340,8 @@ lib/SQLiteCpp/CMakeFiles/SQLiteCpp.dir/src/Statement.cpp.o:
 
 /usr/include/c++/15/x86_64-redhat-linux/bits/c++allocator.h:
 
+/usr/include/c++/15/x86_64-redhat-linux/bits/c++config.h:
+
 /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/SQLiteCpp/include/SQLiteCpp/Exception.h:
 
 /usr/include/c++/15/bits/codecvt.h:
@@ -2375,6 +2351,10 @@ lib/SQLiteCpp/CMakeFiles/SQLiteCpp.dir/src/Statement.cpp.o:
 /usr/include/c++/15/bits/chrono.h:
 
 /usr/include/c++/15/x86_64-redhat-linux/bits/cpu_defines.h:
+
+/usr/include/c++/15/debug/assertions.h:
+
+/usr/include/sys/cdefs.h:
 
 /usr/include/c++/15/x86_64-redhat-linux/bits/messages_members.h:
 
@@ -2419,3 +2399,5 @@ lib/SQLiteCpp/CMakeFiles/SQLiteCpp.dir/src/Statement.cpp.o:
 /usr/include/c++/15/ostream:
 
 /usr/include/strings.h:
+
+/usr/include/sys/select.h:

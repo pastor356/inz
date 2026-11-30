@@ -159,48 +159,6 @@ test/CMakeFiles/tests.dir/utest/QosMockTest.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/tests.dir/utest/QosMockTest.cpp.s"
 	cd /home/pastor/Public/books/VI_sem/inz/code/prototype1/build/test && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/pastor/Public/books/VI_sem/inz/code/prototype1/test/utest/QosMockTest.cpp -o CMakeFiles/tests.dir/utest/QosMockTest.cpp.s
 
-test/CMakeFiles/tests.dir/utest/session_test.cpp.o: test/CMakeFiles/tests.dir/flags.make
-test/CMakeFiles/tests.dir/utest/session_test.cpp.o: /home/pastor/Public/books/VI_sem/inz/code/prototype1/test/utest/session_test.cpp
-test/CMakeFiles/tests.dir/utest/session_test.cpp.o: test/CMakeFiles/tests.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/pastor/Public/books/VI_sem/inz/code/prototype1/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object test/CMakeFiles/tests.dir/utest/session_test.cpp.o"
-	cd /home/pastor/Public/books/VI_sem/inz/code/prototype1/build/test && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT test/CMakeFiles/tests.dir/utest/session_test.cpp.o -MF CMakeFiles/tests.dir/utest/session_test.cpp.o.d -o CMakeFiles/tests.dir/utest/session_test.cpp.o -c /home/pastor/Public/books/VI_sem/inz/code/prototype1/test/utest/session_test.cpp
-
-test/CMakeFiles/tests.dir/utest/session_test.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/tests.dir/utest/session_test.cpp.i"
-	cd /home/pastor/Public/books/VI_sem/inz/code/prototype1/build/test && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/pastor/Public/books/VI_sem/inz/code/prototype1/test/utest/session_test.cpp > CMakeFiles/tests.dir/utest/session_test.cpp.i
-
-test/CMakeFiles/tests.dir/utest/session_test.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/tests.dir/utest/session_test.cpp.s"
-	cd /home/pastor/Public/books/VI_sem/inz/code/prototype1/build/test && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/pastor/Public/books/VI_sem/inz/code/prototype1/test/utest/session_test.cpp -o CMakeFiles/tests.dir/utest/session_test.cpp.s
-
-test/CMakeFiles/tests.dir/utest/integrationQosSessionTest.cpp.o: test/CMakeFiles/tests.dir/flags.make
-test/CMakeFiles/tests.dir/utest/integrationQosSessionTest.cpp.o: /home/pastor/Public/books/VI_sem/inz/code/prototype1/test/utest/integrationQosSessionTest.cpp
-test/CMakeFiles/tests.dir/utest/integrationQosSessionTest.cpp.o: test/CMakeFiles/tests.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/pastor/Public/books/VI_sem/inz/code/prototype1/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object test/CMakeFiles/tests.dir/utest/integrationQosSessionTest.cpp.o"
-	cd /home/pastor/Public/books/VI_sem/inz/code/prototype1/build/test && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT test/CMakeFiles/tests.dir/utest/integrationQosSessionTest.cpp.o -MF CMakeFiles/tests.dir/utest/integrationQosSessionTest.cpp.o.d -o CMakeFiles/tests.dir/utest/integrationQosSessionTest.cpp.o -c /home/pastor/Public/books/VI_sem/inz/code/prototype1/test/utest/integrationQosSessionTest.cpp
-
-test/CMakeFiles/tests.dir/utest/integrationQosSessionTest.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/tests.dir/utest/integrationQosSessionTest.cpp.i"
-	cd /home/pastor/Public/books/VI_sem/inz/code/prototype1/build/test && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/pastor/Public/books/VI_sem/inz/code/prototype1/test/utest/integrationQosSessionTest.cpp > CMakeFiles/tests.dir/utest/integrationQosSessionTest.cpp.i
-
-test/CMakeFiles/tests.dir/utest/integrationQosSessionTest.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/tests.dir/utest/integrationQosSessionTest.cpp.s"
-	cd /home/pastor/Public/books/VI_sem/inz/code/prototype1/build/test && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/pastor/Public/books/VI_sem/inz/code/prototype1/test/utest/integrationQosSessionTest.cpp -o CMakeFiles/tests.dir/utest/integrationQosSessionTest.cpp.s
-
-test/CMakeFiles/tests.dir/utest/reactor_test.cpp.o: test/CMakeFiles/tests.dir/flags.make
-test/CMakeFiles/tests.dir/utest/reactor_test.cpp.o: /home/pastor/Public/books/VI_sem/inz/code/prototype1/test/utest/reactor_test.cpp
-test/CMakeFiles/tests.dir/utest/reactor_test.cpp.o: test/CMakeFiles/tests.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/pastor/Public/books/VI_sem/inz/code/prototype1/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object test/CMakeFiles/tests.dir/utest/reactor_test.cpp.o"
-	cd /home/pastor/Public/books/VI_sem/inz/code/prototype1/build/test && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT test/CMakeFiles/tests.dir/utest/reactor_test.cpp.o -MF CMakeFiles/tests.dir/utest/reactor_test.cpp.o.d -o CMakeFiles/tests.dir/utest/reactor_test.cpp.o -c /home/pastor/Public/books/VI_sem/inz/code/prototype1/test/utest/reactor_test.cpp
-
-test/CMakeFiles/tests.dir/utest/reactor_test.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/tests.dir/utest/reactor_test.cpp.i"
-	cd /home/pastor/Public/books/VI_sem/inz/code/prototype1/build/test && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/pastor/Public/books/VI_sem/inz/code/prototype1/test/utest/reactor_test.cpp > CMakeFiles/tests.dir/utest/reactor_test.cpp.i
-
-test/CMakeFiles/tests.dir/utest/reactor_test.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/tests.dir/utest/reactor_test.cpp.s"
-	cd /home/pastor/Public/books/VI_sem/inz/code/prototype1/build/test && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/pastor/Public/books/VI_sem/inz/code/prototype1/test/utest/reactor_test.cpp -o CMakeFiles/tests.dir/utest/reactor_test.cpp.s
-
 # Object files for target tests
 tests_OBJECTS = \
 "CMakeFiles/tests.dir/utest/maintest_gtest.cpp.o" \
@@ -208,10 +166,7 @@ tests_OBJECTS = \
 "CMakeFiles/tests.dir/utest/resolver_test.cpp.o" \
 "CMakeFiles/tests.dir/utest/test_network.cpp.o" \
 "CMakeFiles/tests.dir/utest/first_mock.cpp.o" \
-"CMakeFiles/tests.dir/utest/QosMockTest.cpp.o" \
-"CMakeFiles/tests.dir/utest/session_test.cpp.o" \
-"CMakeFiles/tests.dir/utest/integrationQosSessionTest.cpp.o" \
-"CMakeFiles/tests.dir/utest/reactor_test.cpp.o"
+"CMakeFiles/tests.dir/utest/QosMockTest.cpp.o"
 
 # External object files for target tests
 tests_EXTERNAL_OBJECTS =
@@ -222,9 +177,6 @@ test/tests: test/CMakeFiles/tests.dir/utest/resolver_test.cpp.o
 test/tests: test/CMakeFiles/tests.dir/utest/test_network.cpp.o
 test/tests: test/CMakeFiles/tests.dir/utest/first_mock.cpp.o
 test/tests: test/CMakeFiles/tests.dir/utest/QosMockTest.cpp.o
-test/tests: test/CMakeFiles/tests.dir/utest/session_test.cpp.o
-test/tests: test/CMakeFiles/tests.dir/utest/integrationQosSessionTest.cpp.o
-test/tests: test/CMakeFiles/tests.dir/utest/reactor_test.cpp.o
 test/tests: test/CMakeFiles/tests.dir/build.make
 test/tests: test/CMakeFiles/tests.dir/compiler_depend.ts
 test/tests: lib/reactor/libreactor.so
@@ -238,7 +190,7 @@ test/tests: lib/SQLiteCpp/libSQLiteCpp.so.1
 test/tests: lib/SQLiteCpp/sqlite3/libsqlite3.so
 test/tests: lib/libgtest.so.1.12.1
 test/tests: test/CMakeFiles/tests.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/pastor/Public/books/VI_sem/inz/code/prototype1/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Linking CXX executable tests"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/pastor/Public/books/VI_sem/inz/code/prototype1/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Linking CXX executable tests"
 	cd /home/pastor/Public/books/VI_sem/inz/code/prototype1/build/test && $(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/tests.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.

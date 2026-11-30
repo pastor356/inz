@@ -14,7 +14,8 @@ Packet serializeInitial(bool isReconnect = false);
 Packet serializeReconnect(uint16_t sessionId);
 Packet serializeSession(uint16_t sessionId);
 Packet serializeData(std::string const& topic);
-};
+
+}; // namespace Serializer
 
 
 #ifndef MsgType_Pos

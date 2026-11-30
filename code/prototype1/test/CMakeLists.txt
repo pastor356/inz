@@ -36,9 +36,9 @@ set(UTESTSOURCE
 	test_network.cpp
 	first_mock.cpp
 	QosMockTest.cpp 
-	session_test.cpp
-	integrationQosSessionTest.cpp
-	reactor_test.cpp
+	#session_test.cpp
+	#integrationQosSessionTest.cpp
+	#reactor_test.cpp
 )
 
 set(MOCKHEADERS

@@ -50,7 +50,7 @@ IConnection::Status Qos1::recv(Packet& packet, int flag) const {
 		if(iter != pendingMessages.end() && iter->second.state == QosState::WAIT_PUBACK) 
 			pendingMessages.erase(iter);
 
-		return(this->recv(packet, flag));
+		return(this->recv(packet, flag | MSG_DONTWAIT));
 	}
 
 	trimQosHeader(packet.header); 

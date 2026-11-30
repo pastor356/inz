@@ -18,7 +18,7 @@ Handshaker::Handshaker(std::shared_ptr<IStateContext> ctx,
 
 IConnection::Status Handshaker::recv(Packet& packet, int flag) {
 	const char* methodName = "Handshaker::recv(Packet&, int)";
-	auto status = connection->recv(packet, flag);
+	connection->recv(packet, flag);
 	uint8_t ackByte = 0;
 	Packet ackPacket;
 
@@ -84,7 +84,7 @@ IConnection::Status Handshaker::recv(Packet& packet, int flag) {
 	}
 
 	if(auto strong = context.lock()) {
-		strong->changeStateSession(std::move(connection), strong, sc.authData);
+		strong->changeStateSession(std::move(connection), strong, sc);
 	} else 
 		logError << "Handshaker::recv() failed: context ptr is nullptr";
 

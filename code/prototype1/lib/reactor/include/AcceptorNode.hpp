@@ -10,7 +10,7 @@ public:
 	int getDescriptor() const override;
 
 	void changeStateSession(std::unique_ptr<IConnection>, 
-			std::shared_ptr<IStateContext>, UserAuth) override {
+			std::shared_ptr<IStateContext>, SessionConfig) override {
         throw std::logic_error("AcceptorNode: changeStateSession not supported");
     }
 
@@ -35,6 +35,8 @@ public:
     IConnection::Status send(Packet&, int) override { 
 		throw std::logic_error("AcceptorNode: send not supported"); 
 	}
+
+	std::string getTopic() const override { return(std::string{}); }
 
 	void changeState(std::shared_ptr<IConnectionHandler> newState) override {
 		(void) newState;

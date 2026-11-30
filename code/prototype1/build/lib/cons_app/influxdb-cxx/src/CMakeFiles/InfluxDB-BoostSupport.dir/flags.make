@@ -6,7 +6,7 @@ CXX_DEFINES =
 
 CXX_INCLUDES = -I/home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/cons_app/influxdb-cxx/src -I/home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/cons_app/influxdb-cxx/include -I/home/pastor/Public/books/VI_sem/inz/code/prototype1/build/lib/cons_app/influxdb-cxx/src
 
-CXX_FLAGS = 	-O0	-Wall	-Wextra	-Wunused	-Wno-error=maybe-uninitialized	-Wcast-align	-Winvalid-pch	-Wmissing-include-dirs	-g -O2 -g -DNDEBUG -std=c++20 -fPIC -fvisibility=hidden -fvisibility-inlines-hidden
+CXX_FLAGS = 	-O0	-Wall	-Wextra	-Wunused	-Wno-error=maybe-uninitialized	-Wcast-align	-Winvalid-pch	-Wmissing-include-dirs	-g -g -std=c++20 -fPIC -fvisibility=hidden -fvisibility-inlines-hidden
 
 # Custom options: lib/cons_app/influxdb-cxx/src/CMakeFiles/InfluxDB-BoostSupport.dir/UDP.cxx.o_OPTIONS = -Wno-null-dereference
 

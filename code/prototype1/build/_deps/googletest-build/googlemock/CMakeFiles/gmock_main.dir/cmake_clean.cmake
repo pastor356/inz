@@ -1,5 +1,5 @@
 file(REMOVE_RECURSE
-  "../../../bin/libgmock_main.pdb"
+  "../../../bin/libgmock_mainpdb_debug_postfix-NOTFOUND.pdb"
   "../../../lib/.1.12.1"
   "../../../lib/libgmock_main.so"
   "../../../lib/libgmock_main.so.1.12.1"

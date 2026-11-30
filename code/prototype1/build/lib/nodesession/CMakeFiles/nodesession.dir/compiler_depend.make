@@ -38,9 +38,7 @@ lib/nodesession/CMakeFiles/nodesession.dir/src/CacheAccessor.cpp.o: /home/pastor
   /usr/include/bits/stdint-intn.h \
   /usr/include/bits/stdint-least.h \
   /usr/include/bits/stdint-uintn.h \
-  /usr/include/bits/stdio.h \
   /usr/include/bits/stdio_lim.h \
-  /usr/include/bits/stdlib-bsearch.h \
   /usr/include/bits/stdlib-float.h \
   /usr/include/bits/struct_mutex.h \
   /usr/include/bits/struct_rwlock.h \
@@ -273,9 +271,7 @@ lib/nodesession/CMakeFiles/nodesession.dir/src/DatabaseAccessor.cpp.o: /home/pas
   /usr/include/bits/stdint-intn.h \
   /usr/include/bits/stdint-least.h \
   /usr/include/bits/stdint-uintn.h \
-  /usr/include/bits/stdio.h \
   /usr/include/bits/stdio_lim.h \
-  /usr/include/bits/stdlib-bsearch.h \
   /usr/include/bits/stdlib-float.h \
   /usr/include/bits/struct_mutex.h \
   /usr/include/bits/struct_rwlock.h \
@@ -385,6 +381,7 @@ lib/nodesession/CMakeFiles/nodesession.dir/src/DatabaseAccessor.cpp.o: /home/pas
   /usr/include/c++/15/bits/sstream.tcc \
   /usr/include/c++/15/bits/std_abs.h \
   /usr/include/c++/15/bits/stl_algobase.h \
+  /usr/include/c++/15/bits/stl_bvector.h \
   /usr/include/c++/15/bits/stl_construct.h \
   /usr/include/c++/15/bits/stl_function.h \
   /usr/include/c++/15/bits/stl_iterator.h \
@@ -400,6 +397,7 @@ lib/nodesession/CMakeFiles/nodesession.dir/src/DatabaseAccessor.cpp.o: /home/pas
   /usr/include/c++/15/bits/stl_tempbuf.h \
   /usr/include/c++/15/bits/stl_tree.h \
   /usr/include/c++/15/bits/stl_uninitialized.h \
+  /usr/include/c++/15/bits/stl_vector.h \
   /usr/include/c++/15/bits/stream_iterator.h \
   /usr/include/c++/15/bits/streambuf.tcc \
   /usr/include/c++/15/bits/streambuf_iterator.h \
@@ -410,6 +408,7 @@ lib/nodesession/CMakeFiles/nodesession.dir/src/DatabaseAccessor.cpp.o: /home/pas
   /usr/include/c++/15/bits/uses_allocator.h \
   /usr/include/c++/15/bits/uses_allocator_args.h \
   /usr/include/c++/15/bits/utility.h \
+  /usr/include/c++/15/bits/vector.tcc \
   /usr/include/c++/15/bits/version.h \
   /usr/include/c++/15/cassert \
   /usr/include/c++/15/cctype \
@@ -464,6 +463,7 @@ lib/nodesession/CMakeFiles/nodesession.dir/src/DatabaseAccessor.cpp.o: /home/pas
   /usr/include/c++/15/typeinfo \
   /usr/include/c++/15/unordered_map \
   /usr/include/c++/15/utility \
+  /usr/include/c++/15/vector \
   /usr/include/c++/15/x86_64-redhat-linux/bits/atomic_word.h \
   /usr/include/c++/15/x86_64-redhat-linux/bits/c++allocator.h \
   /usr/include/c++/15/x86_64-redhat-linux/bits/c++config.h \
@@ -578,9 +578,7 @@ lib/nodesession/CMakeFiles/nodesession.dir/src/Handshaker.cpp.o: /home/pastor/Pu
   /usr/include/bits/stdint-intn.h \
   /usr/include/bits/stdint-least.h \
   /usr/include/bits/stdint-uintn.h \
-  /usr/include/bits/stdio.h \
   /usr/include/bits/stdio_lim.h \
-  /usr/include/bits/stdlib-bsearch.h \
   /usr/include/bits/stdlib-float.h \
   /usr/include/bits/struct_mutex.h \
   /usr/include/bits/struct_rwlock.h \
@@ -891,9 +889,7 @@ lib/nodesession/CMakeFiles/nodesession.dir/src/InitialState.cpp.o: /home/pastor/
   /usr/include/bits/stdint-intn.h \
   /usr/include/bits/stdint-least.h \
   /usr/include/bits/stdint-uintn.h \
-  /usr/include/bits/stdio.h \
   /usr/include/bits/stdio_lim.h \
-  /usr/include/bits/stdlib-bsearch.h \
   /usr/include/bits/stdlib-float.h \
   /usr/include/bits/struct_mutex.h \
   /usr/include/bits/struct_rwlock.h \
@@ -1205,9 +1201,7 @@ lib/nodesession/CMakeFiles/nodesession.dir/src/MonitoredNode.cpp.o: /home/pastor
   /usr/include/bits/stdint-intn.h \
   /usr/include/bits/stdint-least.h \
   /usr/include/bits/stdint-uintn.h \
-  /usr/include/bits/stdio.h \
   /usr/include/bits/stdio_lim.h \
-  /usr/include/bits/stdlib-bsearch.h \
   /usr/include/bits/stdlib-float.h \
   /usr/include/bits/struct_mutex.h \
   /usr/include/bits/struct_rwlock.h \
@@ -1463,6 +1457,7 @@ lib/nodesession/CMakeFiles/nodesession.dir/src/NodeRegistry.cpp.o: /home/pastor/
   /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/nodesession/include/IDataAccessor.hpp \
   /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/nodesession/include/IStateContext.hpp \
   /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/nodesession/include/NodeRegistry.hpp \
+  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/nodesession/include/SessionConfig.hpp \
   /usr/include/alloca.h \
   /usr/include/arpa/inet.h \
   /usr/include/asm-generic/bitsperlong.h \
@@ -1510,9 +1505,7 @@ lib/nodesession/CMakeFiles/nodesession.dir/src/NodeRegistry.cpp.o: /home/pastor/
   /usr/include/bits/stdint-intn.h \
   /usr/include/bits/stdint-least.h \
   /usr/include/bits/stdint-uintn.h \
-  /usr/include/bits/stdio.h \
   /usr/include/bits/stdio_lim.h \
-  /usr/include/bits/stdlib-bsearch.h \
   /usr/include/bits/stdlib-float.h \
   /usr/include/bits/struct_mutex.h \
   /usr/include/bits/struct_rwlock.h \
@@ -1817,9 +1810,7 @@ lib/nodesession/CMakeFiles/nodesession.dir/src/ReconnectState.cpp.o: /home/pasto
   /usr/include/bits/stdint-intn.h \
   /usr/include/bits/stdint-least.h \
   /usr/include/bits/stdint-uintn.h \
-  /usr/include/bits/stdio.h \
   /usr/include/bits/stdio_lim.h \
-  /usr/include/bits/stdlib-bsearch.h \
   /usr/include/bits/stdlib-float.h \
   /usr/include/bits/struct_mutex.h \
   /usr/include/bits/struct_rwlock.h \
@@ -2075,6 +2066,7 @@ lib/nodesession/CMakeFiles/nodesession.dir/src/Session.cpp.o: /home/pastor/Publi
   /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/nodesession/include/IDataAccessor.hpp \
   /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/nodesession/include/IStateContext.hpp \
   /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/nodesession/include/Session.hpp \
+  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/nodesession/include/SessionConfig.hpp \
   /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/nodesession/include/TimerQueue.hpp \
   /usr/include/alloca.h \
   /usr/include/arpa/inet.h \
@@ -2123,9 +2115,7 @@ lib/nodesession/CMakeFiles/nodesession.dir/src/Session.cpp.o: /home/pastor/Publi
   /usr/include/bits/stdint-intn.h \
   /usr/include/bits/stdint-least.h \
   /usr/include/bits/stdint-uintn.h \
-  /usr/include/bits/stdio.h \
   /usr/include/bits/stdio_lim.h \
-  /usr/include/bits/stdlib-bsearch.h \
   /usr/include/bits/stdlib-float.h \
   /usr/include/bits/struct_mutex.h \
   /usr/include/bits/struct_rwlock.h \
@@ -2379,6 +2369,7 @@ lib/nodesession/CMakeFiles/nodesession.dir/src/SessionClient.cpp.o: /home/pastor
   /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/nodesession/include/IStateContext.hpp \
   /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/nodesession/include/Session.hpp \
   /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/nodesession/include/SessionClient.hpp \
+  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/nodesession/include/SessionConfig.hpp \
   /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/nodesession/include/TimerQueue.hpp \
   /usr/include/alloca.h \
   /usr/include/arpa/inet.h \
@@ -2427,9 +2418,7 @@ lib/nodesession/CMakeFiles/nodesession.dir/src/SessionClient.cpp.o: /home/pastor
   /usr/include/bits/stdint-intn.h \
   /usr/include/bits/stdint-least.h \
   /usr/include/bits/stdint-uintn.h \
-  /usr/include/bits/stdio.h \
   /usr/include/bits/stdio_lim.h \
-  /usr/include/bits/stdlib-bsearch.h \
   /usr/include/bits/stdlib-float.h \
   /usr/include/bits/struct_mutex.h \
   /usr/include/bits/struct_rwlock.h \
@@ -2681,6 +2670,7 @@ lib/nodesession/CMakeFiles/nodesession.dir/src/TerminatedState.cpp.o: /home/past
   /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/nodesession/include/IConnectionHandler.hpp \
   /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/nodesession/include/IDataAccessor.hpp \
   /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/nodesession/include/IStateContext.hpp \
+  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/nodesession/include/SessionConfig.hpp \
   /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/nodesession/include/TerminatedState.hpp \
   /usr/include/alloca.h \
   /usr/include/arpa/inet.h \
@@ -2729,9 +2719,7 @@ lib/nodesession/CMakeFiles/nodesession.dir/src/TerminatedState.cpp.o: /home/past
   /usr/include/bits/stdint-intn.h \
   /usr/include/bits/stdint-least.h \
   /usr/include/bits/stdint-uintn.h \
-  /usr/include/bits/stdio.h \
   /usr/include/bits/stdio_lim.h \
-  /usr/include/bits/stdlib-bsearch.h \
   /usr/include/bits/stdlib-float.h \
   /usr/include/bits/struct_mutex.h \
   /usr/include/bits/struct_rwlock.h \
@@ -2978,6 +2966,7 @@ lib/nodesession/CMakeFiles/nodesession.dir/src/TimerQueue.cpp.o: /home/pastor/Pu
   /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/nodesession/include/IConnectionHandler.hpp \
   /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/nodesession/include/IDataAccessor.hpp \
   /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/nodesession/include/IStateContext.hpp \
+  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/nodesession/include/SessionConfig.hpp \
   /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/nodesession/include/TimerQueue.hpp \
   /usr/include/alloca.h \
   /usr/include/arpa/inet.h \
@@ -3026,9 +3015,7 @@ lib/nodesession/CMakeFiles/nodesession.dir/src/TimerQueue.cpp.o: /home/pastor/Pu
   /usr/include/bits/stdint-intn.h \
   /usr/include/bits/stdint-least.h \
   /usr/include/bits/stdint-uintn.h \
-  /usr/include/bits/stdio.h \
   /usr/include/bits/stdio_lim.h \
-  /usr/include/bits/stdlib-bsearch.h \
   /usr/include/bits/stdlib-float.h \
   /usr/include/bits/struct_mutex.h \
   /usr/include/bits/struct_rwlock.h \
@@ -3288,6 +3275,7 @@ lib/nodesession/libnodesession.so: lib/SQLiteCpp/libSQLiteCpp.so.1 \
   /usr/lib/gcc/x86_64-redhat-linux/15/libstdc++.so \
   /usr/lib64/libc_nonshared.a \
   lib/nodesession/CMakeFiles/nodesession.dir/src/CacheAccessor.cpp.o \
+  lib/nodesession/CMakeFiles/nodesession.dir/src/DatabaseAccessor.cpp.o \
   lib/nodesession/CMakeFiles/nodesession.dir/src/Handshaker.cpp.o \
   lib/nodesession/CMakeFiles/nodesession.dir/src/InitialState.cpp.o \
   lib/nodesession/CMakeFiles/nodesession.dir/src/MonitoredNode.cpp.o \
@@ -3350,8 +3338,6 @@ lib/SQLiteCpp/libSQLiteCpp.so.1:
 /usr/include/sys/socket.h:
 
 /usr/include/linux/close_range.h:
-
-/usr/include/c++/15/vector:
 
 /usr/include/c++/15/functional:
 
@@ -3422,6 +3408,8 @@ lib/nodesession/CMakeFiles/nodesession.dir/src/MonitoredNode.cpp.o:
 /usr/include/c++/15/x86_64-redhat-linux/bits/time_members.h:
 
 /usr/include/c++/15/x86_64-redhat-linux/bits/messages_members.h:
+
+/usr/include/c++/15/vector:
 
 /usr/lib/gcc/x86_64-redhat-linux/15/crtendS.o:
 
@@ -3577,14 +3565,6 @@ lib/decorator/libdecorator.so:
 
 /usr/include/c++/15/bits/fs_ops.h:
 
-/usr/lib64/crtn.o:
-
-/usr/include/c++/15/bits/ios_base.h:
-
-/usr/include/c++/15/sstream:
-
-/usr/include/wchar.h:
-
 /usr/include/c++/15/ext/concurrence.h:
 
 /usr/include/c++/15/bits/exception_ptr.h:
@@ -3600,6 +3580,12 @@ lib/decorator/libdecorator.so:
 /usr/include/bits/long-double.h:
 
 /usr/include/bits/uintn-identity.h:
+
+/usr/include/c++/15/bits/stl_relops.h:
+
+/usr/include/c++/15/bits/stl_algobase.h:
+
+/usr/include/c++/15/clocale:
 
 /usr/include/bits/struct_mutex.h:
 
@@ -3618,6 +3604,14 @@ lib/decorator/libdecorator.so:
 /usr/include/c++/15/x86_64-redhat-linux/bits/gthr-default.h:
 
 /usr/include/bits/stdlib-float.h:
+
+/usr/lib64/crtn.o:
+
+/usr/include/c++/15/bits/ios_base.h:
+
+/usr/include/c++/15/sstream:
+
+/usr/include/wchar.h:
 
 /usr/include/asm/posix_types.h:
 
@@ -3691,6 +3685,8 @@ lib/nodesession/CMakeFiles/nodesession.dir/src/Session.cpp.o:
 
 /usr/include/c++/15/iostream:
 
+/usr/include/c++/15/bits/std_abs.h:
+
 /usr/include/asm-generic/errno-base.h:
 
 /usr/include/asm-generic/bitsperlong.h:
@@ -3735,21 +3731,9 @@ lib/nodesession/CMakeFiles/nodesession.dir/src/Session.cpp.o:
 
 /usr/include/bits/types/__fpos64_t.h:
 
-/usr/include/c++/15/bits/ostream_insert.h:
-
-/usr/include/bits/types/error_t.h:
-
 /usr/include/bits/types/cookie_io_functions_t.h:
 
-/usr/include/bits/stdio.h:
-
-/usr/include/c++/15/bits/atomic_base.h:
-
 /usr/include/bits/types/struct_timeval.h:
-
-/usr/include/bits/stdlib-bsearch.h:
-
-/usr/include/c++/15/x86_64-redhat-linux/bits/c++config.h:
 
 /usr/include/bits/types/time_t.h:
 
@@ -3766,6 +3750,10 @@ lib/nodesession/CMakeFiles/nodesession.dir/src/Session.cpp.o:
 /usr/include/bits/stdint-uintn.h:
 
 /usr/include/asm/errno.h:
+
+/usr/include/c++/15/bits/ostream_insert.h:
+
+/usr/include/bits/types/error_t.h:
 
 /usr/include/bits/types.h:
 
@@ -3785,25 +3773,17 @@ lib/nodesession/CMakeFiles/nodesession.dir/src/Session.cpp.o:
 
 /usr/include/bits/atomic_wide_counter.h:
 
-/usr/include/c++/15/bits/basic_string.tcc:
-
-/usr/include/c++/15/bits/streambuf.tcc:
-
-/usr/include/c++/15/bits/std_abs.h:
-
 lib/nodesession/CMakeFiles/nodesession.dir/src/NodeRegistry.cpp.o:
+
+/usr/include/c++/15/typeinfo:
 
 /usr/include/bits/stdint-intn.h:
 
 /usr/include/bits/types/clockid_t.h:
 
-/usr/include/c++/15/typeinfo:
+/usr/include/c++/15/bits/basic_string.tcc:
 
-/usr/include/c++/15/bits/stl_relops.h:
-
-/usr/include/c++/15/bits/stl_algobase.h:
-
-/usr/include/c++/15/clocale:
+/usr/include/c++/15/bits/streambuf.tcc:
 
 /usr/include/c++/15/bits/ptr_traits.h:
 
@@ -3858,6 +3838,8 @@ lib/nodesession/CMakeFiles/nodesession.dir/src/NodeRegistry.cpp.o:
 /usr/include/c++/15/bits/shared_ptr.h:
 
 /usr/include/c++/15/bits/uses_allocator_args.h:
+
+lib/nodesession/CMakeFiles/nodesession.dir/src/DatabaseAccessor.cpp.o:
 
 /usr/include/netinet/in.h:
 
@@ -3959,6 +3941,8 @@ lib/nodesession/CMakeFiles/nodesession.dir/src/NodeRegistry.cpp.o:
 
 /usr/include/c++/15/x86_64-redhat-linux/bits/c++allocator.h:
 
+/usr/include/c++/15/x86_64-redhat-linux/bits/c++config.h:
+
 /usr/include/c++/15/debug/assertions.h:
 
 /usr/include/sys/cdefs.h:
@@ -4038,6 +4022,8 @@ lib/nodesession/CMakeFiles/nodesession.dir/src/Handshaker.cpp.o:
 /usr/include/c++/15/bits/istream.tcc:
 
 /usr/include/c++/15/bits/allocated_ptr.h:
+
+/usr/include/c++/15/bits/atomic_base.h:
 
 /usr/include/c++/15/bits/std_function.h:
 

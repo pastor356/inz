@@ -188,6 +188,19 @@ client/fast:
 .PHONY : client/fast
 
 #=============================================================================
+# Target rules for targets named cons_client
+
+# Build rule for target.
+cons_client: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 cons_client
+.PHONY : cons_client
+
+# fast build rule for target.
+cons_client/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cons_client.dir/build.make CMakeFiles/cons_client.dir/build
+.PHONY : cons_client/fast
+
+#=============================================================================
 # Target rules for targets named common
 
 # Build rule for target.
@@ -482,6 +495,30 @@ src/main_client.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/client.dir/build.make CMakeFiles/client.dir/src/main_client.cpp.s
 .PHONY : src/main_client.cpp.s
 
+src/main_cons_client.o: src/main_cons_client.cpp.o
+.PHONY : src/main_cons_client.o
+
+# target to build an object file
+src/main_cons_client.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cons_client.dir/build.make CMakeFiles/cons_client.dir/src/main_cons_client.cpp.o
+.PHONY : src/main_cons_client.cpp.o
+
+src/main_cons_client.i: src/main_cons_client.cpp.i
+.PHONY : src/main_cons_client.i
+
+# target to preprocess a source file
+src/main_cons_client.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cons_client.dir/build.make CMakeFiles/cons_client.dir/src/main_cons_client.cpp.i
+.PHONY : src/main_cons_client.cpp.i
+
+src/main_cons_client.s: src/main_cons_client.cpp.s
+.PHONY : src/main_cons_client.s
+
+# target to generate assembly for a file
+src/main_cons_client.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cons_client.dir/build.make CMakeFiles/cons_client.dir/src/main_cons_client.cpp.s
+.PHONY : src/main_cons_client.cpp.s
+
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -504,6 +541,7 @@ help:
 	@echo "... common"
 	@echo "... consApp"
 	@echo "... cons_app"
+	@echo "... cons_client"
 	@echo "... decorator"
 	@echo "... gmock"
 	@echo "... gmock_main"
@@ -521,6 +559,9 @@ help:
 	@echo "... src/main_client.o"
 	@echo "... src/main_client.i"
 	@echo "... src/main_client.s"
+	@echo "... src/main_cons_client.o"
+	@echo "... src/main_cons_client.i"
+	@echo "... src/main_cons_client.s"
 .PHONY : help
 
 

@@ -29,92 +29,93 @@ DatabaseAccessor::DatabaseAccessor(std::string const& dbFilename): dbase(openAnd
       getTopicsQuery(dbase,
           "SELECT topic FROM topics"),
       addTopicQuery(dbase,
-          "INSERT OR IGNORE INTO topics(topic) VALUES (?)")
+          "INSERT OR IGNORE INTO topics(topic) VALUES (?)"),
+	  getUserQuery(dbase,
+		  "SELECT * FROM usr WHERE login == (?)")
 {} 
 
 
-IDataAccessor::AccessorStatus DatabaseAccessor::authorize(UserAuth const& auth) const { 
-	std::vector<std::string> dbResponse;
+IDataAccessor::AccessorStatus DatabaseAccessor::authorize(UserAuth const& auth) const {
+    authorizeQuery.reset();
+    authorizeQuery.clearBindings();
+    authorizeQuery.bind(1, auth.login);
 
-	authorizeQuery.bind(1, auth.login);
-	authorizeQuery.executeStep();
+    if (!authorizeQuery.executeStep()) {
+        authorizeQuery.reset();
+        return IDataAccessor::AccessorStatus::INVALID_PASSWORD;
+    }
 
-	ssize_t ncols;
-	try {
-		ncols = authorizeQuery.getColumnCount();
-	} catch(std::exception &ex) {
-		logError << ex.what();
-		return(IDataAccessor::AccessorStatus::ERROR);
-	}
+    const std::string password = authorizeQuery.getColumn(0).getString();
+    const std::string secret   = authorizeQuery.getColumn(1).getString();
+    const int         rights   = authorizeQuery.getColumn(2).getInt();
 
-	try {
-		for(size_t i = 0; i < ncols; ++i) 
-			dbResponse.push_back(query.getColumn(i));
-	} catch(std::exception& ex) {
-		logError << ex.what();
-	}
+    authorizeQuery.reset();
 
-	if(auth.password == dbResponse[DataPos::PASSWORD]) {
-		if(auth.secret == dbResponse[DataPos::SECRET]) {
-			if(auth.rights == dbResponse[DataPos::RIGHTS]) {
-				return(IDataAccessor::AccessorStatus::SUCCESS);
-			} else {
-				return(IDataAccessor::AccessorStatus::FAILURE);
-			}
-		} else {
-			return(IDataAccessor::AccessorStatus::INVALID_SECRET);
-		}
-	} else {
-		return(IDataAccessor::AccessorStatus::INVALID_PASSWORD);
-	}
+    if (auth.password != password) return IDataAccessor::AccessorStatus::INVALID_PASSWORD;
+    if (auth.secret   != secret)   return IDataAccessor::AccessorStatus::INVALID_SECRET;
+    if (auth.rights   != rights)   return IDataAccessor::AccessorStatus::FAILURE;
 
+    return IDataAccessor::AccessorStatus::SUCCESS;
 }
 
 
 
-void Database::getTopics(TopicSet& topicSet) const {
-	std::vector<std::string> dbResponse;
+void DatabaseAccessor::getTopics(TopicSet& topicSet) const {
+    getTopicsQuery.reset();
+    getTopicsQuery.clearBindings();
 
-	getTopicsQuery.executeStep();
+    while (getTopicsQuery.executeStep()) {
+        topicSet.insert(getTopicsQuery.getColumn(0).getString());
+    }
 
-	size_t ncols = getTopicsQuery.getColumnCount(); 
-
-	try {
-		for(size_t i = 0; i < ncols; ++i) 
-			dbResponse.push_back(query.getColumn(i));
-	} catch(std::exception& ex) {
-		logError << ex.what();
-		return(IDataAccessor::AccessorStatus::ERROR);
-	}
-
-	for(auto topic: dbResponse) {
-		topicSet.insert(topic);
-	}
-
-	return(IDataAccessor::AccessorStatus::SUCCESS);
+    getTopicsQuery.reset();
 }
 
 
-IDataAccessor::AccessorStatus DatabaseAccessor::createUser(UserAuth const& auth) const {
+IDataAccessor::AccessorStatus DatabaseAccessor::createUser(UserAuth const& auth) {
+	const char* methodName = "DatabaseAccessor::createUser(UserAuth const&)";
 	std::vector<std::string> dbResponse;
-	ssize_t ncols;
+
+	createUserQuery.reset();
+	createUserQuery.clearBindings();
 
 	createUserQuery.bind(1, auth.login);
 	createUserQuery.bind(2, auth.password);
 	createUserQuery.bind(3, auth.secret);
 	createUserQuery.bind(4, auth.rights);
-	createUserQuery.bind(5, auth.rights);
-	createUserQuery.executeStep();
-
-	ncols = createUserQuery.getColumnCount();
-
 	try {
-		for(size_t i = 0; i < ncols; ++i) 
-			dbResponse.push_back(query.getColumn(i));
-	} catch(std::exception& ex) {
-		logError << ex.what();
-		return(IDataAccessor::AccessorStatus::ERROR);
+		createUserQuery.executeStep();
+	} catch(std::exception &ex) {
+		logError << std::string{methodName} + " failed: user probably exists";
+		return(IDataAccessor::AccessorStatus::USER_ALREADY_EXISTS);
 	}
 
 	return(IDataAccessor::AccessorStatus::SUCCESS);
+}
+
+void DatabaseAccessor::addTopic(std::string const& topic) { 
+	addTopicQuery.reset();
+	addTopicQuery.clearBindings();
+
+	addTopicQuery.bind(1, topic);
+	addTopicQuery.executeStep();
+}
+
+UserAuth DatabaseAccessor::getUser(std::string const& login) const {
+	UserAuth auth;
+
+	getUserQuery.reset();
+	getUserQuery.clearBindings();
+
+	getUserQuery.bind(1, login);
+	getUserQuery.executeStep();
+
+	getUserQuery.getColumnCount();
+
+	auth.login =	getUserQuery.getColumn(0).getString();
+	auth.password = getUserQuery.getColumn(1).getString();
+	auth.secret =	getUserQuery.getColumn(2).getString();
+	auth.rights =   getUserQuery.getColumn(3).getInt();
+
+	return(auth);
 }

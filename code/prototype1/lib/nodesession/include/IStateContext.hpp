@@ -4,6 +4,7 @@
 #include "LiveMonitor.hpp"
 #include "IConnectionHandler.hpp"
 #include "IQualityStrategy.hpp"
+#include "SessionConfig.hpp"
 #include "IDataAccessor.hpp"
 #include <functional>
 #include <memory>
@@ -21,13 +22,14 @@ public:
 			std::shared_ptr<IStateContext> ctx) = 0;
 
 	virtual void changeStateSession(std::unique_ptr<IConnection> conn,
-			std::shared_ptr<IStateContext> ctx, UserAuth authUser) = 0;
+			std::shared_ptr<IStateContext> ctx, SessionConfig sessConf) = 0;
 
 	virtual void changeStateTerminated(std::shared_ptr<IStateContext> ctx, 
 			UserAuth authUser) = 0;
 
 	virtual IConnectionHandler* getHandler() const = 0;
 	virtual int getDescriptor() const = 0;
+	virtual std::string getTopic() const = 0;
 	virtual void setRole(uint8_t role) = 0;
 	virtual bool isConsumer() const = 0;
 	virtual bool isInitialized() const = 0;

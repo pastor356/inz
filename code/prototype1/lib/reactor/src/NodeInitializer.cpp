@@ -10,14 +10,19 @@ void NodeInitializer::handleRead(std::shared_ptr<IStateContext> node) {
 	const char* methodName = "NodeInitializer::handleRead(std::shared_ptr<IStateContext>)";
 	Packet packet;
 
-
 	auto status = node->recv(packet, 0);
-	counter++;
 
 	if(node->isInitialized()) {
 		if(auto r = reactor.lock()) {
 			r->deregisterNode(node);
 			r->registerNode(node, this->messageRouter);
+
+			auto* mrPtr = dynamic_cast<MessageRouter*>(messageRouter.get());
+			if(mrPtr) {
+				mrPtr->registerNode(node->getTopic(), node);
+			} else {
+				logError << std::string{methodName} + ": mrPtr in nullptr";
+			}
 		}
 	}
 
@@ -25,7 +30,6 @@ void NodeInitializer::handleRead(std::shared_ptr<IStateContext> node) {
 		logError << std::string{methodName} + " failed: status != SUCCESS";
 	}
 }
-
 
 
 
@@ -37,6 +41,8 @@ void NodeInitializer::handleHup(std::shared_ptr<IStateContext> node) {
 	(void) node;
 }
 
+
 void NodeInitializer::handleError(std::shared_ptr<IStateContext> node) {
 	(void) node;
 }
+

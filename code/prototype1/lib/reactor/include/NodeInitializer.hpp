@@ -6,7 +6,6 @@
 class NodeInitializer: public EventHandler {
 	std::weak_ptr<Reactor> reactor;
 	std::shared_ptr<EventHandler> messageRouter;
-	uint32_t counter = 0;
 
 public:
 	NodeInitializer(std::shared_ptr<Reactor> poll, std::shared_ptr<EventHandler> messRouter);
@@ -16,4 +15,3 @@ public:
 	void handleError(std::shared_ptr<IStateContext> node) override;
 	void handleHup(std::shared_ptr<IStateContext> node) override;
 };
-
