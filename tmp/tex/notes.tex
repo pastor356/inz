@@ -36,4 +36,53 @@
 	\Huge{...}\normalsize\\
 	F-cja \code{sendPayload()} powinna wysłać na początku rozmiar ciała wiadomości (nawet jeśli ciała niema, na przykład w przypadku pakietu PubAck), ponieważ f-cja \code{sendPubAck()} wywołuje \code{send(Packet&)}. Wtedy odbiorca w f-cji \code{recvPayload()} odczyta, że rozmiar ciała == 0 i odrazu zwróci wartość, nie blokując procesu w f-cji \code{recv(std::string&)}. 
 	
+	
+	\section{REST} 
+	
+	\code{MonitoredNode} zawiera:
+	\begin{itemize}
+		\item \code{DatabaseCommunicator} -- klasa do komunikacji z bazą danych. Nie traktujemy bazy danych jak węzła, ponieważ nie jest węzłem. Możnaby było utworzyć osobny "służbowy" temat, w którym baza danych jest i producentem, i konsumentem -- w tym przypadku węzeł powinien zasubskrybować na temat bazy danych i wysyłać do niej zapytania o dostępne tematy, ale łatwiej chyba zrobić tak, żeby z bazą danych komunikował tylko broker. 
+		
+		\item \code{Authorizator}
+		
+		\item \code{Handshaker} do przeprowadzania handshake'a (korzysta z \code{DatabaseCommunicator} -- zależność) 
+		
+		\item \code{IConnection} -- dekorator połączenia. 
+	\end{itemize}
+	
+	Wtedy w nagłówku każdej wiadomości powinien znaleźć się pełny pakiet informacji o węźle. \code{MonitoredNode} w tym przypadku jest czymś typu fasady. 
+	\section{Reactor} 
+	
+	Wzorzec reaktora polega na tym, że klasa \code{Poll} oczekuje zdarzeń na zbiorze deskryptorów. Do każdego deskryptora dopasowany\footnote{\codef{unordered_map< fd, std::shared_ptr<EventHandler> >}} jest swój obiekt klasy, która realizuje interfejs \code{EventHandler}, który przedstawia konkretną usługę brokera. 
+	
+	Wtedy interfejs \code{EventHandler} mogą realizować klasy:
+	\begin{itemize}
+		\item \code{AcceptorSocket} -- wywołuje \code{accept()} i przyjmuje połączenie z węzłem. Jest odpowiedzialny też za dodanie deskryptora do zbioru, który obserwuje \code{Poll}. 
+		
+		\item \code{MessageRouter} -- klasa, odpowiedzialna za przepychanie wiadomości od producentów do konsumentów. 
+	\end{itemize}
+	\noindent
+	Interfejs \code{EventHandler} ma metody: \code{handleRead()}, \code{handleHup()}, ...,\\ \code{registerNode(MonitoredNode, EventHandler)}.
+	
+	Więc gdy pojawia się możliwość odczytania danych z deskryptora 3, to \code{Poll}: 
+	\begin{enumerate}
+		
+		\item szuka w mapie obiekt \code{EventHandler}, który jest przypisany no danego deskryptora;
+		
+		\item wywołuje \code{handler->handleRead(fd / MonitoredNode)} i konkretny handler już obsługuje zdarzenie. 
+	
+	\end{enumerate}
+	
+	\subsection{AcceptorSocket} 
+	
+	Żeby móc dodać nowe połączenia do \code{Poll} \code{AcceptorSocket} powinien trzymać referencje (czy \code{weak_ptr}) na \code{Poll}; jednocześnie, żeby utworzyć węzeł \code{AcceptorSocket} powinien mieć coś w stylu \code{DecoratorBuilder}, który mógłby tworzyć kaskadę z dekoratorów.
+	
+	
+	\subsection{MessageRouter}
+	
+	Zajmuje się przepychaniem wiadomości od producentów do konsumentów. Trzyma mapę \code{unordered_map<Topic, std::vector< std::shared_ptr<MonitoredNode> >}
+	
+	
+	
+	
 \end{document}

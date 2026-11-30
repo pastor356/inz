@@ -1,62 +1,269 @@
 \input{/home/pastor/.preamble_pl.tex}
 
+\newcounter{counter}
+
+\newcommand{\nr}{\stepcounter{counter}\arabic{counter}}
+
+
+
+
 \begin{document}
-	
-	\begin{center}
-		\Large\textbf{Obsługa sieci sensorycznej/Zarządzanie siecią sensoryczną}
-	\end{center}
-	
+	\begin{titlepage}
+		\null
+		\vspace{1cm}
+		\begin{center}
+			{\Large{\textbf{Platforma telemetryczna \\dla sieci sensorycznych V2H w architekturze publikacja-subskrypcja}}}
+		\end{center}
+	\end{titlepage}
 	
 	\tableofcontents
+	\newpage
+	\section{Motywacja i cele pracy}
+		We współczesnym samochodzie elektrycznym znajduje się wiele czujników, które odczytują wiele istotnych parametrów. Czujniki są wykorzystywane do zwiększenia komfortu podróży; odczytywania parametrów, związanych z warunkami atmosferycznymi; w systemach bezpieczeństwa do monitorowania sytuacji na drodze (lidary, radary, kamery), lub inteligentne systemy bezpieczeństwa, takie jak ESP i ABS; wewnątrz silnika do monitorowania prądu przepływającego przez uzwojenie (RCD), do pomiaru prędkości obrotowej silnika jak na etapie projektowania pojazdu (dobór nastaw regulatowa na podstawie odczytanych parametrów), jak i również podczas eksploatacji. 
+		
+		Czujniki pozwalają wyciągnąć dodatkową informację o stanie i zachowaniu pojazdu, która może być wykorzystana przez projektanta do np. zwiększenia sprawności istniejącego systemu, pozwala również na monitorowanie procesów starzeniowych i przejściowych wewnątrz skomplikowanych systemów oraz pozwala wyciągnąć odpowiednie wnioski do następnego projektu. 
+		
+		Bez systemów sensorycznych projektanci musieliby stosować niszczące metody analizy zaprojektowanych obiektów oraz urządzeń w celu zbadania ich stanu po przebywaniu w skrajnych warunkach pracy w ramach testów, co wiąże się ze zwiększeniem kosztów procesu testowania. 
+		
+		Bez systemów sensorycznych tracimy cenną dla siebie, jak dla projektantów, informacje, która przyśpiesza rozwój co raz bardziej skomplikowanych systemów.
+		
+		Sam system sensoryczny jest nieużyteczny, jeśli dane, które odczutują (produkują) czujniki nie są przesyłane do interesariusza (czyli do konsumenta danych). Dlatego system sensoryczny rozbudowuje się do sieci sensorycznej, jednym elementem której staje się broker, który jest odpowiedzialny za przyjmowanie danych od producentów i ich przesyłanie do konsumentów, które potrzebują danych od wybranych producentów. 
 	
+		W sieci sensorycznej każdy węzeł (producent lub konsument) oprócz jednego lub kilku czujników najczęściej jest wyposarzony w moduł do komunikacji bezprzewodowej. Pozwala to stosować już sprawdzony czasem model OSI (ang. Open Systems Interconnection Reference Model), oficjalnie znormalizowany przez Międzynarodową Organizację Normalizacyjną jako ISO/IEC 7498-1
+	\section{Część teoretyczna}
+	
+	\subsection{Architektura publikacja-subskrypcja}
+	
+	Architektura publikacja-subskrypcja (ang. \textit{publish--subscribe}) to wzorzec komunikacyjny znajdujący szerokie zastosowanie w systemach Internetu Rzeczy (IoT) oraz sieciach rozproszonych. W modelu tym wyróżnia się dwie główne role węzłów: wydawcę (producenta), który generuje i wysyła dane, oraz subskrybenta (konsumenta), który odbiera interesujące go informacje. Centralnym pojęciem tej architektury jest kanał logiczny określany jako temat (ang. \textit{topic}). Producent publikuje komunikaty w ramach konkretnego tematu, natomiast konsument zgłasza subskrypcję wybranego tematu, dzięki czemu automatycznie otrzymuje wszystkie przypisane do niego wiadomości.
+	
+	W klasycznej architekturze klient-serwer bezpośrednia wymiana wiadomości pomiędzy producentem a konsumentem wymagałaby od odbiorcy znajomości szczegółów technicznych nadawcy, takich jak:
+	\begin{enumerate}
+		\item adres sieciowy (IP) węzła produkującego,
+		\item numer portu, na którym nasłuchuje usługa,
+		\item protokół warstwy transportowej i aplikacyjnej,
+		\item struktura oraz format serializacji przesyłanych danych.
+	\end{enumerate}
+	
+	W takim podejściu każdy węzeł sensoryczny musiałby pełnić funkcję serwera, samodzielnie obsługując połączenia przychodzące od wszystkich zainteresowanych konsumentów. Prowadzi to do silnego sprzężenia (ang. \textit{tight coupling}) komponentów, nadmiernego obciążenia zasobów obliczeniowych oraz sieciowych czujników, a także istotnie utrudnia skalowanie systemu.
+	
+	Zastosowanie architektury publikacja-subskrypcja eliminuje te ograniczenia poprzez wprowadzenie pośrednika -- brokera wiadomości. Konsument nie musi znać adresu IP, portu ani parametrów sieciowych węzła produkującego, a jedynie adres samego brokera. Zapewnia to luźne sprzężenie
+	w wymiarze przestrzennym i czasowym, umożliwiając niezależną rozbudowę sieci sensorycznej oraz dynamiczne dołączanie kolejnych odbiorców danych telemetrycznych.
+	
+	W elektromobilności prowadzone są liczne eksperymenty dotyczące danej architektury\cite{mqttV2I}, ale na dzień dzisiejszy nie znaleziono jednolitego rozwiązania, który dałoby się rozwinąć do skali przemysłowej\cite{vehIoT}. 
+	
+	\subsection{Przegląd protokołów komunikacyjnych w IoT z zastosowaniem w elektromobilności}
+	
+
+	
+	\subsubsection{Protokół MQTT} 
+	Protokół MQTT (ang. \textit{Message Queuing Telemetry Transport}) jest protokołem zorientowanym na połączenie, wykorzystującym protokół TCP w warstwie transportowej~\cite{protocolOverviewV2I}. Protokół przewiduje 3 poziomy QoS (\textit{Quality of Service}). Wyższe poziomy QoS wykorzystują mechanizm potwierdzenia dostawy wiadomości, co sprawia, że nadawca wiadomości ma pewność, że odbiorca dostał wiadomość. 
+	
+	MQTT wykorzystuje protokół TCP w warstwie transportowej, co sprawia, że w warunkach "sterylnych" (przy ciągłym połączeniu do sieci, braku możliwych zagrożeń) staje się idealnym protokołem dla tradycyjnego internetu rzeczy. 
+	
+	W warunkach wysokiej mobilności pojazdu bezprzewodowe łącze TCP ulega częstemu zerwaniu, a ponowne ustanowienie transmisji wymaga każdorazowego przeprowadzenia trójstopniowej procedury nawiązywania połączenia (ang. \textit{three-way handshake}). Przy znacznej częstotliwości rozłączeń konieczność ciągłej renegocjacji sesji generuje istotny narzut sieciowy i czasowy, co negatywnie wpływa na płynność oraz ciągłość przekazu danych.
+	
+	Surowa wersja protokołu MQTT przesyła pakiety tekstem jawnym, co stwarza ryzyko naruszenia poufności danych w przypadku braku zabezpieczeń sieciowych. Bezpośrednia transmisja danych wrażliwych bez użycia szyfrowania naraża system na ataki typu \textit{Man-in-the-Middle} (MitM). W celu spełnienia wymogów ochrony danych osobowych i telemetrycznych konieczne staje się wdrożenie protokołu MQTTS (z wykorzystaniem TLS/SSL) lub autorskiego szyfrowania ramek danych przed ich publikacją.
+	
+	
+	
+	\subsubsection{Protokół CoAP}
+	CoAP (ang. \textit{Constrained Application Protocol}) jest protokołem bazującym na UDP, znajduje szerokie zastosowanie w systemach wbudowanych i zeroenergetycznych. Wykorzystuje architekturę klient-serwer. System niezawodności ma tylko dwie opcje: \code{Confirmable} -- wymagające komunikatu ACK (ang. \textit{Acknowledgment}) i \code{Non-confirmable}.
+	
+	Charakteryzuje się największą efektywnością nagłówka oraz najniższych czasów odpowiedzi\cite{protocolOverviewV2I} dla małych (poniżej 10 kB) porcji danych. 
+	
+	Głównym ograniczeniem protokołu CoAP w rozbudowanych platformach telemetrycznych V2H jest jego architektura klient–serwer, która wymusza bezpośrednią znajomość adresów punktów końcowych i nie zapewnia pełnego rozsprzężenia producentów oraz konsumentów danych, charakterystycznego dla systemów z centralnym brokerem.
+	
+	
+	\subsubsection{Protokół QUIC} 
+	QUIC (ang. \textit{Quick UDP Internet Connections}) to nowoczesny protokół warstwy transportowej ogólnego przeznaczenia, łączący mechanizmy niezawodności znane z protokołu TCP (gwarancja dostarczenia danych, kontrola przeciążeń, retransmisja utraconych pakietów) z szybkością oraz niskim narzutem obliczeniowym bezpołączeniowego protokołu UDP~\cite{protocolOverviewV2I}. Protokół ten wypełnia lukę pomiędzy klasycznym TCP a UDP, stanowiąc rozwiązanie dla aplikacji wymagających jednocześnie niezawodnej transmisji, niskich opóźnień oraz wbudowanego szyfrowania (TLS 1.3)~\cite{protocolOverviewV2I}.
+	
+	Kluczowymi cechami QUIC z perspektywy komunikacji pojazdowej są multipleksowanie strumieni (eliminujące problem blokowania nagłówka linii, ang. \textit{head-of-line blocking}) oraz mechanizm migracji połączeń (ang. \textit{connection migration})~\cite{protocolOverviewV2I}. Pozwala on na utrzymanie ciągłości sesji przy zmianie adresu IP lub interfejsu sieciowego (np. podczas przełączania pojazdu między domową siecią Wi-Fi a siecią komórkową), bez konieczności ponownego przeprowadzania kosztownej procedury nawiązywania połączenia.
+	
+	
+	
+	\subsection{System Vehicle to Home (V2H)}
+	
+	System \textit{Vehicle-to-Home} (V2H) zakłada integrację pojazdu elektrycznego z Internetem Rzeczy (IoT) inteligentnego domu w roli aktywnego, mobilnego magazynu energii~\cite{vehIoT}. W odróżnieniu od klasycznego ładowania jednokierunkowego, technologia V2H umożliwia dwukierunkowy przepływ mocy pomiędzy akumulatorem pojazdu a domową instalacją elektryczną~\cite{vehIoT}. Pozwala to na zasilanie gospodarstwa domowego energią zgromadzoną w pojeździe w przypadku awarii sieci elektroenergetycznej (funkcja zasilania rezerwowego) oraz na optymalizację kosztów poprzez oddawanie energii w godzinach szczytowego zapotrzebowania~\cite{vehIoT}.
+	
+	
+	
+
+	
+	 
+	
+	
+	
+	\subsection{Wymagania projektowe do systemu telemetrycznego V2H}
+	
+	
+	
+	\subsubsection{Wymagania funkcjonalne brokera} 
+	
+	Wymagania funkcjonalne -- zbiór wymagań, które opisują to \textit{co} powinien system robić. 
+	
+	\setcounter{counter}{0}
+	
+	\begin{table}[H]
+		\centering
+		\begin{tabular}{|l|c|p{10cm}|}
+			\hline 
+			\textbf{№} & \textbf{Nazwa wymagania} & \textbf{Opis wymagania} \\ \hline \hline 
+			\nr & Subskrypcja na temat &  Broker pozwala węzłowi zasubskrybować się na temat. \\ \hline 
+			
+			\nr & Przesyłanie wiadomości & Broker przesyła węzłowi-konsumentowi wiadomości na temat(y), na który(e) węzeł jest zasubskrybowany. \\ \hline 
+			
+			\nr & Źródła wiadomości (danych) & Broker oczekuje wiadomości od węzłów (producentów i konsumentów). \\ \hline 
+			
+			\nr & Ustalenie połączenia & Broker wspiera mechanizm handshake. \\ \hline 
+			
+			\nr & Subskrypcja na temat & Broker otrzymuje wiadomość określonego formatu od węzła z prośbą o dodanie go do listy węzłów, przypisanych do wybranego przez węzeł tematu. \\ \hline 
+			
+			\nr & Prawa na publikacje-odczyt & Broker nadaje węzłom prawa do publikacji/odczytu wiadomości na konkretne tematy (gradacja praw węzłów na tematy). \\ \hline 
+			
+			
+			\nr & Przechowywanie listy tematów & Broker przechowuje listę tematów w bazie danych i pamięci podręcznej. \\ \hline 
+			
+			\nr & Przechowywanie danych o węźle & Broker dodaje do bazy danych każde nowe konto. \\ \hline 
+			
+			\nr & Potwierdzenie subskrypcji & Broker po dodaniu węzła do tematu wysyła potwierdzenie do węzła. \\ \hline 
+			
+			\nr & Anulowanie subskrypcji &  Broker wspiera odłączanie węzła z konkretnego tematu \\ \hline 
+			
+			\nr & Wznowienie połączenia & Broker wspiera ponowne połączenie węzła (reconnect) – po utracie połączenia węzeł może wznowić sesję bez ponownej pełnej rejestracji. \setcounter{counter}{0} \\ \hline 
+			
+		\end{tabular}
+		\caption{Wymagania funkcjonalne brokera.}
+	\end{table} 
+	
+	\subsubsection{Wymagania niefunkcjonalne brokera}
+	
+	Wymagania niefunkcjonalne -- zbiór wymagań, który określa ograniczenia implementacji projektowanego systemu. 
+	
+	\begin{table}[H]
+		\centering
+		\begin{tabular}{|l|c|p{10cm}|} 
+			\hline 
+			\textbf{№} & \textbf{Nazwa wymagania} & \textbf{Opis wymagania} \\ \hline \hline 
+			
+			\nr & Protokół TCP/IP & Broker wspiera protokół TCP/IP. \\ \hline 
+			
+			\nr & Protokół TCP/lwIP & Broker wspiera protokół TCP/lwIP. \\ \hline 
+			
+			\nr & Wsparcie szyfrowania & Broker wspiera szyfrowanie. \\ \hline 
+			
+			\nr & Czas obsługi wiadomości & Czas obsługi jednej wiadomości musi być krótszy od 100ms. \\ \hline 
+			
+			\nr & Liczba zasubskrybowanych węzłów & Broker utrzymuje do 500 węzłów przypisanych do jednego tematu. \\ \hline 
+			
+			\nr & Maksymalna długość wiadomości & Maksymalna długość wiadomości, którą może przyjąć/wysłać broker wynosi 1MB. \\ \hline 
+			
+			\nr & Logowanie &  Broker wspiera logowanie zdarzeń (np. do pliku lub syslog) z konfigurowalnym poziomem szczegółowości. \\ \hline 
+			
+			\nr & Szyfrowanie & Broker wspiera TLS 1.2 dla szyfrowania komunikacji. \setcounter{counter}{0}\\ \hline 
+			
+		\end{tabular}
+		
+		\caption{Wymagania niefunkcjonalne brokera.}
+	\end{table}
+	
+	
+	\subsubsection{Wymagania funkcjonalne do aplikacji} 
+	
+	\begin{table}[H]
+		\centering
+		\begin{tabular}{|l|c|p{10cm}|}
+			\hline 
+			\textbf{№} & \textbf{Nazwa wymagania} & \textbf{Opis wymagania} \\ \hline \hline 
+			\nr & Subskrypcja na temat & Aplikacja subskrybuje się na jeden temat brokera, przy czym aplikacja ma prawa ADMIN do odczytu wiadomości. \\ \hline 
+			
+			\nr &  Akumulacja danych  & Aplikacja akumuluje otrzymane dane w bazie danych \\ \hline 
+			
+			\nr & Rola aplikacji & Aplikacja jest węzłem-konsumentem. \\ \hline 
+			
+			\nr & Wyświatlanie danych & Aplikacja na bieżąco wyświetla dane otrzymane od brokera w postaci wykresów czasowych. \\ \hline 
+			
+			\nr & Uruchomienie aplikacji & Aplikacja przy uruchomieniu odczytuje dane z bazy danych w celu wykreślenia ostatnich podbranych (od brokera) danych. \setcounter{counter}{0}\\ \hline 
+			
+		\end{tabular}
+		
+		\caption{Wymagania funkcjonalne do aplikacji.}
+	\end{table}
+	
+	
+	
+	
+	
+	\subsubsection{Wymagania niefunkcjonalne do aplikacji}
+	
+	\begin{table}[H]
+		\centering
+		\begin{tabular}{|l|c|p{10cm}|}
+			\hline 
+			\textbf{№} & \textbf{Nazwa wymagania} & \textbf{Opis wymagania} \\ \hline \hline 
+			
+			\nr & Rola aplikacji & Aplikacja jest middleware pomiędzy dazą danych a brokerem. \\ \hline 
+			
+			\nr &  & Grafana obserwuje bazę danych influxdb. \\ \hline 
+			
+		\end{tabular}
+	\end{table}
 	
 	
 	\newpage
-	\section{Ogólna idea oraz przeznaczenie układu}
+	\section{Projekt systemu}
 	
-	\section{Część elektroniczna}
-		\subsection{Host (schemat blokowy)}
-			\subsubsection{Moduł hosta 1}
-			\subsubsection{Moduł hosta n}
-			\subsubsection{Zasilanie}
-			\subsubsection{Komunikacja}
-			\subsubsection{...}
+	
+	
+	
+	
+	
+	
+	\section{Implementacja}
+	
+	\section{Pomiary i testy systemu}
+
+	
+	
+	\section{Wnioski}
+	
+	Каждый день (особенно в век развития ИИ) в мире пишеться миллион строк кода, который, вопреки ожиданиям, не решает новых проблем. Код, который нужно удерживать копится. Удерживание кода стоит времени, денег и сил. 
+	
+	Например, существует несколько сотен дистрибутивов Линукса. Почти каждый дистрибутив пытается выделится за счет мнимых качеств, при этом в своей сути являясь той же операционной системой, нацеленной на тех же пользователей, что и условно называемые первичные  дистрибутивы (Debian, Fedora, Arch). Поддерживание малопопулярных дистрибутивов имеет смысл только тогда, когда они имеют целевую аудиторию, которая имеет конкретные, технически оправданные причины для использования малопопулярного дистрибутива. 
+	
+	Если бы силы и время, потраченные на поддержку рудиментарных дистрибутивов были вложены в развитие первичных дистрибутивов, то произошло бы следующее: 
+	\begin{itemize}
+		\item Тысячи программистов не писали бы параллельно код, решающий одну и ту же задачу тысячью разных способов;
 		
-		\subsection{Płytki (\footnotesize{kilka płytek -- dla różnych przypadków) z czujnikami (schemat blokowy/schemat płytki w Eagle/KiCad)}}
-			\subsubsection{Czujnik 1} 
-			\subsubsection{Czujnik n}
-			\subsubsection{Zasilanie (\footnotesize{można coś wymyślić z płytką zero-energetyczną -- energia pochodzi od drgań lub panelu fotowoltaicznego (DC/DC EHE004 lub BQ25504))}}
-			\subsubsection{Komunikacja (bezprzewodowa \& przewodowa (I2C, SPI, ...))}
+		\item Развитие основных дистрибутивов значительно ускорилось бы. 
+	\end{itemize}
+	
+	
+	Проводя аналогию с моей работой -- я написал протокол для обслуживания сенсорных сетей с нуля, то есть мне пришлось иметь дело с имплементацией и отладкой, в частности, транспортного слоя, что не было оправдано в случае с моей работой. Я потратил много времени и сил на то, что было уже многократно написано кем-то кроме меня (причем, по моему предположению, написано намного лучше). Я мог бы взять готовое решение и потратить время на проектирование и разработку логики связанной с моей непосредственной работой, а именно логика обслуживания сенсорных систем, то есть пройти по ёще непротоптанной (по крайней мере не так сильно) тропе. 
+	
+	
+	
+	
+		\newpage
+	\begin{thebibliography}{9}
+		\bibitem{protocolOverviewV2I} Investigation of Data Quality Assurance across IoT Protocol
+		Stack for V2I Interactions. 
 		
-	
-	\section{Część programistyczna}
-		\subsection{Host (UML, schemat blokowy -- architektura publikacja-subskrypcja)}
-			\subsubsection{Protokół}
-			\subsubsection{Klasa 1}
-			\subsubsection{Klasa n}
+		\bibitem{mqttV2I} A V2I based  approach to multicast in vehicular networks. 
 		
-		\subsection{Płytka (UML, schemat blokowy -- współpraca z czujnikami/modułami)} 
-			\subsubsection{Układy peryferyjne ESP32/Raspberry Pi z punktu widzenia softwearowego}
-			\subsubsection{FiLtR KaLmAnA realizowany softwearowo}
-			\subsubsection{Serializacja zebranych danych (nagłówek z opisem + dane)}
-			
-	\section{Montaż}
-		\subsection{Wybrane elementy}
-		\subsection{Osadzanie elementów (lutowanie/pasta/klejenie)}
-		\subsection{Wydrukowane obudowy (układy zero energetyczne -- miejsce pod panel fotowoltaiczny w obudowie)} 
+		\bibitem{vehIoT} Role, application and challenges of IoT in smart EV charging management:
+		a review
 		
-	
-	\section{Pomiary/rozwiązane problemy/testy/...}
-	
-	\section{Przypadki użycia}
-	
-	\section{Wnioski} 
-	
-	
-	\section{Dodatek -- zdjęcia/przebiegi/charakterystyki}
-	
-	
-	
+		\bibitem{apue} Advanced programming in UNIX environment, W. Richard Stevens, Stephen A. Rago
+		
+		\bibitem{unp} UNIX network programming, W. Richard Stevens
+		
+		\bibitem{posa} Pattern-Oriented Software Architecture Volume 2 - Patterns for Concurrent and Networked Objects, Douglas Schmidt, Michael Stal, Hans Rohnert and Frank Buschmann
+		
+		\bibitem{conc} C++ concurrency in action, Anthony Williams. 
+		
+		\bibitem{gang} Design Patterns. Elements of Reusable Object-Oriented Software, Erich Gamma, Richard Helm, Ralph Johnson,
+		John Vlissides
+	\end{thebibliography}
 	
 	
 \end{document}
