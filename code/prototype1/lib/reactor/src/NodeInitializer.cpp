@@ -12,6 +12,8 @@ void NodeInitializer::handleRead(std::shared_ptr<IStateContext> node) {
 
 	auto status = node->recv(packet, 0);
 
+	if(status == IConnection::Status::ERROR) onRecvFailure(node);
+
 	if(node->isInitialized()) {
 		if(auto r = reactor.lock()) {
 			r->deregisterNode(node);
@@ -46,3 +48,10 @@ void NodeInitializer::handleError(std::shared_ptr<IStateContext> node) {
 	(void) node;
 }
 
+void NodeInitializer::onRecvFailure(std::shared_ptr<IStateContext> node) {
+	if(auto strong = reactor.lock()) {
+		strong->deregisterNode(node);
+	}
+	logInfo << std::string{"NodeInitializer::onRecvFailure(std::shared_ptr<IStateContext>)"} 
+		+ " called for node";
+}

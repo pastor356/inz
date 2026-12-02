@@ -56,5 +56,3 @@ UserAuth CacheAccessor::getUser(std::string const& login) const {
 
 	return(res->second);
 }
-
-

@@ -18,7 +18,8 @@ Handshaker::Handshaker(std::shared_ptr<IStateContext> ctx,
 
 IConnection::Status Handshaker::recv(Packet& packet, int flag) {
 	const char* methodName = "Handshaker::recv(Packet&, int)";
-	connection->recv(packet, flag);
+
+	auto status = connection->recv(packet, flag);
 	uint8_t ackByte = 0;
 	Packet ackPacket;
 
@@ -40,7 +41,8 @@ IConnection::Status Handshaker::recv(Packet& packet, int flag) {
 		authStatus = dataAccessor->createUser(sc.authData);
 
 		if(authStatus != IDataAccessor::AccessorStatus::SUCCESS) {
-			logError << "user creation failed";
+			logError << std::string{methodName} +  "user creation failed";
+			status = IConnection::Status::ERROR;
 		}
 
 		if(authStatus == IDataAccessor::AccessorStatus::SUCCESS) {
@@ -53,6 +55,7 @@ IConnection::Status Handshaker::recv(Packet& packet, int flag) {
 
 		if(authStatus != IDataAccessor::AccessorStatus::SUCCESS) {
 			logError << "user authorization failed";
+			status = IConnection::Status::ERROR;
 		}
 
 		if(authStatus == IDataAccessor::AccessorStatus::SUCCESS) {
@@ -71,11 +74,7 @@ IConnection::Status Handshaker::recv(Packet& packet, int flag) {
 	ackPacket.header.push_back(ackByte);
 	ackPacket.payload.clear(); 
 
-	auto sendStatus = connection->send(ackPacket, 0);
-	if(sendStatus != IConnection::Status::SUCCESS) {
-		logError << "sending ack failure";
-		return(sendStatus);
-	}
+	sendAck(ackPacket);
 
 	if(sc.qosLevel == 1) {
 		connection = std::make_unique<Qos1>(std::move(connection), timer);
@@ -83,13 +82,15 @@ IConnection::Status Handshaker::recv(Packet& packet, int flag) {
 		//connection == std::make_unique<Qos2>(std::move(connection), timer);
 	}
 
-	if(auto strong = context.lock()) {
-		strong->changeStateSession(std::move(connection), strong, sc);
-	} else 
-		logError << "Handshaker::recv() failed: context ptr is nullptr";
+	if(status == IConnection::Status::SUCCESS) {
+		if(auto strong = context.lock()) {
+			strong->changeStateSession(std::move(connection), strong, sc);
+		} else 
+			logError << "Handshaker::recv() failed: context ptr is nullptr";
+	}
 
 
-	return(sendStatus);
+	return(status);
 }
 
 
@@ -201,6 +202,7 @@ int Handshaker::getDescriptor() const {
 	return(connection->getDescriptor());
 }
 
+
 void Handshaker::setContext(std::shared_ptr<IStateContext> ctx) {
 	context = ctx;
 }
@@ -230,4 +232,14 @@ IConnection::Status Handshaker::send(std::string const& message, int flag) const
 
 std::unique_ptr<IConnection> Handshaker::getConnection() {
 	return(std::move(connection));
+}
+
+
+IConnection::Status Handshaker::sendAck(Packet& packet, int flag) const {
+	auto status = connection->send(packet, flag);
+
+	if(status != IConnection::Status::SUCCESS) 
+		logError << std::string{"Handshaker::sendAck(Packet const&, int)"} + " failed";
+
+	return(status);
 }

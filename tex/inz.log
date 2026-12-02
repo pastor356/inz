@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999995 (TeX Live 2023) (preloaded format=xelatex 2026.10.14)  30 NOV 2026 19:04
+This is XeTeX, Version 3.141592653-2.6-0.999995 (TeX Live 2023) (preloaded format=xelatex 2026.10.14)  2 DEC 2026 15:49
 entering extended mode
  \write18 enabled.
  %&-line parsing enabled.
@@ -1237,33 +1237,38 @@ File: mt-cmr.cfg 2013/05/19 v2.2 microtype config. file: Computer Modern Roman
 
 
 [1]
-Overfull \hbox (3.97095pt too wide) in paragraph at lines 37--38
+Overfull \hbox (3.97095pt too wide) in paragraph at lines 29--30
 []\TU/lmr/m/n/12 Architektura publikacja-- subskrypcja (ang. \TU/lmr/m/it/12 pu
 blish–subscribe\TU/lmr/m/n/12 ) to wzorzec komunikacyjny znaj-
  []
 
-[2] [3]
+[2]
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `IBMPlexMonoLight' (encoding: TU).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
-
-Overfull \hbox (5.99516pt too wide) in paragraph at lines 72--73
+ [3]
+Overfull \hbox (5.99516pt too wide) in paragraph at lines 64--65
 []\TU/lmr/m/n/12 Charakteryzuje się największą efektywnością nagłówka oraz najn
 iższych czasów odpowiedzi[[]]
  []
 
-[4]
-Overfull \hbox (14.39473pt too wide) in paragraph at lines 108--135
+[4] [5]
+Overfull \hbox (14.39473pt too wide) in paragraph at lines 143--170
  [][][][] 
  []
 
-[5]
-Overfull \hbox (28.27873pt too wide) in paragraph at lines 144--165
+[6]
+Overfull \hbox (28.27873pt too wide) in paragraph at lines 179--200
  [][] 
  []
 
-[6] [7] [8]
+[7]
+Overfull \hbox (40.73474pt too wide) in paragraph at lines 237--249
+ [][] 
+ []
+
+[8] [9]
 Missing character: There is no К (U+041A) in font [lmroman12-regular]:mapping=t
 ex-text;!
 Missing character: There is no а (U+0430) in font [lmroman12-regular]:mapping=t
@@ -4024,7 +4029,7 @@ Missing character: There is no п (U+043F) in font [lmroman12-regular]:mapping=t
 ex-text;!
 Missing character: There is no е (U+0435) in font [lmroman12-regular]:mapping=t
 ex-text;!
-[9]
+[10]
 The property list \polyglossia@langsetup contains the pairs (without outer
 braces):
 >  {latex/script}  =>  {latin}
@@ -4114,7 +4119,7 @@ The property list \__xpg_alias contains the pairs (without outer braces):
 >  {newzealand/target}  =>  {english}
 >  {newzealand/variant}  =>  {newzealand}
 >  {newzealand/options}  =>  {variant=newzealand}.
- [10] (./inz.aux
+ [11] (./inz.aux
 LaTeX Info: Redefining \rmfamily on input line 4.
 LaTeX Info: Redefining \sffamily on input line 4.
 LaTeX Info: Redefining \ttfamily on input line 4.
@@ -4122,10 +4127,10 @@ LaTeX Info: Redefining \ttfamily on input line 4.
 Here is how much of TeX's memory you used:
  33379 strings out of 477909
  846883 string characters out of 5839781
- 1858018 words of memory out of 6000000
+ 1859018 words of memory out of 6000000
  52950 multiletter control sequences out of 15000+600000
  515961 words of font info for 77 fonts, out of 8000000 for 9000
  702 hyphenation exceptions out of 8191
  104i,11n,136p,1000b,479s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on inz.pdf (11 pages).
+Output written on inz.pdf (12 pages).

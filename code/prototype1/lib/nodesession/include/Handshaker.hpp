@@ -59,6 +59,7 @@ class Handshaker: public IConnectionHandler {
 	std::shared_ptr<NodeRegistry> nodeRegistry;
 	std::shared_ptr<TimerQueue> timer;
 	
+	IConnection::Status sendAck(Packet& packet, int flag = 0) const;
 public:
 	SessionConfig parseMsg(Packet const& packet) const;
 

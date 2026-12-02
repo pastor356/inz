@@ -29,7 +29,7 @@ void sigint(int signo) {
 }
 
 int main() {
-	//enableLogger();
+	enableLogger();
 	configureLogger("BROKER");
 
 	sigset_t sigset;

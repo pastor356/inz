@@ -19,18 +19,10 @@
 	\tableofcontents
 	\newpage
 	\section{Motywacja i cele pracy}
-		We współczesnym samochodzie elektrycznym znajduje się wiele czujników, które odczytują wiele istotnych parametrów. Czujniki są wykorzystywane do zwiększenia komfortu podróży; odczytywania parametrów, związanych z warunkami atmosferycznymi; w systemach bezpieczeństwa do monitorowania sytuacji na drodze (lidary, radary, kamery), lub inteligentne systemy bezpieczeństwa, takie jak ESP i ABS; wewnątrz silnika do monitorowania prądu przepływającego przez uzwojenie (RCD), do pomiaru prędkości obrotowej silnika jak na etapie projektowania pojazdu (dobór nastaw regulatowa na podstawie odczytanych parametrów), jak i również podczas eksploatacji. 
-		
-		Czujniki pozwalają wyciągnąć dodatkową informację o stanie i zachowaniu pojazdu, która może być wykorzystana przez projektanta do np. zwiększenia sprawności istniejącego systemu, pozwala również na monitorowanie procesów starzeniowych i przejściowych wewnątrz skomplikowanych systemów oraz pozwala wyciągnąć odpowiednie wnioski do następnego projektu. 
-		
-		Bez systemów sensorycznych projektanci musieliby stosować niszczące metody analizy zaprojektowanych obiektów oraz urządzeń w celu zbadania ich stanu po przebywaniu w skrajnych warunkach pracy w ramach testów, co wiąże się ze zwiększeniem kosztów procesu testowania. 
-		
-		Bez systemów sensorycznych tracimy cenną dla siebie, jak dla projektantów, informacje, która przyśpiesza rozwój co raz bardziej skomplikowanych systemów.
-		
-		Sam system sensoryczny jest nieużyteczny, jeśli dane, które odczutują (produkują) czujniki nie są przesyłane do interesariusza (czyli do konsumenta danych). Dlatego system sensoryczny rozbudowuje się do sieci sensorycznej, jednym elementem której staje się broker, który jest odpowiedzialny za przyjmowanie danych od producentów i ich przesyłanie do konsumentów, które potrzebują danych od wybranych producentów. 
-	
-		W sieci sensorycznej każdy węzeł (producent lub konsument) oprócz jednego lub kilku czujników najczęściej jest wyposarzony w moduł do komunikacji bezprzewodowej. Pozwala to stosować już sprawdzony czasem model OSI (ang. Open Systems Interconnection Reference Model), oficjalnie znormalizowany przez Międzynarodową Organizację Normalizacyjną jako ISO/IEC 7498-1
-	\section{Część teoretyczna}
+Współczesne pojazdy elektryczne wyposażone są w rozbudowane układy sensoryczne monitorujące zarówno otoczenie i bezpieczeństwo jazdy (lidary, radary, kamery, systemy ABS i ESP), jak i kluczowe parametry napędu, takie jak prąd uzwojeń czy prędkość obrotowa silnika. Pozyskiwane dane telemetryczne są niezbędne nie tylko w bieżącej eksploatacji, lecz także na etapie projektowania i diagnostyki — pozwalają na dobór nastaw regulatorów, analizę procesów starzeniowych oraz ocenę zachowania podzespołów w skrajnych warunkach bez konieczności stosowania kosztownych badań inwazyjnych.
+
+Same pomiary pozostają jednak bezużyteczne bez mechanizmu ich dystrybucji do odbiorców końcowych, co wymusza przekształcenie autonomicznych układów pomiarowych w sieć sensoryczną. Jej centralnym elementem staje się broker pośredniczący w wymianie danych między węzłami-producentami a konsumentami. Węzły te komunikują się zazwyczaj bezprzewodowo w oparciu o ustandaryzowany model odniesienia ISO/OSI (ISO/IEC 7498-1).
+	\section{Część teoretyczna (nazwać inaczej) }
 	
 	\subsection{Architektura publikacja-subskrypcja}
 	
@@ -62,7 +54,7 @@
 	
 	W warunkach wysokiej mobilności pojazdu bezprzewodowe łącze TCP ulega częstemu zerwaniu, a ponowne ustanowienie transmisji wymaga każdorazowego przeprowadzenia trójstopniowej procedury nawiązywania połączenia (ang. \textit{three-way handshake}). Przy znacznej częstotliwości rozłączeń konieczność ciągłej renegocjacji sesji generuje istotny narzut sieciowy i czasowy, co negatywnie wpływa na płynność oraz ciągłość przekazu danych.
 	
-	Surowa wersja protokołu MQTT przesyła pakiety tekstem jawnym, co stwarza ryzyko naruszenia poufności danych w przypadku braku zabezpieczeń sieciowych. Bezpośrednia transmisja danych wrażliwych bez użycia szyfrowania naraża system na ataki typu \textit{Man-in-the-Middle} (MitM). W celu spełnienia wymogów ochrony danych osobowych i telemetrycznych konieczne staje się wdrożenie protokołu MQTTS (z wykorzystaniem TLS/SSL) lub autorskiego szyfrowania ramek danych przed ich publikacją.
+	Surowa wersja protokołu MQTT przesyła pakiety tekstem jawnym, co stwarza ryzyko naruszenia poufności danych w przypadku braku zabezpieczeń sieciowych. W celu spełnienia wymogów ochrony danych osobowych i telemetrycznych konieczne staje się wdrożenie protokołu MQTTS (z wykorzystaniem TLS/SSL) lub autorskiego szyfrowania ramek danych przed ich publikacją.
 	
 	
 	
@@ -89,14 +81,57 @@
 	
 
 	
+	\subsection{Idea projektowanego systemu telemetrycznego}
+	W inteligentnym domu zazwyczaj przetwarzane są dane z wielu czujników, które monitorują, np. temperaturę i ciśnienie w konkretnym pomieszczeniu, na podstawie których system generuje odpowiedne sygnały sterujące (np. ustawienie/zmiana temperatury na grzejniku termostatycznym). 
+	
+	Samochód elektryczny, jako nośnik czujników, również mógłby stać się częścią inteligentnego domu, udostępniając dane o SoC, stanie baterii oraz zużyciu części mechanicznych (np. bieżnika opon); ułatwia to między innymi diagnostykę elementów energoelektronicznych. Dodatkowo pozwala planować serwisowanie samochodu oraz dłuższe podróże. 
+	
+	Głównymi elementami platformy telemetrycznej są:
+	\begin{itemize}
+		\item Źródło danych -- czujniki znajdujące się w samochodzie.
+		
+		\item Broker -- służy do sortowania danych pomiędzy tematami oraz przekazywania wiadomości do konsumentów. Odpowiada za logowanie węzłów, utrzymywanie sesji, procedurę wznowienia połączenia oraz przechowywanie danych dostępowych w bazie danych. 
+		
+		\item Odbiorca danych -- otrzymuje dane od brokera, zapisuje je w bazie danych i wyświetla na wykresach czasowych. 
+	\end{itemize}
+	
+	
+	
+	
+	
+	
+	
+	\subsubsection{Źródło danych -- płytka z czujnikami} 
+
+	Źródłem danych jest płytka PCB (ang. \textit{Printed Circuit Board}) z maksymalnie trzema czujnikami cyfrowymi, maksymalnie dwoma czujnikami analogowymi oraz modułem komunikacyjnym w postaci układu ESP32-S3. 
+
+	Mikrokontroler ESP32-S3 odczytuje dane z magistrali $\text{I}^2\text{C}$ (ang. \textit{Inter-Integrated Circuit}) oraz za pomocą przetwornika ADC (ang. \textit{Analog-to-Digital Converter}), a następnie publikuje je w określonych tematach. Cała płytka zasilana jest ze złącza USB-C lub złącza zaciskowego.
+	
+	
+\subsubsection{Broker i protokół} 
+
+Broker jest integralną częścią platformy. Przechowuje informacje o tym, które węzły są zasubskrybowane na dane tematy. Gdy otrzymuje wiadomość, wyszukuje temat, do którego jest ona przypisana, i przesyła ją do wszystkich węzłów, które wcześniej ten temat zasubskrybowały. 
+
+Odpowiada również za rejestrację i logowanie węzłów. Podczas procedury handshake oczekuje od węzła loginu, hasła oraz sekretu. 
+
+Wprowadza gradację uprawnień do tematów. Oznacza to, że nie każdy węzeł może zasubskrybować dany temat lub publikować w nim dane. Przewidziano 3 poziomy uprawnień:
+\begin{enumerate}
+	\item Poziom użytkownika -- najniższy poziom. 
+	
+	\item Poziom administratora -- upoważniony do subskrypcji tematów wymagających poziomu użytkownika oraz poziomu administratora.
+	
+	\item Poziom systemowy -- najwyższy poziom, uprawniający do odczytu i publikacji w dowolnych tematach.
+\end{enumerate}
+
+Poziom uprawnień węzła wyznaczany jest na etapie procedury \textit{handshake}. W celu uzyskania określonych uprawnień węzeł powinien przesłać odpowiedni sekret -- jest to swego rodzaju hasło przypisane do danego poziomu dostępu.
+	
+	\subsubsection{Odbiorca danych -- zewnętrzna aplikacja}
+	
+	Aplikacja znajduje się na komputerze użytkownika i pełni role komsumenta danych. Aplikacja powinna zasubskrybować wybrane tematy i przy otrzymaniu wiadomości dodać wartość do kolumny (lub tabeli) przypisanej do danego tematu. Zatem wartość powinna się wyświetlić na wykresie. 
 	 
 	
-	
-	
 	\subsection{Wymagania projektowe do systemu telemetrycznego V2H}
-	
-	
-	
+
 	\subsubsection{Wymagania funkcjonalne brokera} 
 	
 	Wymagania funkcjonalne -- zbiór wymagań, które opisują to \textit{co} powinien system robić. 
@@ -182,6 +217,8 @@
 			
 			\nr & Wyświatlanie danych & Aplikacja na bieżąco wyświetla dane otrzymane od brokera w postaci wykresów czasowych. \\ \hline 
 			
+			\nr & Zadanie aplikacji & Aplikacja dostaje dane od brokera i dodaje je do bazy danych \\ \hline 
+			
 			\nr & Uruchomienie aplikacji & Aplikacja przy uruchomieniu odczytuje dane z bazy danych w celu wykreślenia ostatnich podbranych (od brokera) danych. \setcounter{counter}{0}\\ \hline 
 			
 		\end{tabular}
@@ -201,17 +238,25 @@
 			\hline 
 			\textbf{№} & \textbf{Nazwa wymagania} & \textbf{Opis wymagania} \\ \hline \hline 
 			
-			\nr & Rola aplikacji & Aplikacja jest middleware pomiędzy dazą danych a brokerem. \\ \hline 
+			\nr & Rola aplikacji & Aplikacja jest middleware pomiędzy bazą danych a brokerem. \\ \hline 
 			
-			\nr &  & Grafana obserwuje bazę danych influxdb. \\ \hline 
+			\nr & Baza danych & Aplikacja akumuluje dane w influxdb. \\ \hline 
 			
+			\nr & Narzędzie do obserwacji bazy danych & Grafana obserwuje bazę danych influxdb. \\ \hline 
+			
+			\nr & Protokół komunikacyjny & Aplikacja łączy się z brokerem za pomocą TCP \setcounter{counter}{0}\\  \hline 
 		\end{tabular}
+		
+		\caption{Wymagania niefunkcjonalne do aplikacji.} 
 	\end{table}
 	
 	
 	\newpage
 	\section{Projekt systemu}
 	
+	\subsection{Broker} 
+	
+	\subsection{Aplikacja} 
 	
 	
 	

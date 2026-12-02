@@ -1,18 +1,24 @@
 \selectlanguage *{polish}
 \contentsline {section}{\numberline {1}Motywacja i cele pracy}{2}{}%
-\contentsline {section}{\numberline {2}Część teoretyczna}{2}{}%
+\contentsline {section}{\numberline {2}Część teoretyczna (nazwać inaczej) }{2}{}%
 \contentsline {subsection}{\numberline {2.1}Architektura publikacja-subskrypcja}{2}{}%
 \contentsline {subsection}{\numberline {2.2}Przegląd protokołów komunikacyjnych w IoT z zastosowaniem w elektromobilności}{3}{}%
 \contentsline {subsubsection}{\numberline {2.2.1}Protokół MQTT}{3}{}%
-\contentsline {subsubsection}{\numberline {2.2.2}Protokół CoAP}{4}{}%
+\contentsline {subsubsection}{\numberline {2.2.2}Protokół CoAP}{3}{}%
 \contentsline {subsubsection}{\numberline {2.2.3}Protokół QUIC}{4}{}%
-\contentsline {subsection}{\numberline {2.3}System Vehicle to Home (V2H)}{5}{}%
-\contentsline {subsection}{\numberline {2.4}Wymagania projektowe do systemu telemetrycznego V2H}{5}{}%
-\contentsline {subsubsection}{\numberline {2.4.1}Wymagania funkcjonalne brokera}{5}{}%
-\contentsline {subsubsection}{\numberline {2.4.2}Wymagania niefunkcjonalne brokera}{6}{}%
-\contentsline {subsubsection}{\numberline {2.4.3}Wymagania funkcjonalne do aplikacji}{7}{}%
-\contentsline {subsubsection}{\numberline {2.4.4}Wymagania niefunkcjonalne do aplikacji}{8}{}%
-\contentsline {section}{\numberline {3}Projekt systemu}{9}{}%
-\contentsline {section}{\numberline {4}Implementacja}{9}{}%
-\contentsline {section}{\numberline {5}Pomiary i testy systemu}{9}{}%
-\contentsline {section}{\numberline {6}Wnioski}{9}{}%
+\contentsline {subsection}{\numberline {2.3}System Vehicle to Home (V2H)}{4}{}%
+\contentsline {subsection}{\numberline {2.4}Idea projektowanego systemu telemetrycznego}{4}{}%
+\contentsline {subsubsection}{\numberline {2.4.1}Źródło danych -- płytka z czujnikami}{5}{}%
+\contentsline {subsubsection}{\numberline {2.4.2}Broker i protokół}{5}{}%
+\contentsline {subsubsection}{\numberline {2.4.3}Odbiorca danych -- zewnętrzna aplikacja}{6}{}%
+\contentsline {subsection}{\numberline {2.5}Wymagania projektowe do systemu telemetrycznego V2H}{6}{}%
+\contentsline {subsubsection}{\numberline {2.5.1}Wymagania funkcjonalne brokera}{6}{}%
+\contentsline {subsubsection}{\numberline {2.5.2}Wymagania niefunkcjonalne brokera}{7}{}%
+\contentsline {subsubsection}{\numberline {2.5.3}Wymagania funkcjonalne do aplikacji}{8}{}%
+\contentsline {subsubsection}{\numberline {2.5.4}Wymagania niefunkcjonalne do aplikacji}{9}{}%
+\contentsline {section}{\numberline {3}Projekt systemu}{10}{}%
+\contentsline {subsection}{\numberline {3.1}Broker}{10}{}%
+\contentsline {subsection}{\numberline {3.2}Aplikacja}{10}{}%
+\contentsline {section}{\numberline {4}Implementacja}{10}{}%
+\contentsline {section}{\numberline {5}Pomiary i testy systemu}{10}{}%
+\contentsline {section}{\numberline {6}Wnioski}{10}{}%
