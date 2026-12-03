@@ -271,6 +271,27 @@ Poziom uprawnień węzła wyznaczany jest na etapie procedury \textit{handshake}
 	
 	\subsubsection{Warstwa transportowa} 
 	
+	\code{IConnection}, \code{Tcp/UdpConnection}, \code{ISocket}
+	
+	\subsubsection{Warstwa QoS}
+	Dekorator \code{ConnectionDecorator}, \code{IQualityStrategy}, \code{LiveMonitor}. 
+	
+	
+	\subsubsection{Warstwa sesji}
+	
+	Klasy, realizujące interfejs \code{IConnectionHandler} -- \code{Handshaker}, \code{Session}. 
+	
+	
+	\subsubsection{Przedstawienie węzła w systemie}
+	
+	Klasa \code{MonitoredNode}, która jest przedstawieniem węzła w brokerze.
+	
+	
+	\subsubsection{Warstwa routera}
+	
+	
+	
+	
 	
 	
 	\subsection{Aplikacja} 
@@ -302,7 +323,8 @@ Poziom uprawnień węzła wyznaczany jest na etapie procedury \textit{handshake}
 	
 	Проводя аналогию с моей работой -- я написал протокол для обслуживания сенсорных сетей с нуля, то есть мне пришлось иметь дело с имплементацией и отладкой, в частности, транспортного слоя, что не было оправдано в случае с моей работой. Я потратил много времени и сил на то, что было уже многократно написано кем-то кроме меня (причем, по моему предположению, написано намного лучше). Я мог бы взять готовое решение и потратить время на проектирование и разработку логики связанной с моей непосредственной работой, а именно логика обслуживания сенсорных систем, то есть пройти по ёще непротоптанной (по крайней мере не так сильно) тропе. 
 	
-	
+	\newpage
+	\section*{Rysunki}
 	
 	
 		\newpage

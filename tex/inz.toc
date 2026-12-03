@@ -18,7 +18,11 @@
 \contentsline {subsubsection}{\numberline {2.5.4}Wymagania niefunkcjonalne do aplikacji}{9}{}%
 \contentsline {section}{\numberline {3}Projekt systemu}{10}{}%
 \contentsline {subsection}{\numberline {3.1}Broker}{10}{}%
-\contentsline {subsubsection}{\numberline {3.1.1}Warstwa transportowa}{11}{}%
+\contentsline {subsubsection}{\numberline {3.1.1}Warstwa transportowa}{10}{}%
+\contentsline {subsubsection}{\numberline {3.1.2}Warstwa QoS}{10}{}%
+\contentsline {subsubsection}{\numberline {3.1.3}Warstwa sesji}{10}{}%
+\contentsline {subsubsection}{\numberline {3.1.4}Przedstawienie węzła w systemie}{11}{}%
+\contentsline {subsubsection}{\numberline {3.1.5}Warstwa routera}{11}{}%
 \contentsline {subsection}{\numberline {3.2}Aplikacja}{11}{}%
 \contentsline {section}{\numberline {4}Implementacja}{11}{}%
 \contentsline {section}{\numberline {5}Pomiary i testy systemu}{11}{}%
