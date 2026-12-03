@@ -22,7 +22,7 @@
 Współczesne pojazdy elektryczne wyposażone są w rozbudowane układy sensoryczne monitorujące zarówno otoczenie i bezpieczeństwo jazdy (lidary, radary, kamery, systemy ABS i ESP), jak i kluczowe parametry napędu, takie jak prąd uzwojeń czy prędkość obrotowa silnika. Pozyskiwane dane telemetryczne są niezbędne nie tylko w bieżącej eksploatacji, lecz także na etapie projektowania i diagnostyki — pozwalają na dobór nastaw regulatorów, analizę procesów starzeniowych oraz ocenę zachowania podzespołów w skrajnych warunkach bez konieczności stosowania kosztownych badań inwazyjnych.
 
 Same pomiary pozostają jednak bezużyteczne bez mechanizmu ich dystrybucji do odbiorców końcowych, co wymusza przekształcenie autonomicznych układów pomiarowych w sieć sensoryczną. Jej centralnym elementem staje się broker pośredniczący w wymianie danych między węzłami-producentami a konsumentami. Węzły te komunikują się zazwyczaj bezprzewodowo w oparciu o ustandaryzowany model odniesienia ISO/OSI (ISO/IEC 7498-1).
-	\section{Część teoretyczna (nazwać inaczej) }
+	\section{Część teoretyczna (nazwać inaczej)}
 	
 	\subsection{Architektura publikacja-subskrypcja}
 	
@@ -73,7 +73,7 @@ Same pomiary pozostają jednak bezużyteczne bez mechanizmu ich dystrybucji do o
 	
 	
 	
-	\subsection{System Vehicle to Home (V2H)}
+	\subsection{System Vehicle to Home}
 	
 	System \textit{Vehicle-to-Home} (V2H) zakłada integrację pojazdu elektrycznego z Internetem Rzeczy (IoT) inteligentnego domu w roli aktywnego, mobilnego magazynu energii~\cite{vehIoT}. W odróżnieniu od klasycznego ładowania jednokierunkowego, technologia V2H umożliwia dwukierunkowy przepływ mocy pomiędzy akumulatorem pojazdu a domową instalacją elektryczną~\cite{vehIoT}. Pozwala to na zasilanie gospodarstwa domowego energią zgromadzoną w pojeździe w przypadku awarii sieci elektroenergetycznej (funkcja zasilania rezerwowego) oraz na optymalizację kosztów poprzez oddawanie energii w godzinach szczytowego zapotrzebowania~\cite{vehIoT}.
 	
@@ -255,6 +255,23 @@ Poziom uprawnień węzła wyznaczany jest na etapie procedury \textit{handshake}
 	\section{Projekt systemu}
 	
 	\subsection{Broker} 
+	Broker -- program, który odpowiada za dystrybucję wiadomości w systemie telemetrycznym. Dystrybucja polega na przypisaniu każdego węzła do jednego lub wielu tematów i przekazywaniu wiadomości od producentów publikujących je w swoich tematach do konsumentów, którzy wcześniej te tematy zasubskrybowali. 
+	
+	Broker przechowuje dane sieciowe (adres IP, port) o każdym węźle, który zgłosił się do niego jako producent i/lub konsument danych. Dane dostępowe (login, hasło, sekret -- patrz rozdz. 2.4.2, uprawnienia węzła oraz zbiór tematów) przechowuje w lokalnej bazie danych.
+		
+	Oprócz danych dostępowych broker przechowuje dane sesji. Sesja -- abstrakcja procesu wymiany wiadomości pomiędzy węzłem a brokerem, która ułatwia komunikację. Po niepożądanym przerwaniu połączenia węzeł może ponownie połączyć się z brokerem bez konieczności ponownego logowania, które zwykle jest relatywnie długie z powodu konieczności wykonania zapytań do bazy danych.
+
+	Broker składa się z 5-ciu głównych komponentów, które są wyróżnione na diagramie komponentów:
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=1\linewidth]{comp_boker.png}
+		\caption{Diagram komponentów brokera.}
+	\end{figure}
+	
+	\subsubsection{Warstwa transportowa} 
+	
+	
 	
 	\subsection{Aplikacja} 
 	

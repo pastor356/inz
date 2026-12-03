@@ -1,12 +1,12 @@
 \selectlanguage *{polish}
 \contentsline {section}{\numberline {1}Motywacja i cele pracy}{2}{}%
-\contentsline {section}{\numberline {2}Część teoretyczna (nazwać inaczej) }{2}{}%
+\contentsline {section}{\numberline {2}Część teoretyczna (nazwać inaczej)}{2}{}%
 \contentsline {subsection}{\numberline {2.1}Architektura publikacja-subskrypcja}{2}{}%
 \contentsline {subsection}{\numberline {2.2}Przegląd protokołów komunikacyjnych w IoT z zastosowaniem w elektromobilności}{3}{}%
 \contentsline {subsubsection}{\numberline {2.2.1}Protokół MQTT}{3}{}%
 \contentsline {subsubsection}{\numberline {2.2.2}Protokół CoAP}{3}{}%
 \contentsline {subsubsection}{\numberline {2.2.3}Protokół QUIC}{4}{}%
-\contentsline {subsection}{\numberline {2.3}System Vehicle to Home (V2H)}{4}{}%
+\contentsline {subsection}{\numberline {2.3}System Vehicle to Home}{4}{}%
 \contentsline {subsection}{\numberline {2.4}Idea projektowanego systemu telemetrycznego}{4}{}%
 \contentsline {subsubsection}{\numberline {2.4.1}Źródło danych -- płytka z czujnikami}{5}{}%
 \contentsline {subsubsection}{\numberline {2.4.2}Broker i protokół}{5}{}%
@@ -18,7 +18,8 @@
 \contentsline {subsubsection}{\numberline {2.5.4}Wymagania niefunkcjonalne do aplikacji}{9}{}%
 \contentsline {section}{\numberline {3}Projekt systemu}{10}{}%
 \contentsline {subsection}{\numberline {3.1}Broker}{10}{}%
-\contentsline {subsection}{\numberline {3.2}Aplikacja}{10}{}%
-\contentsline {section}{\numberline {4}Implementacja}{10}{}%
-\contentsline {section}{\numberline {5}Pomiary i testy systemu}{10}{}%
-\contentsline {section}{\numberline {6}Wnioski}{10}{}%
+\contentsline {subsubsection}{\numberline {3.1.1}Warstwa transportowa}{11}{}%
+\contentsline {subsection}{\numberline {3.2}Aplikacja}{11}{}%
+\contentsline {section}{\numberline {4}Implementacja}{11}{}%
+\contentsline {section}{\numberline {5}Pomiary i testy systemu}{11}{}%
+\contentsline {section}{\numberline {6}Wnioski}{11}{}%
