@@ -14,8 +14,6 @@ IConnection::Status TcpConnection::recv(std::string& msg, int flag) const {
 
 		logError << std::string{"recv() failed: "} + strerror(errno);
 
-		if(errno == EAGAIN) return(IConnection::Status::AGAIN);
-
 		return(IConnection::Status::ERROR);
 	} else if(nrecv == 0) {
 		return(IConnection::Status::HUP);
@@ -105,8 +103,6 @@ IConnection::Status TcpConnection::recv(std::string& msg, size_t nbytes, int fla
 		if(errno == EAGAIN) return(IConnection::Status::AGAIN);
 		logError << std::string{"recv() failed: "} + strerror(errno);
 
-		if(errno == EAGAIN) return(IConnection::Status::AGAIN);
-
 		return(IConnection::Status::ERROR);
 	} else if(nrecv == 0) {
 		return(IConnection::Status::HUP);
@@ -193,13 +189,15 @@ IConnection::Status TcpConnection::recv(Packet& packet, int flag) const {
 	(void)flag;
 
 	if(status != IConnection::Status::SUCCESS) {
-		logError << std::string{"recv(Packet&) failed: "} + strerror(errno);
+		logWarn << std::string{"recv(Packet&) failed: "} + strerror(errno);
 		return(status);
 	}
 
 	status = recvPayload(packet.payload, true, flag);
 
 	if(status != IConnection::Status::SUCCESS) {
+		if(errno == EAGAIN) return(IConnection::Status::AGAIN);
+
 		logError << std::string{"recvPayload(Packet&) failed: "} + strerror(errno);
 		return(status);
 	}
@@ -220,7 +218,7 @@ IConnection::Status TcpConnection::recvHeader(std::vector<uint8_t>& header, int 
 
 	auto status = this->recv(tmp, sizeof(headerSize), flag);
 
-	if(status != IConnection::Status::SUCCESS) 
+	if(status != IConnection::Status::SUCCESS)
 		return(status);
 
 	headerSize = (size_t)*(tmp.data());

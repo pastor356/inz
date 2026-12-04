@@ -598,6 +598,7 @@ lib/cons_app/CMakeFiles/consApp.dir/src/AppendRequest.cpp.o: /home/pastor/Public
 
 lib/cons_app/CMakeFiles/consApp.dir/src/DatabaseAccessor.cpp.o: /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/cons_app/src/DatabaseAccessor.cpp \
   lib/cons_app/influxdb-cxx/src/InfluxDB/influxdb_export.h \
+  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/Colours.hpp \
   /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/ConsoleLogger.hpp \
   /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/ILogger.hpp \
   /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/cons_app/include/DatabaseAccessor.hpp \
@@ -1180,6 +1181,7 @@ lib/cons_app/CMakeFiles/consApp.dir/src/Scheduler.cpp.o: /home/pastor/Public/boo
 
 lib/cons_app/CMakeFiles/consApp.dir/src/main.cpp.o: /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/cons_app/src/main.cpp \
   lib/cons_app/influxdb-cxx/src/InfluxDB/influxdb_export.h \
+  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/Colours.hpp \
   /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/ConsoleLogger.hpp \
   /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/ILogger.hpp \
   /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/Packet.hpp \
@@ -1196,8 +1198,8 @@ lib/cons_app/CMakeFiles/consApp.dir/src/main.cpp.o: /home/pastor/Public/books/VI
   /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/cons_app/influxdb-cxx/include/InfluxDB/Proxy.h \
   /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/cons_app/influxdb-cxx/include/InfluxDB/TimePrecision.h \
   /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/cons_app/influxdb-cxx/include/InfluxDB/Transport.h \
+  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/decorator/include/BaseQualityStrategy.hpp \
   /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/decorator/include/ConnectionDecorator.hpp \
-  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/decorator/include/IQualityStrategy.hpp \
   /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/decorator/include/ITimerQueue.hpp \
   /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/decorator/include/LiveMonitor.hpp \
   /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/decorator/include/Qos1.hpp \
@@ -1778,8 +1780,6 @@ lib/SQLiteCpp/libSQLiteCpp.so.1:
 
 /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/decorator/include/LiveMonitor.hpp:
 
-/home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/decorator/include/IQualityStrategy.hpp:
-
 /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/Serializer.hpp:
 
 /usr/include/c++/15/thread:
@@ -1789,6 +1789,8 @@ lib/SQLiteCpp/libSQLiteCpp.so.1:
 /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/ILogger.hpp:
 
 /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/ConsoleLogger.hpp:
+
+/home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/Colours.hpp:
 
 /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/cons_app/src/DatabaseAccessor.cpp:
 
@@ -1929,6 +1931,8 @@ lib/decorator/libdecorator.so:
 /usr/include/bits/floatn.h:
 
 /usr/include/c++/15/bits/refwrap.h:
+
+/home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/decorator/include/BaseQualityStrategy.hpp:
 
 /usr/include/c++/15/type_traits:
 

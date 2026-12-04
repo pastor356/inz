@@ -3,6 +3,7 @@
 
 lib/networking/CMakeFiles/networking.dir/src/Resolver.cpp.o
  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/networking/src/Resolver.cpp
+ /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/Colours.hpp
  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/ConsoleLogger.hpp
  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/ILogger.hpp
  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/networking/include/Resolver.hpp
@@ -252,6 +253,7 @@ lib/networking/CMakeFiles/networking.dir/src/Resolver.cpp.o
 
 lib/networking/CMakeFiles/networking.dir/src/TcpCallee.cpp.o
  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/networking/src/TcpCallee.cpp
+ /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/Colours.hpp
  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/ConsoleLogger.hpp
  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/ILogger.hpp
  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/Packet.hpp
@@ -503,6 +505,7 @@ lib/networking/CMakeFiles/networking.dir/src/TcpCallee.cpp.o
 
 lib/networking/CMakeFiles/networking.dir/src/TcpCaller.cpp.o
  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/networking/src/TcpCaller.cpp
+ /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/Colours.hpp
  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/ConsoleLogger.hpp
  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/ILogger.hpp
  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/Packet.hpp
@@ -754,6 +757,7 @@ lib/networking/CMakeFiles/networking.dir/src/TcpCaller.cpp.o
 
 lib/networking/CMakeFiles/networking.dir/src/TcpConnection.cpp.o
  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/networking/src/TcpConnection.cpp
+ /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/Colours.hpp
  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/ConsoleLogger.hpp
  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/ILogger.hpp
  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/Packet.hpp
@@ -1004,6 +1008,7 @@ lib/networking/CMakeFiles/networking.dir/src/TcpConnection.cpp.o
 
 lib/networking/CMakeFiles/networking.dir/src/TcpSocket.cpp.o
  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/networking/src/TcpSocket.cpp
+ /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/Colours.hpp
  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/ConsoleLogger.hpp
  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/ILogger.hpp
  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/Packet.hpp

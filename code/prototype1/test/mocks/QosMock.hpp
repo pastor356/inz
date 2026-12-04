@@ -14,9 +14,9 @@ class TestableQos: public Qos1 {
 public:
 	using Qos1::Qos1;
 
-	using PendingMessage = IQualityStrategy::PendingMessage;
-	using MsgType =  IQualityStrategy::MsgType;
-	using QosState = IQualityStrategy::QosState;
+	using PendingMessage = BaseQualityStrategy::PendingMessage;
+	using MsgType =  BaseQualityStrategy::MsgType;
+	using QosState = BaseQualityStrategy::QosState;
 
 	uint16_t currentId() { return(this->currMsgId); }
 

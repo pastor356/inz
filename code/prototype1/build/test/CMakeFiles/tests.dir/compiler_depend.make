@@ -38,11 +38,12 @@ test/CMakeFiles/tests.dir/utest/QosMockTest.cpp.o: /home/pastor/Public/books/VI_
   _deps/googletest-src/googletest/include/gtest/internal/gtest-port.h \
   _deps/googletest-src/googletest/include/gtest/internal/gtest-string.h \
   _deps/googletest-src/googletest/include/gtest/internal/gtest-type-util.h \
+  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/Colours.hpp \
   /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/ConsoleLogger.hpp \
   /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/ILogger.hpp \
   /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/Packet.hpp \
+  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/decorator/include/BaseQualityStrategy.hpp \
   /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/decorator/include/ConnectionDecorator.hpp \
-  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/decorator/include/IQualityStrategy.hpp \
   /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/decorator/include/ITimerQueue.hpp \
   /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/decorator/include/LiveMonitor.hpp \
   /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/decorator/include/Qos1.hpp \
@@ -470,6 +471,7 @@ test/CMakeFiles/tests.dir/utest/decorator_test.cpp.o: /home/pastor/Public/books/
   _deps/googletest-src/googletest/include/gtest/internal/gtest-port.h \
   _deps/googletest-src/googletest/include/gtest/internal/gtest-string.h \
   _deps/googletest-src/googletest/include/gtest/internal/gtest-type-util.h \
+  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/Colours.hpp \
   /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/ConsoleLogger.hpp \
   /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/ILogger.hpp \
   /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/Packet.hpp \
@@ -894,6 +896,7 @@ test/CMakeFiles/tests.dir/utest/first_mock.cpp.o: /home/pastor/Public/books/VI_s
   _deps/googletest-src/googletest/include/gtest/internal/gtest-port.h \
   _deps/googletest-src/googletest/include/gtest/internal/gtest-string.h \
   _deps/googletest-src/googletest/include/gtest/internal/gtest-type-util.h \
+  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/Colours.hpp \
   /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/ConsoleLogger.hpp \
   /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/ILogger.hpp \
   /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/Packet.hpp \
@@ -1312,6 +1315,7 @@ test/CMakeFiles/tests.dir/utest/maintest_gtest.cpp.o: /home/pastor/Public/books/
   _deps/googletest-src/googletest/include/gtest/internal/gtest-port.h \
   _deps/googletest-src/googletest/include/gtest/internal/gtest-string.h \
   _deps/googletest-src/googletest/include/gtest/internal/gtest-type-util.h \
+  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/Colours.hpp \
   /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/ConsoleLogger.hpp \
   /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/ILogger.hpp \
   /usr/include/alloca.h \
@@ -1660,6 +1664,7 @@ test/CMakeFiles/tests.dir/utest/resolver_test.cpp.o: /home/pastor/Public/books/V
   _deps/googletest-src/googletest/include/gtest/internal/gtest-port.h \
   _deps/googletest-src/googletest/include/gtest/internal/gtest-string.h \
   _deps/googletest-src/googletest/include/gtest/internal/gtest-type-util.h \
+  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/Colours.hpp \
   /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/ConsoleLogger.hpp \
   /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/ILogger.hpp \
   /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/Packet.hpp \
@@ -2051,6 +2056,7 @@ test/CMakeFiles/tests.dir/utest/test_network.cpp.o: /home/pastor/Public/books/VI
   _deps/googletest-src/googletest/include/gtest/internal/gtest-port.h \
   _deps/googletest-src/googletest/include/gtest/internal/gtest-string.h \
   _deps/googletest-src/googletest/include/gtest/internal/gtest-type-util.h \
+  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/Colours.hpp \
   /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/ConsoleLogger.hpp \
   /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/ILogger.hpp \
   /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/Packet.hpp \
@@ -2533,6 +2539,8 @@ lib/SQLiteCpp/libSQLiteCpp.so.1:
 
 /usr/include/asm-generic/ioctls.h:
 
+/home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/decorator/include/IQualityStrategy.hpp:
+
 /usr/lib/gcc/x86_64-redhat-linux/15/include/syslimits.h:
 
 /usr/lib/gcc/x86_64-redhat-linux/15/include/stdarg.h:
@@ -2600,8 +2608,6 @@ lib/SQLiteCpp/libSQLiteCpp.so.1:
 /usr/include/c++/15/x86_64-redhat-linux/bits/atomic_word.h:
 
 /usr/include/c++/15/utility:
-
-/usr/include/c++/15/type_traits:
 
 /usr/include/c++/15/tuple:
 
@@ -2755,6 +2761,18 @@ test/CMakeFiles/tests.dir/utest/decorator_test.cpp.o:
 
 /usr/include/c++/15/bits/refwrap.h:
 
+/usr/include/c++/15/bits/stl_construct.h:
+
+/usr/include/c++/15/bits/ptr_traits.h:
+
+/usr/include/c++/15/x86_64-redhat-linux/bits/gthr.h:
+
+/usr/include/bits/sigstksz.h:
+
+/usr/include/c++/15/locale:
+
+/usr/include/asm/socket.h:
+
 /usr/include/bits/signum-generic.h:
 
 /usr/lib/gcc/x86_64-redhat-linux/15/libgcc_s.so:
@@ -2817,11 +2835,11 @@ _deps/googletest-src/googlemock/include/gmock/gmock-matchers.h:
 
 /usr/include/bits/siginfo-consts-arch.h:
 
+/usr/include/bits/sigstack.h:
+
 /usr/include/c++/15/debug/debug.h:
 
 /usr/include/bits/getopt_core.h:
-
-/usr/include/bits/sigstack.h:
 
 /lib64/libgcc_s.so.1:
 
@@ -2885,6 +2903,10 @@ _deps/googletest-src/googlemock/include/gmock/gmock-matchers.h:
 
 /usr/include/bits/byteswap.h:
 
+/usr/include/c++/15/type_traits:
+
+/home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/decorator/include/BaseQualityStrategy.hpp:
+
 /usr/include/assert.h:
 
 /usr/include/bits/stat.h:
@@ -2899,13 +2921,7 @@ _deps/googletest-src/googlemock/include/gmock/gmock-matchers.h:
 
 /usr/include/c++/15/bits/char_traits.h:
 
-/usr/include/c++/15/locale:
-
-/usr/include/asm/socket.h:
-
-/usr/include/c++/15/x86_64-redhat-linux/bits/gthr.h:
-
-/usr/include/bits/sigstksz.h:
+/home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/Colours.hpp:
 
 /usr/include/c++/15/pstl/pstl_config.h:
 
@@ -2939,6 +2955,8 @@ _deps/googletest-src/googlemock/include/gmock/gmock-more-matchers.h:
 
 /home/pastor/Public/books/VI_sem/inz/code/prototype1/test/mocks/SocketMock.hpp:
 
+/home/pastor/Public/books/VI_sem/inz/code/prototype1/test/mocks/QosMock.hpp:
+
 /usr/include/bits/floatn.h:
 
 /usr/include/asm/ioctls.h:
@@ -2966,8 +2984,6 @@ _deps/googletest-src/googlemock/include/gmock/internal/gmock-pp.h:
 /usr/include/c++/15/bits/streambuf.tcc:
 
 /usr/include/c++/15/bits/basic_string.tcc:
-
-/home/pastor/Public/books/VI_sem/inz/code/prototype1/test/mocks/QosMock.hpp:
 
 _deps/googletest-src/googletest/include/gtest/internal/custom/gtest-port.h:
 
@@ -3037,10 +3053,6 @@ _deps/googletest-src/googletest/include/gtest/internal/gtest-filepath.h:
 
 _deps/googletest-src/googlemock/include/gmock/internal/custom/gmock-port.h:
 
-/usr/include/c++/15/bits/stl_construct.h:
-
-/usr/include/c++/15/bits/ptr_traits.h:
-
 _deps/googletest-src/googletest/include/gtest/internal/custom/gtest-printers.h:
 
 _deps/googletest-src/googletest/include/gtest/gtest.h:
@@ -3050,14 +3062,6 @@ _deps/googletest-src/googletest/include/gtest/gtest.h:
 /usr/include/c++/15/bits/chrono.h:
 
 _deps/googletest-src/googletest/include/gtest/gtest_pred_impl.h:
-
-/usr/include/bits/sigthread.h:
-
-/usr/include/c++/15/ext/concurrence.h:
-
-/usr/include/bits/floatn-common.h:
-
-/usr/include/c++/15/bits/exception_ptr.h:
 
 _deps/googletest-src/googletest/include/gtest/gtest-param-test.h:
 
@@ -3119,17 +3123,15 @@ _deps/googletest-src/googletest/include/gtest/internal/gtest-type-util.h:
 
 /usr/include/bits/types/sigset_t.h:
 
+/usr/include/bits/sigaction.h:
+
+/usr/include/bits/iscanonical.h:
+
+/usr/include/c++/15/bits/range_access.h:
+
+/home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/nodesession/include/IDataAccessor.hpp:
+
 /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/ConsoleLogger.hpp:
-
-/home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/decorator/include/IQualityStrategy.hpp:
-
-/usr/include/c++/15/ext/string_conversions.h:
-
-/usr/include/c++/15/bits/hashtable_policy.h:
-
-/usr/include/bits/cpu-set.h:
-
-/usr/include/c++/15/bits/new_allocator.h:
 
 /usr/include/c++/15/bits/quoted_string.h:
 
@@ -3173,15 +3175,15 @@ lib/libgtest_main.so.1.12.1:
 
 /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/Packet.hpp:
 
-/usr/include/bits/sigaction.h:
-
-/usr/include/bits/iscanonical.h:
-
-/usr/include/c++/15/bits/range_access.h:
-
-/home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/nodesession/include/IDataAccessor.hpp:
-
 /home/pastor/Public/books/VI_sem/inz/code/prototype1/test/mocks/ConnectionMock.hpp:
+
+/usr/include/bits/sigthread.h:
+
+/usr/include/c++/15/ext/concurrence.h:
+
+/usr/include/bits/floatn-common.h:
+
+/usr/include/c++/15/bits/exception_ptr.h:
 
 /usr/include/bits/siginfo-consts.h:
 
@@ -3456,6 +3458,14 @@ lib/libgtest.so.1.12.1:
 /usr/include/c++/15/bits/hash_bytes.h:
 
 /usr/include/c++/15/bits/locale_classes.tcc:
+
+/usr/include/c++/15/ext/string_conversions.h:
+
+/usr/include/c++/15/bits/hashtable_policy.h:
+
+/usr/include/bits/cpu-set.h:
+
+/usr/include/c++/15/bits/new_allocator.h:
 
 _deps/googletest-src/googletest/include/gtest/gtest_prod.h:
 

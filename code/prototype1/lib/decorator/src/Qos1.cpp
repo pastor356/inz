@@ -3,11 +3,8 @@
 IConnection::Status Qos1::send(std::string const& msg, int flag) const {
 	Packet packet;
 	packet.payload = msg;
-
 	auto status = this->send(packet, flag);
-
 	if(status != IConnection::Status::SUCCESS) return(status);
-
 	return(status);
 }
 
@@ -17,7 +14,6 @@ IConnection::Status Qos1::recv(std::string& msg, int flag) const {
 	auto status = this->recv(packet, flag);
 	if(status != IConnection::Status::SUCCESS) return(status);
 	msg = packet.payload;
-
 	return(status);
 }
 
@@ -59,9 +55,7 @@ IConnection::Status Qos1::recv(Packet& packet, int flag) const {
 }
 
 
-
-
-std::shared_ptr<IQualityStrategy::PendingMessage> Qos1::parseMsg(Packet const& packet) const {
+std::shared_ptr<BaseQualityStrategy::PendingMessage> Qos1::parseMsg(Packet const& packet) const {
 	auto retMsg = std::make_shared<PendingMessage>();
 
 	size_t packHeaderSize = packet.header.size();
@@ -208,7 +202,5 @@ void Qos1::retry(uint16_t packetId) const {
 
 	it->second.timerId = tid;
 
-
 	return;
 }
-

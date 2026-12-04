@@ -2,7 +2,7 @@ lib/decorator/CMakeFiles/decorator.dir/src/Qos1.cpp.o: \
  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/decorator/src/Qos1.cpp \
  /usr/include/stdc-predef.h \
  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/decorator/include/Qos1.hpp \
- /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/decorator/include/IQualityStrategy.hpp \
+ /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/decorator/include/BaseQualityStrategy.hpp \
  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/networking/include/IConnection.hpp \
  /usr/include/unistd.h /usr/include/features.h \
  /usr/include/features-time64.h /usr/include/bits/wordsize.h \
@@ -191,4 +191,5 @@ lib/decorator/CMakeFiles/decorator.dir/src/Qos1.cpp.o: \
  /usr/include/c++/15/bits/locale_facets.tcc \
  /usr/include/c++/15/bits/basic_ios.tcc \
  /usr/include/c++/15/bits/ostream.tcc /usr/include/c++/15/istream \
- /usr/include/c++/15/bits/istream.tcc
+ /usr/include/c++/15/bits/istream.tcc \
+ /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/Colours.hpp

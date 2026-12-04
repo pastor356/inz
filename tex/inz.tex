@@ -3,17 +3,52 @@
 \newcounter{counter}
 
 \newcommand{\nr}{\stepcounter{counter}\arabic{counter}}
-
+\usepackage{wrapfig}
 
 
 
 \begin{document}
 	\begin{titlepage}
 		\null
-		\vspace{1cm}
 		\begin{center}
-			{\Large{\textbf{Platforma telemetryczna \\dla sieci sensorycznych V2H w architekturze publikacja-subskrypcja}}}
+			\begin{minipage}[c]{0.12\textwidth}
+				\includegraphics[width=\textwidth]{pwrlogo}
+			\end{minipage}
+			\hspace{0.3cm}
+			\begin{minipage}[c]{0.5\textwidth}
+				\large \textbf{Politechnika Wrocławska} \\ \textbf{Wydział Elektryczny }
+			\end{minipage}
 		\end{center}
+
+		\begin{center}	
+			{Kierunek Elektromobilność, \\moduł Elektronika w elektromobilności}
+			\vspace{1cm}
+			
+			{
+				\LARGE{
+					\textbf{Praca inżynierska} \\ 
+				}
+				\Large{
+						\textbf{Platforma telemetryczna dla sieci sensorycznych \\V2H w architekturze publikacja-subskrypcja}
+				}
+			}
+		\end{center}
+
+		\vspace{1cm}
+		\begin{table}[H]
+			\centering
+			\begin{tabular}{l l}
+				Autor pracy & Illia Arkhipchuk 274912 \\ 
+				Opiekun pracy   & dr. inż. Michał Stępniak \\ 
+			\end{tabular}
+		\end{table}
+		
+
+		\vspace{\fill}
+		\begin{center}
+			Wrocław, 2026	
+		\end{center}
+		
 	\end{titlepage}
 	
 	\tableofcontents
@@ -26,7 +61,7 @@ Same pomiary pozostają jednak bezużyteczne bez mechanizmu ich dystrybucji do o
 	
 	\subsection{Architektura publikacja-subskrypcja}
 	
-	Architektura publikacja-subskrypcja (ang. \textit{publish--subscribe}) to wzorzec komunikacyjny znajdujący szerokie zastosowanie w systemach Internetu Rzeczy (IoT) oraz sieciach rozproszonych. W modelu tym wyróżnia się dwie główne role węzłów: wydawcę (producenta), który generuje i wysyła dane, oraz subskrybenta (konsumenta), który odbiera interesujące go informacje. Centralnym pojęciem tej architektury jest kanał logiczny określany jako temat (ang. \textit{topic}). Producent publikuje komunikaty w ramach konkretnego tematu, natomiast konsument zgłasza subskrypcję wybranego tematu, dzięki czemu automatycznie otrzymuje wszystkie przypisane do niego wiadomości.
+	Architektura publikacja-subskrypcja (ang. \textit{publish--subscribe}) to wzorzec komunikacyjny znajdujący szerokie zastosowanie w systemach Internetu Rzeczy (IoT) oraz sieciach rozproszonych. W modelu tym wyróżnia się dwie główne role węzłów: wydawcę (producenta), który generuje i wysyła dane, oraz subskrybenta (konsumenta), który odbiera interesujące go informacje. Centralnym pojęciem tej architektury jest kanał logiczny określany jako temat. Producent publikuje komunikaty w ramach konkretnego tematu, natomiast konsument zgłasza subskrypcję wybranego tematu, dzięki czemu automatycznie otrzymuje wszystkie przypisane do niego wiadomości.
 	
 	W klasycznej architekturze klient-serwer bezpośrednia wymiana wiadomości pomiędzy producentem a konsumentem wymagałaby od odbiorcy znajomości szczegółów technicznych nadawcy, takich jak:
 	\begin{enumerate}

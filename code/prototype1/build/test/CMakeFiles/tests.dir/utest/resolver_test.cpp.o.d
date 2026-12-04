@@ -165,7 +165,9 @@ test/CMakeFiles/tests.dir/utest/resolver_test.cpp.o: \
  /usr/include/c++/15/bits/locale_facets.tcc \
  /usr/include/c++/15/bits/basic_ios.tcc \
  /usr/include/c++/15/bits/ostream.tcc /usr/include/c++/15/istream \
- /usr/include/c++/15/bits/istream.tcc /usr/include/arpa/inet.h \
+ /usr/include/c++/15/bits/istream.tcc \
+ /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/Colours.hpp \
+ /usr/include/arpa/inet.h \
  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/networking/include/TcpConnection.hpp \
  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/networking/include/IConnection.hpp \
  /usr/include/unistd.h /usr/include/bits/posix_opt.h \

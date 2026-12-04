@@ -20,6 +20,7 @@
 #include "Invoker.hpp"
 #include "TimerQueue.hpp"
 #include "TimerHandler.hpp"
+#include "Colours.hpp"
 
 #include <signal.h>
 #include <cstdlib>
@@ -95,10 +96,19 @@ int main(int argc, char* argv[]) {
 	incoming.payload.clear();
 
 	IConnection::Status status;
+	std::string topic; 
+	uint8_t topicLen;
+
 	while(quitflag == 0) {
 		status = sess->recv(incoming);
 		if(incoming.header.size() == 0) break;
-		std::cout << incoming.payload << std::endl;
+
+		topicLen = incoming.header[0];
+		topic.assign(incoming.header.begin() + 1, incoming.header.begin() + 1 + topicLen);
+
+		std::cout << "\nGot message on topic " << GREEN 
+			<< topic <<  RESET  << " with content:\n\t" << YELLOW << incoming.payload
+			<< RESET << std::endl;
 
 		incoming.header.clear();
 		incoming.payload.clear();
@@ -106,3 +116,4 @@ int main(int argc, char* argv[]) {
 
 	return(EXIT_SUCCESS);
 }
+

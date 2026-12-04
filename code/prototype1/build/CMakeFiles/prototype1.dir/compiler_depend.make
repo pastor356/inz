@@ -11,13 +11,14 @@ CMakeFiles/prototype1.dir/src/main.cpp.o: /home/pastor/Public/books/VI_sem/inz/c
   /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/SQLiteCpp/include/SQLiteCpp/Statement.h \
   /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/SQLiteCpp/include/SQLiteCpp/Transaction.h \
   /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/SQLiteCpp/include/SQLiteCpp/Utils.h \
+  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/Colours.hpp \
   /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/ConsoleLogger.hpp \
   /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/ILogger.hpp \
   /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/Packet.hpp \
   /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/Serializer.hpp \
+  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/decorator/include/BaseQualityStrategy.hpp \
   /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/decorator/include/ConnectionDecorator.hpp \
   /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/decorator/include/DecoratorBuilder.hpp \
-  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/decorator/include/IQualityStrategy.hpp \
   /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/decorator/include/ITimerQueue.hpp \
   /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/decorator/include/LiveMonitor.hpp \
   /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/decorator/include/Qos1.hpp \
@@ -525,8 +526,6 @@ CMakeFiles/prototype1.dir/src/main.cpp.o:
 
 /usr/include/c++/15/unordered_set:
 
-/usr/include/c++/15/type_traits:
-
 /usr/include/c++/15/tuple:
 
 /usr/include/c++/15/string_view:
@@ -633,10 +632,6 @@ lib/nodesession/libnodesession.so:
 
 /usr/include/c++/15/bits/stl_iterator.h:
 
-/usr/include/c++/15/bits/uses_allocator.h:
-
-/usr/include/bits/struct_rwlock.h:
-
 /usr/include/bits/struct_mutex.h:
 
 /usr/include/c++/15/x86_64-redhat-linux/bits/gthr-default.h:
@@ -658,6 +653,14 @@ lib/nodesession/libnodesession.so:
 /usr/include/bits/socket_type.h:
 
 /usr/include/c++/15/bits/locale_facets_nonio.h:
+
+/usr/include/c++/15/x86_64-redhat-linux/bits/gthr.h:
+
+/usr/include/bits/sigstksz.h:
+
+/usr/include/c++/15/locale:
+
+/usr/include/asm/socket.h:
 
 /usr/include/bits/signum-arch.h:
 
@@ -731,23 +734,23 @@ lib/nodesession/libnodesession.so:
 
 /usr/include/c++/15/bits/char_traits.h:
 
-/usr/include/c++/15/locale:
-
-/usr/include/asm/socket.h:
-
-/usr/include/c++/15/x86_64-redhat-linux/bits/gthr.h:
-
-/usr/include/bits/sigstksz.h:
-
 /usr/include/c++/15/cstdint:
 
 /usr/include/asm/ioctls.h:
 
 /usr/include/asm/ioctl.h:
 
+/usr/include/c++/15/system_error:
+
+/home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/networking/include/ISocket.hpp:
+
+/usr/include/bits/endian.h:
+
 /usr/include/bits/stdint-uintn.h:
 
 /usr/include/asm/errno.h:
+
+/home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/Colours.hpp:
 
 /usr/include/bits/types/struct_osockaddr.h:
 
@@ -757,9 +760,9 @@ lib/nodesession/libnodesession.so:
 
 /usr/include/asm/bitsperlong.h:
 
-/home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/reactor/include/MessageRouter.hpp:
-
 /usr/include/asm-generic/errno-base.h:
+
+/home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/reactor/include/MessageRouter.hpp:
 
 /usr/include/asm-generic/errno.h:
 
@@ -799,19 +802,21 @@ lib/nodesession/libnodesession.so:
 
 /usr/include/c++/15/bits/functional_hash.h:
 
-/usr/include/c++/15/system_error:
+/usr/include/c++/15/type_traits:
 
-/usr/include/bits/endian.h:
-
-/home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/networking/include/ISocket.hpp:
-
-/usr/include/bits/sigevent-consts.h:
+/home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/decorator/include/BaseQualityStrategy.hpp:
 
 /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/networking/include/TcpCaller.hpp:
 
 /usr/include/bits/byteswap.h:
 
-/home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/decorator/include/IQualityStrategy.hpp:
+/usr/include/asm-generic/ioctls.h:
+
+/home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/ConsoleLogger.hpp:
+
+/home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/nodesession/include/DatabaseAccessor.hpp:
+
+/home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/decorator/include/Qos1.hpp:
 
 /usr/include/linux/close_range.h:
 
@@ -825,13 +830,7 @@ lib/nodesession/libnodesession.so:
 
 /usr/include/c++/15/bits/new_allocator.h:
 
-/usr/include/asm-generic/ioctls.h:
-
-/home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/ConsoleLogger.hpp:
-
-/home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/nodesession/include/DatabaseAccessor.hpp:
-
-/home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/decorator/include/Qos1.hpp:
+/usr/include/bits/sigevent-consts.h:
 
 /usr/include/bits/locale.h:
 
@@ -861,6 +860,10 @@ lib/libgtest_main.so.1.12.1:
 
 /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/reactor/include/TimerHandler.hpp:
 
+/usr/include/features-time64.h:
+
+/home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/Packet.hpp:
+
 /home/pastor/Public/books/VI_sem/inz/code/prototype1/src/main.cpp:
 
 /usr/include/asm-generic/int-ll64.h:
@@ -872,10 +875,6 @@ lib/libgtest_main.so.1.12.1:
 /usr/include/c++/15/deque:
 
 /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/networking/include/TcpConnection.hpp:
-
-/usr/include/features-time64.h:
-
-/home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/Packet.hpp:
 
 /usr/include/bits/thread-shared-types.h:
 
@@ -897,10 +896,6 @@ lib/libgtest_main.so.1.12.1:
 
 /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/SQLiteCpp/include/SQLiteCpp/SQLiteCppExport.h:
 
-/usr/include/bits/pthread_stack_min-dynamic.h:
-
-/usr/include/asm/sockios.h:
-
 /usr/include/c++/15/x86_64-redhat-linux/bits/ctype_inline.h:
 
 /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/SQLiteCpp/include/SQLiteCpp/Transaction.h:
@@ -917,15 +912,19 @@ lib/libgtest_main.so.1.12.1:
 
 /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/SQLiteCpp/include/SQLiteCpp/Utils.h:
 
+/usr/include/bits/sigaction.h:
+
 /usr/include/sys/ttydefaults.h:
 
 /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/ILogger.hpp:
 
+/usr/include/bits/pthread_stack_min-dynamic.h:
+
+/usr/include/asm/sockios.h:
+
 /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/nodesession/include/Handshaker.hpp:
 
 /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/nodesession/include/IConnectionHandler.hpp:
-
-/usr/include/bits/sigaction.h:
 
 /usr/include/bits/in.h:
 
@@ -1026,6 +1025,10 @@ lib/decorator/libdecorator.so:
 /usr/include/asm-generic/types.h:
 
 /usr/include/asm-generic/bitsperlong.h:
+
+/usr/include/c++/15/bits/uses_allocator.h:
+
+/usr/include/bits/struct_rwlock.h:
 
 /usr/include/bits/timesize.h:
 
@@ -1181,6 +1184,16 @@ lib/libgtest.so.1.12.1:
 
 /usr/include/c++/15/bits/exception.h:
 
+/usr/include/c++/15/bits/stl_heap.h:
+
+/home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/SQLiteCpp/include/SQLiteCpp/Statement.h:
+
+/usr/include/bits/types/timer_t.h:
+
+/usr/include/c++/15/backward/auto_ptr.h:
+
+/usr/include/c++/15/bits/exception_defines.h:
+
 /usr/include/sys/single_threaded.h:
 
 /usr/include/c++/15/bits/predefined_ops.h:
@@ -1298,13 +1311,3 @@ lib/SQLiteCpp/sqlite3/libsqlite3.so:
 /usr/include/c++/15/bits/fs_dir.h:
 
 /usr/include/c++/15/bits/stl_function.h:
-
-/home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/SQLiteCpp/include/SQLiteCpp/Statement.h:
-
-/usr/include/bits/types/timer_t.h:
-
-/usr/include/c++/15/backward/auto_ptr.h:
-
-/usr/include/c++/15/bits/exception_defines.h:
-
-/usr/include/c++/15/bits/stl_heap.h:

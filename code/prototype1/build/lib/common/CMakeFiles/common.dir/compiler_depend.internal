@@ -3,6 +3,7 @@
 
 lib/common/CMakeFiles/common.dir/src/ConsoleLogger.cpp.o
  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/src/ConsoleLogger.cpp
+ /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/Colours.hpp
  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/ConsoleLogger.hpp
  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/ILogger.hpp
  /usr/include/alloca.h
@@ -213,6 +214,7 @@ lib/common/CMakeFiles/common.dir/src/ConsoleLogger.cpp.o
 
 lib/common/CMakeFiles/common.dir/src/Serializer.cpp.o
  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/src/Serializer.cpp
+ /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/Colours.hpp
  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/ConsoleLogger.hpp
  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/ILogger.hpp
  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/Packet.hpp

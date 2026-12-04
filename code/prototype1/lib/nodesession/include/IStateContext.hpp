@@ -3,7 +3,7 @@
 #include "IConnection.hpp"
 #include "LiveMonitor.hpp"
 #include "IConnectionHandler.hpp"
-#include "IQualityStrategy.hpp"
+#include "BaseQualityStrategy.hpp"
 #include "SessionConfig.hpp"
 #include "IDataAccessor.hpp"
 #include <functional>

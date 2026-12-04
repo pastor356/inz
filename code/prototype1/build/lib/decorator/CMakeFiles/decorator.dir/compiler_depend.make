@@ -258,6 +258,7 @@ lib/decorator/CMakeFiles/decorator.dir/src/ConnectionDecorator.cpp.o: /home/past
   /usr/lib/gcc/x86_64-redhat-linux/15/include/stdint.h
 
 lib/decorator/CMakeFiles/decorator.dir/src/LiveMonitor.cpp.o: /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/decorator/src/LiveMonitor.cpp \
+  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/Colours.hpp \
   /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/ConsoleLogger.hpp \
   /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/ILogger.hpp \
   /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/Packet.hpp \
@@ -542,11 +543,12 @@ lib/decorator/CMakeFiles/decorator.dir/src/LiveMonitor.cpp.o: /home/pastor/Publi
   /usr/lib/gcc/x86_64-redhat-linux/15/include/stdint.h
 
 lib/decorator/CMakeFiles/decorator.dir/src/Qos1.cpp.o: /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/decorator/src/Qos1.cpp \
+  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/Colours.hpp \
   /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/ConsoleLogger.hpp \
   /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/ILogger.hpp \
   /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/Packet.hpp \
+  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/decorator/include/BaseQualityStrategy.hpp \
   /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/decorator/include/ConnectionDecorator.hpp \
-  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/decorator/include/IQualityStrategy.hpp \
   /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/decorator/include/ITimerQueue.hpp \
   /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/decorator/include/Qos1.hpp \
   /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/networking/include/IConnection.hpp \
@@ -868,8 +870,6 @@ lib/common/libcommon.so:
 
 /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/decorator/include/Qos1.hpp:
 
-/home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/decorator/include/IQualityStrategy.hpp:
-
 /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/decorator/src/Qos1.cpp:
 
 /usr/include/c++/15/x86_64-redhat-linux/bits/error_constants.h:
@@ -905,6 +905,8 @@ lib/decorator/CMakeFiles/decorator.dir/src/ConnectionDecorator.cpp.o:
 /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/decorator/include/LiveMonitor.hpp:
 
 /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/ILogger.hpp:
+
+/home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/ConsoleLogger.hpp:
 
 /lib64/libm.so.6:
 
@@ -1038,6 +1040,8 @@ lib/decorator/CMakeFiles/decorator.dir/src/ConnectionDecorator.cpp.o:
 
 /usr/include/bits/types/struct_osockaddr.h:
 
+/home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/Colours.hpp:
+
 /usr/include/c++/15/system_error:
 
 /usr/include/bits/endian.h:
@@ -1092,8 +1096,6 @@ lib/decorator/CMakeFiles/decorator.dir/src/Qos1.cpp.o:
 
 /usr/include/bits/thread-shared-types.h:
 
-/home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/ConsoleLogger.hpp:
-
 /usr/include/bits/types/__sigset_t.h:
 
 /usr/include/c++/15/bit:
@@ -1125,6 +1127,8 @@ lib/decorator/CMakeFiles/decorator.dir/src/Qos1.cpp.o:
 /usr/include/bits/floatn.h:
 
 /usr/include/c++/15/bits/refwrap.h:
+
+/home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/decorator/include/BaseQualityStrategy.hpp:
 
 /usr/include/c++/15/type_traits:
 

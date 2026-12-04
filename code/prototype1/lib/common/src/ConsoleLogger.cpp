@@ -35,13 +35,19 @@ ConsoleLogger::ConsoleLogger(ILogger::Severity sev, std::string file, int line, 
 
 		switch(sev) {
 			case ILogger::Severity::LOG_INFO:
+				outputString += CYAN;
 				outputString += "INFO:";
+				outputString += RESET;
 				break;
 			case ILogger::Severity::LOG_WARN:
+				outputString += YELLOW;
 				outputString += "WARNING:";
+				outputString += RESET;
 				break;
 			case ILogger::Severity::LOG_ERROR:
+				outputString += RED;
 				outputString += "ERROR:";
+				outputString += RESET;
 				break;
 			default:
 				outputString += "Unknown logtype: ";
@@ -51,7 +57,7 @@ ConsoleLogger::ConsoleLogger(ILogger::Severity sev, std::string file, int line, 
 		outputString += file;
 		outputString += "::" + std::to_string(line);
 		std::cout << applicationName << "::" << outputString 
-			<< " in " << std::endl << '\t' << func << "(): \t";
+			<< " in " << std::endl << '\t' << MAGENTA << func << "():" << RESET << "\t";
 	}
 }
 

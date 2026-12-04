@@ -1,9 +1,9 @@
 #pragma once
-#include "IQualityStrategy.hpp"
+#include "BaseQualityStrategy.hpp"
 
 
 
-class Qos1: public IQualityStrategy {
+class Qos1: public BaseQualityStrategy {
 protected:
 
 	IConnection::Status sendPubAck(uint16_t packetId) const override;
@@ -15,10 +15,10 @@ protected:
 	void retry(uint16_t packetId) const;
 
 public:
-	std::shared_ptr<IQualityStrategy::PendingMessage> 
+	std::shared_ptr<BaseQualityStrategy::PendingMessage> 
 		parseMsg(Packet const& packet) const override;  // PRIVATE
 
-	using IQualityStrategy::IQualityStrategy;
+	using BaseQualityStrategy::BaseQualityStrategy;
 
 
 	IConnection::Status send(Packet& packet, int flag = 0) const override;

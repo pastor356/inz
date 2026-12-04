@@ -39,11 +39,12 @@ test/CMakeFiles/tests.dir/utest/QosMockTest.cpp.o
  /home/pastor/Public/books/VI_sem/inz/code/prototype1/build/_deps/googletest-src/googletest/include/gtest/internal/gtest-port.h
  /home/pastor/Public/books/VI_sem/inz/code/prototype1/build/_deps/googletest-src/googletest/include/gtest/internal/gtest-string.h
  /home/pastor/Public/books/VI_sem/inz/code/prototype1/build/_deps/googletest-src/googletest/include/gtest/internal/gtest-type-util.h
+ /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/Colours.hpp
  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/ConsoleLogger.hpp
  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/ILogger.hpp
  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/Packet.hpp
+ /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/decorator/include/BaseQualityStrategy.hpp
  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/decorator/include/ConnectionDecorator.hpp
- /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/decorator/include/IQualityStrategy.hpp
  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/decorator/include/ITimerQueue.hpp
  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/decorator/include/LiveMonitor.hpp
  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/decorator/include/Qos1.hpp
@@ -472,6 +473,7 @@ test/CMakeFiles/tests.dir/utest/decorator_test.cpp.o
  /home/pastor/Public/books/VI_sem/inz/code/prototype1/build/_deps/googletest-src/googletest/include/gtest/internal/gtest-port.h
  /home/pastor/Public/books/VI_sem/inz/code/prototype1/build/_deps/googletest-src/googletest/include/gtest/internal/gtest-string.h
  /home/pastor/Public/books/VI_sem/inz/code/prototype1/build/_deps/googletest-src/googletest/include/gtest/internal/gtest-type-util.h
+ /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/Colours.hpp
  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/ConsoleLogger.hpp
  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/ILogger.hpp
  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/Packet.hpp
@@ -897,6 +899,7 @@ test/CMakeFiles/tests.dir/utest/first_mock.cpp.o
  /home/pastor/Public/books/VI_sem/inz/code/prototype1/build/_deps/googletest-src/googletest/include/gtest/internal/gtest-port.h
  /home/pastor/Public/books/VI_sem/inz/code/prototype1/build/_deps/googletest-src/googletest/include/gtest/internal/gtest-string.h
  /home/pastor/Public/books/VI_sem/inz/code/prototype1/build/_deps/googletest-src/googletest/include/gtest/internal/gtest-type-util.h
+ /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/Colours.hpp
  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/ConsoleLogger.hpp
  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/ILogger.hpp
  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/Packet.hpp
@@ -1316,6 +1319,7 @@ test/CMakeFiles/tests.dir/utest/maintest_gtest.cpp.o
  /home/pastor/Public/books/VI_sem/inz/code/prototype1/build/_deps/googletest-src/googletest/include/gtest/internal/gtest-port.h
  /home/pastor/Public/books/VI_sem/inz/code/prototype1/build/_deps/googletest-src/googletest/include/gtest/internal/gtest-string.h
  /home/pastor/Public/books/VI_sem/inz/code/prototype1/build/_deps/googletest-src/googletest/include/gtest/internal/gtest-type-util.h
+ /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/Colours.hpp
  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/ConsoleLogger.hpp
  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/ILogger.hpp
  /usr/include/alloca.h
@@ -1665,6 +1669,7 @@ test/CMakeFiles/tests.dir/utest/resolver_test.cpp.o
  /home/pastor/Public/books/VI_sem/inz/code/prototype1/build/_deps/googletest-src/googletest/include/gtest/internal/gtest-port.h
  /home/pastor/Public/books/VI_sem/inz/code/prototype1/build/_deps/googletest-src/googletest/include/gtest/internal/gtest-string.h
  /home/pastor/Public/books/VI_sem/inz/code/prototype1/build/_deps/googletest-src/googletest/include/gtest/internal/gtest-type-util.h
+ /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/Colours.hpp
  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/ConsoleLogger.hpp
  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/ILogger.hpp
  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/Packet.hpp
@@ -2057,6 +2062,7 @@ test/CMakeFiles/tests.dir/utest/test_network.cpp.o
  /home/pastor/Public/books/VI_sem/inz/code/prototype1/build/_deps/googletest-src/googletest/include/gtest/internal/gtest-port.h
  /home/pastor/Public/books/VI_sem/inz/code/prototype1/build/_deps/googletest-src/googletest/include/gtest/internal/gtest-string.h
  /home/pastor/Public/books/VI_sem/inz/code/prototype1/build/_deps/googletest-src/googletest/include/gtest/internal/gtest-type-util.h
+ /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/Colours.hpp
  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/ConsoleLogger.hpp
  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/ILogger.hpp
  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/Packet.hpp

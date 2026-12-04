@@ -33,4 +33,3 @@ public:
 
 	int getDescriptor() const override; 
 };
-

@@ -9,19 +9,25 @@ void MessageRouter::handleRead(std::shared_ptr<IStateContext> node) {
 	Packet packet; 
 	node->recv(packet, recvFlag);
 
-
 	logInfo << std::string{methodName} + ": got pack: " + packet.payload;
 
 	if(packet.header.empty()) {
 		logInfo << std::string{methodName} + ": got empty message";
 		return;
 	}
+	
+	std::string_view currMsgTopic;
 
 	if(packet.header[0] == MSGTYPE_TOPICDATA) {
 		DataHeader dh = this->parseMsg(packet);
 
 		packet.header.clear();
-		auto nodesOnTopic = topicsToConnections.find(dh.topic);
+		std::unordered_map<std::string, NodeSet>::iterator nodesOnTopic 
+				= topicsToConnections.find(dh.topic);
+
+		currMsgTopic = nodesOnTopic->first;
+
+		addRouterHeader(packet, currMsgTopic);
 
 		if(nodesOnTopic == topicsToConnections.end()) {
 			NodeSet newSet;
@@ -38,6 +44,15 @@ void MessageRouter::handleRead(std::shared_ptr<IStateContext> node) {
 		}
 	}
 }
+
+void MessageRouter::addRouterHeader(Packet& packet, std::string_view currMsgTopic) {
+	uint8_t topicLen = static_cast<uint8_t>(currMsgTopic.size());
+	packet.header.push_back(topicLen);
+	for(uint8_t i = 0; i < topicLen; ++i) 
+		packet.header.push_back(currMsgTopic[i]);
+}
+
+
 
 
 
@@ -113,6 +128,7 @@ void MessageRouter::registerNode(std::string const& topic, std::shared_ptr<IStat
 }
 
 
+
 void MessageRouter::deregisterNode(std::string const& topic, std::shared_ptr<IStateContext> node) {
 	const char* methodName = 
 		"MessageRouter::deregisterNode(std::string const&, std::shared_ptr<IStateContext>)";
@@ -157,3 +173,4 @@ void MessageRouter::deregisterNode(std::shared_ptr<IStateContext> node) {
 		}
 	}
 }
+

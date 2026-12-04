@@ -2,7 +2,7 @@
 #include "ISocket.hpp"
 #include "IConnection.hpp"
 #include "LiveMonitor.hpp"
-#include "IQualityStrategy.hpp"
+#include "BaseQualityStrategy.hpp"
 #include <functional>
 #include "IStateContext.hpp"
 

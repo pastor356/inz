@@ -1,6 +1,6 @@
 #include "TcpConnection.hpp"
 #include "Resolver.hpp"
-#include "IQualityStrategy.hpp"
+#include "BaseQualityStrategy.hpp"
 #include "Qos1.hpp"
 #include "LiveMonitor.hpp"
 #include "TcpSocket.hpp"

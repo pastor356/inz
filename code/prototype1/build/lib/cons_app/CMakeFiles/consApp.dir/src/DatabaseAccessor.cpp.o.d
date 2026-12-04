@@ -210,4 +210,5 @@ lib/cons_app/CMakeFiles/consApp.dir/src/DatabaseAccessor.cpp.o: \
  /usr/include/c++/15/bits/unicode-data.h /usr/include/c++/15/variant \
  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/ConsoleLogger.hpp \
  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/ILogger.hpp \
- /usr/include/c++/15/iostream
+ /usr/include/c++/15/iostream \
+ /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/Colours.hpp

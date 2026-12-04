@@ -26,6 +26,7 @@ set(HEADERS
 	ConsoleLogger.hpp
 	Packet.hpp
 	Serializer.hpp
+	Colours.hpp
 )
 
 set(SOURCES

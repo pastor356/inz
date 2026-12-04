@@ -260,6 +260,7 @@ lib/decorator/CMakeFiles/decorator.dir/src/ConnectionDecorator.cpp.o
 
 lib/decorator/CMakeFiles/decorator.dir/src/LiveMonitor.cpp.o
  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/decorator/src/LiveMonitor.cpp
+ /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/Colours.hpp
  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/ConsoleLogger.hpp
  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/ILogger.hpp
  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/Packet.hpp
@@ -545,11 +546,12 @@ lib/decorator/CMakeFiles/decorator.dir/src/LiveMonitor.cpp.o
 
 lib/decorator/CMakeFiles/decorator.dir/src/Qos1.cpp.o
  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/decorator/src/Qos1.cpp
+ /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/Colours.hpp
  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/ConsoleLogger.hpp
  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/ILogger.hpp
  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/Packet.hpp
+ /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/decorator/include/BaseQualityStrategy.hpp
  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/decorator/include/ConnectionDecorator.hpp
- /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/decorator/include/IQualityStrategy.hpp
  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/decorator/include/ITimerQueue.hpp
  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/decorator/include/Qos1.hpp
  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/networking/include/IConnection.hpp

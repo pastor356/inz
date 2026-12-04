@@ -2,6 +2,7 @@
 #include <string>
 #include <cstdint>
 #include <iostream>
+#include "Colours.hpp"
 
 class ILogger {
 

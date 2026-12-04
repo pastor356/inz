@@ -18,7 +18,7 @@
 
 
 
-class IQualityStrategy: public ConnectionDecorator {
+class BaseQualityStrategy: public ConnectionDecorator {
 protected:
 	enum class QosState: uint8_t {
 		WAIT_PUBACK,
@@ -60,7 +60,7 @@ protected:
 
 public:
 	using ConnectionDecorator::ConnectionDecorator;
-	virtual ~IQualityStrategy() = default;
+	virtual ~BaseQualityStrategy() = default;
 
 	virtual IConnection::Status send(Packet& packet, int flag = 0) const = 0;
 	virtual IConnection::Status recv(Packet& packet, int flag = 0) const = 0;

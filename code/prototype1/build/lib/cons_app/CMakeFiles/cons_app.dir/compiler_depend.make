@@ -597,6 +597,7 @@ lib/cons_app/CMakeFiles/cons_app.dir/src/AppendRequest.cpp.o: /home/pastor/Publi
   /usr/local/include/InfluxDB/influxdb_export.h
 
 lib/cons_app/CMakeFiles/cons_app.dir/src/DatabaseAccessor.cpp.o: /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/cons_app/src/DatabaseAccessor.cpp \
+  /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/Colours.hpp \
   /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/ConsoleLogger.hpp \
   /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/ILogger.hpp \
   /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/cons_app/include/DatabaseAccessor.hpp \
@@ -1242,6 +1243,8 @@ lib/SQLiteCpp/libSQLiteCpp.so.1:
 /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/ILogger.hpp:
 
 /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/ConsoleLogger.hpp:
+
+/home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/common/include/Colours.hpp:
 
 /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/cons_app/src/DatabaseAccessor.cpp:
 

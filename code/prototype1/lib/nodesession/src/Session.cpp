@@ -61,7 +61,7 @@ IConnection::Status Session::recv(Packet& packet, int flag) {
 	}
 
 	if(status != IConnection::Status::SUCCESS) {
-		logError << methodName + ": failed";
+		logWarn << methodName + ": failed";
 		return(status);
 	}
 

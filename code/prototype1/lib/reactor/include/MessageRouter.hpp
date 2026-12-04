@@ -32,6 +32,7 @@ private:
 
 	DataHeader parseMsg(Packet const& packet) const;
 	void trimDataHeader(Packet& packet);
+	void addRouterHeader(Packet& packet, std::string_view currMsgTopic);
 
 	int recvFlag = 0;
 	int sendFlag = 0;
