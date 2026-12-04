@@ -115,79 +115,13 @@ IConnection::Status Qos1::send(Packet& packet, int flag) const {
 
 
 
-
-void Qos1::trimQosHeader(std::vector<uint8_t>& header) const {
-    if (header.size() < QOSHEADER_LEN) return;
-
-    for (size_t i = 0; i < QOSHEADER_LEN; ++i) {
-        header.pop_back();
-    }
-}
-
-
-
-IConnection::Status Qos1::sendPubAck(uint16_t packetId) const {
-	Packet ackPacket;
-    ackPacket.header.push_back(MSGTYPE_PUBACK);
-    ackPacket.header.push_back(packetId & 0xff);
-    ackPacket.header.push_back((packetId >> 8) & 0xff);
-
-	logInfo << "sending PubAck";
-	return(connection->send(ackPacket));
-}
-
-
-
-IConnection::Status Qos1::sendPubRec(uint16_t packetId) const {
-	auto iter = pendingMessages.find(packetId);
-
-	if(iter != pendingMessages.end() && 
-			iter->second.state == QosState::WAIT_PUBREC) {
-		std::string tmp;
-		tmp.push_back(MSGTYPE_PUBREC);
-
-		return(connection->send(tmp));
-	}
-	return(IConnection::Status::AGAIN);
-}
-
-
-
-IConnection::Status Qos1::sendPubRel(uint16_t packetId) const {
-	auto iter = pendingMessages.find(packetId);
-
-	if(iter != pendingMessages.end() && 
-			iter->second.state == QosState::WAIT_PUBREL) {
-		std::string tmp;
-		tmp.push_back(MSGTYPE_PUBREL);
-
-		return(connection->send(tmp));
-	}
-
-	return(IConnection::Status::AGAIN);
-}
-
-
-IConnection::Status Qos1::sendPubComp(uint16_t packetId) const {
-	auto iter = pendingMessages.find(packetId);
-
-	if(iter != pendingMessages.end() && 
-			iter->second.state == QosState::WAIT_PUBCOMP) {
-		std::string tmp;
-		tmp.push_back(MSGTYPE_PUBCOMP);
-
-		return(connection->send(tmp));
-	}
-	return(IConnection::Status::AGAIN);
-}
-
 void Qos1::retry(uint16_t packetId) const {
 	auto it = pendingMessages.find(packetId);
 
-	logInfo << std::string{"Qos1::retry(uint16_t)"};
+	logInfo << std::string{"BaseQualityStrategy::retry(uint16_t)"};
 
 	if(it == pendingMessages.end()) {
-		logError << std::string{"Qos1::retry(uint16_t) failed: packet with id "} 
+		logError << std::string{"BaseQualityStrategy::retry(uint16_t) failed: packet with id "} 
 			+ std::to_string(packetId) + " is not in map";
 			return;
 	}
@@ -204,3 +138,4 @@ void Qos1::retry(uint16_t packetId) const {
 
 	return;
 }
+

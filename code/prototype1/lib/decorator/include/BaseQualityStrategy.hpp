@@ -50,18 +50,19 @@ protected:
 	mutable std::unordered_map<uint16_t, PendingMessage> pendingMessages;
 	mutable uint16_t currMsgId = 33;
 
-	virtual IConnection::Status sendPubAck(uint16_t packetId) const = 0;
-	virtual IConnection::Status sendPubRec(uint16_t packetId) const = 0;
-	virtual IConnection::Status sendPubRel(uint16_t packetId) const = 0;
-	virtual IConnection::Status sendPubComp(uint16_t packetId) const = 0;
+	virtual IConnection::Status sendPubAck(uint16_t packetId) const;
+	virtual IConnection::Status sendPubRec(uint16_t packetId) const;
+	virtual IConnection::Status sendPubRel(uint16_t packetId) const;
+	virtual IConnection::Status sendPubComp(uint16_t packetId) const;
 
-	virtual	std::shared_ptr<PendingMessage> parseMsg(Packet const& packet) const = 0; 
-	virtual void trimQosHeader(std::vector<uint8_t>& header) const = 0;
+	std::shared_ptr<PendingMessage> parseMsg(Packet const& packet) const;
+	virtual void trimQosHeader(std::vector<uint8_t>& header) const;
 
 public:
 	using ConnectionDecorator::ConnectionDecorator;
+
 	virtual ~BaseQualityStrategy() = default;
 
-	virtual IConnection::Status send(Packet& packet, int flag = 0) const = 0;
-	virtual IConnection::Status recv(Packet& packet, int flag = 0) const = 0;
+	IConnection::Status send(Packet& packet, int flag = 0) const override;
+	IConnection::Status recv(Packet& packet, int flag = 0) const override;
 };

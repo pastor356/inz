@@ -1,5 +1,7 @@
 file(REMOVE_RECURSE
   "CMakeFiles/decorator.dir/link.d"
+  "CMakeFiles/decorator.dir/src/BaseQualityStrategy.cpp.o"
+  "CMakeFiles/decorator.dir/src/BaseQualityStrategy.cpp.o.d"
   "CMakeFiles/decorator.dir/src/ConnectionDecorator.cpp.o"
   "CMakeFiles/decorator.dir/src/ConnectionDecorator.cpp.o.d"
   "CMakeFiles/decorator.dir/src/LiveMonitor.cpp.o"

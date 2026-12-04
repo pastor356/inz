@@ -5,18 +5,10 @@
 
 class Qos1: public BaseQualityStrategy {
 protected:
-
-	IConnection::Status sendPubAck(uint16_t packetId) const override;
-	IConnection::Status sendPubRec(uint16_t packetId) const override;
-	IConnection::Status sendPubRel(uint16_t packetId) const override;
-	IConnection::Status sendPubComp(uint16_t packetId) const override;
-
-	void trimQosHeader(std::vector<uint8_t>& header) const override;
 	void retry(uint16_t packetId) const;
-
 public:
 	std::shared_ptr<BaseQualityStrategy::PendingMessage> 
-		parseMsg(Packet const& packet) const override;  // PRIVATE
+		parseMsg(Packet const& packet) const;
 
 	using BaseQualityStrategy::BaseQualityStrategy;
 

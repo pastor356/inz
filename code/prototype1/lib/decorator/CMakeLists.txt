@@ -23,7 +23,7 @@ set(SOURCEDIR src/)
 
 set(HEADERS
 	ConnectionDecorator.hpp
-	IQualityStrategy.hpp
+	BaseQualityStrategy.hpp
 	LiveMonitor.hpp
 	Qos1.hpp
 	#DecoratorBuilder.hpp
@@ -33,6 +33,7 @@ set(HEADERS
 set(SOURCES
 	ConnectionDecorator.cpp
 	LiveMonitor.cpp
+	BaseQualityStrategy.cpp
 	Qos1.cpp
 	#DecoratorBuilder.cpp
 )

@@ -22,8 +22,8 @@ public:
 	const struct sockaddr_storage getAddr() const override;
 	int getDescriptor() const override;
 
-	IConnection::Status send(Packet& packet, int flag = 0) const override;
-	IConnection::Status recv(Packet& packet, int flag = 0) const override;
+	virtual IConnection::Status send(Packet& packet, int flag = 0) const override;
+	virtual IConnection::Status recv(Packet& packet, int flag = 0) const override;
 
 	ConnectionDecorator(std::unique_ptr<IConnection> conn, std::shared_ptr<ITimerQueue> timer);
 };

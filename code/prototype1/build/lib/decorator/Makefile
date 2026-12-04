@@ -178,6 +178,30 @@ decorator/fast:
 	cd /home/pastor/Public/books/VI_sem/inz/code/prototype1/build && $(MAKE) $(MAKESILENT) -f lib/decorator/CMakeFiles/decorator.dir/build.make lib/decorator/CMakeFiles/decorator.dir/build
 .PHONY : decorator/fast
 
+src/BaseQualityStrategy.o: src/BaseQualityStrategy.cpp.o
+.PHONY : src/BaseQualityStrategy.o
+
+# target to build an object file
+src/BaseQualityStrategy.cpp.o:
+	cd /home/pastor/Public/books/VI_sem/inz/code/prototype1/build && $(MAKE) $(MAKESILENT) -f lib/decorator/CMakeFiles/decorator.dir/build.make lib/decorator/CMakeFiles/decorator.dir/src/BaseQualityStrategy.cpp.o
+.PHONY : src/BaseQualityStrategy.cpp.o
+
+src/BaseQualityStrategy.i: src/BaseQualityStrategy.cpp.i
+.PHONY : src/BaseQualityStrategy.i
+
+# target to preprocess a source file
+src/BaseQualityStrategy.cpp.i:
+	cd /home/pastor/Public/books/VI_sem/inz/code/prototype1/build && $(MAKE) $(MAKESILENT) -f lib/decorator/CMakeFiles/decorator.dir/build.make lib/decorator/CMakeFiles/decorator.dir/src/BaseQualityStrategy.cpp.i
+.PHONY : src/BaseQualityStrategy.cpp.i
+
+src/BaseQualityStrategy.s: src/BaseQualityStrategy.cpp.s
+.PHONY : src/BaseQualityStrategy.s
+
+# target to generate assembly for a file
+src/BaseQualityStrategy.cpp.s:
+	cd /home/pastor/Public/books/VI_sem/inz/code/prototype1/build && $(MAKE) $(MAKESILENT) -f lib/decorator/CMakeFiles/decorator.dir/build.make lib/decorator/CMakeFiles/decorator.dir/src/BaseQualityStrategy.cpp.s
+.PHONY : src/BaseQualityStrategy.cpp.s
+
 src/ConnectionDecorator.o: src/ConnectionDecorator.cpp.o
 .PHONY : src/ConnectionDecorator.o
 
@@ -263,6 +287,9 @@ help:
 	@echo "... list_install_components"
 	@echo "... rebuild_cache"
 	@echo "... decorator"
+	@echo "... src/BaseQualityStrategy.o"
+	@echo "... src/BaseQualityStrategy.i"
+	@echo "... src/BaseQualityStrategy.s"
 	@echo "... src/ConnectionDecorator.o"
 	@echo "... src/ConnectionDecorator.i"
 	@echo "... src/ConnectionDecorator.s"

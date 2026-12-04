@@ -3,6 +3,7 @@ libdecorator.so: \
   /usr/lib/gcc/x86_64-redhat-linux/15/crtbeginS.o \
   CMakeFiles/decorator.dir/src/ConnectionDecorator.cpp.o \
   CMakeFiles/decorator.dir/src/LiveMonitor.cpp.o \
+  CMakeFiles/decorator.dir/src/BaseQualityStrategy.cpp.o \
   CMakeFiles/decorator.dir/src/Qos1.cpp.o \
   ../networking/libnetworking.so \
   ../common/libcommon.so \
@@ -38,6 +39,8 @@ libdecorator.so: \
 CMakeFiles/decorator.dir/src/ConnectionDecorator.cpp.o:
 
 CMakeFiles/decorator.dir/src/LiveMonitor.cpp.o:
+
+CMakeFiles/decorator.dir/src/BaseQualityStrategy.cpp.o:
 
 CMakeFiles/decorator.dir/src/Qos1.cpp.o:
 

@@ -103,10 +103,24 @@ lib/decorator/CMakeFiles/decorator.dir/src/LiveMonitor.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/decorator.dir/src/LiveMonitor.cpp.s"
 	cd /home/pastor/Public/books/VI_sem/inz/code/prototype1/build/lib/decorator && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/decorator/src/LiveMonitor.cpp -o CMakeFiles/decorator.dir/src/LiveMonitor.cpp.s
 
+lib/decorator/CMakeFiles/decorator.dir/src/BaseQualityStrategy.cpp.o: lib/decorator/CMakeFiles/decorator.dir/flags.make
+lib/decorator/CMakeFiles/decorator.dir/src/BaseQualityStrategy.cpp.o: /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/decorator/src/BaseQualityStrategy.cpp
+lib/decorator/CMakeFiles/decorator.dir/src/BaseQualityStrategy.cpp.o: lib/decorator/CMakeFiles/decorator.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/pastor/Public/books/VI_sem/inz/code/prototype1/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object lib/decorator/CMakeFiles/decorator.dir/src/BaseQualityStrategy.cpp.o"
+	cd /home/pastor/Public/books/VI_sem/inz/code/prototype1/build/lib/decorator && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT lib/decorator/CMakeFiles/decorator.dir/src/BaseQualityStrategy.cpp.o -MF CMakeFiles/decorator.dir/src/BaseQualityStrategy.cpp.o.d -o CMakeFiles/decorator.dir/src/BaseQualityStrategy.cpp.o -c /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/decorator/src/BaseQualityStrategy.cpp
+
+lib/decorator/CMakeFiles/decorator.dir/src/BaseQualityStrategy.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/decorator.dir/src/BaseQualityStrategy.cpp.i"
+	cd /home/pastor/Public/books/VI_sem/inz/code/prototype1/build/lib/decorator && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/decorator/src/BaseQualityStrategy.cpp > CMakeFiles/decorator.dir/src/BaseQualityStrategy.cpp.i
+
+lib/decorator/CMakeFiles/decorator.dir/src/BaseQualityStrategy.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/decorator.dir/src/BaseQualityStrategy.cpp.s"
+	cd /home/pastor/Public/books/VI_sem/inz/code/prototype1/build/lib/decorator && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/decorator/src/BaseQualityStrategy.cpp -o CMakeFiles/decorator.dir/src/BaseQualityStrategy.cpp.s
+
 lib/decorator/CMakeFiles/decorator.dir/src/Qos1.cpp.o: lib/decorator/CMakeFiles/decorator.dir/flags.make
 lib/decorator/CMakeFiles/decorator.dir/src/Qos1.cpp.o: /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/decorator/src/Qos1.cpp
 lib/decorator/CMakeFiles/decorator.dir/src/Qos1.cpp.o: lib/decorator/CMakeFiles/decorator.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/pastor/Public/books/VI_sem/inz/code/prototype1/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object lib/decorator/CMakeFiles/decorator.dir/src/Qos1.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/pastor/Public/books/VI_sem/inz/code/prototype1/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object lib/decorator/CMakeFiles/decorator.dir/src/Qos1.cpp.o"
 	cd /home/pastor/Public/books/VI_sem/inz/code/prototype1/build/lib/decorator && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT lib/decorator/CMakeFiles/decorator.dir/src/Qos1.cpp.o -MF CMakeFiles/decorator.dir/src/Qos1.cpp.o.d -o CMakeFiles/decorator.dir/src/Qos1.cpp.o -c /home/pastor/Public/books/VI_sem/inz/code/prototype1/lib/decorator/src/Qos1.cpp
 
 lib/decorator/CMakeFiles/decorator.dir/src/Qos1.cpp.i: cmake_force
@@ -121,6 +135,7 @@ lib/decorator/CMakeFiles/decorator.dir/src/Qos1.cpp.s: cmake_force
 decorator_OBJECTS = \
 "CMakeFiles/decorator.dir/src/ConnectionDecorator.cpp.o" \
 "CMakeFiles/decorator.dir/src/LiveMonitor.cpp.o" \
+"CMakeFiles/decorator.dir/src/BaseQualityStrategy.cpp.o" \
 "CMakeFiles/decorator.dir/src/Qos1.cpp.o"
 
 # External object files for target decorator
@@ -128,13 +143,14 @@ decorator_EXTERNAL_OBJECTS =
 
 lib/decorator/libdecorator.so: lib/decorator/CMakeFiles/decorator.dir/src/ConnectionDecorator.cpp.o
 lib/decorator/libdecorator.so: lib/decorator/CMakeFiles/decorator.dir/src/LiveMonitor.cpp.o
+lib/decorator/libdecorator.so: lib/decorator/CMakeFiles/decorator.dir/src/BaseQualityStrategy.cpp.o
 lib/decorator/libdecorator.so: lib/decorator/CMakeFiles/decorator.dir/src/Qos1.cpp.o
 lib/decorator/libdecorator.so: lib/decorator/CMakeFiles/decorator.dir/build.make
 lib/decorator/libdecorator.so: lib/decorator/CMakeFiles/decorator.dir/compiler_depend.ts
 lib/decorator/libdecorator.so: lib/networking/libnetworking.so
 lib/decorator/libdecorator.so: lib/common/libcommon.so
 lib/decorator/libdecorator.so: lib/decorator/CMakeFiles/decorator.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/pastor/Public/books/VI_sem/inz/code/prototype1/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Linking CXX shared library libdecorator.so"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/pastor/Public/books/VI_sem/inz/code/prototype1/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Linking CXX shared library libdecorator.so"
 	cd /home/pastor/Public/books/VI_sem/inz/code/prototype1/build/lib/decorator && $(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/decorator.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.
