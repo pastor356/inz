@@ -83,7 +83,7 @@ Same pomiary pozostają jednak bezużyteczne bez mechanizmu ich dystrybucji do o
 
 	
 	\subsubsection{Protokół MQTT} 
-	Protokół MQTT (ang. \textit{Message Queuing Telemetry Transport}) jest protokołem zorientowanym na połączenie, wykorzystującym protokół TCP w warstwie transportowej~\cite{protocolOverviewV2I}. Protokół przewiduje 3 poziomy QoS (\textit{Quality of Service}). Wyższe poziomy QoS wykorzystują mechanizm potwierdzenia dostawy wiadomości, co sprawia, że nadawca wiadomości ma pewność, że odbiorca dostał wiadomość. 
+	Protokół MQTT (ang. \textit{Message Queuing Telemetry Transport}) jest protokołem zorientowanym na połączenie, wykorzystującym protokół TCP w warstwie transportowej~\cite{protocolOverviewV2I}. Protokół przewiduje 3 poziomy QoS (ang. \textit{Quality of Service}). Wyższe poziomy QoS wykorzystują mechanizm potwierdzenia dostawy wiadomości, co sprawia, że nadawca wiadomości ma pewność, że odbiorca dostał wiadomość. 
 	
 	MQTT wykorzystuje protokół TCP w warstwie transportowej, co sprawia, że w warunkach "sterylnych" (przy ciągłym połączeniu do sieci, braku możliwych zagrożeń) staje się idealnym protokołem dla tradycyjnego internetu rzeczy. 
 	
@@ -289,6 +289,8 @@ Poziom uprawnień węzła wyznaczany jest na etapie procedury \textit{handshake}
 	\newpage
 	\section{Projekt systemu}
 	
+	\subsection{Ogólny zarys systemu telemetrycznego} 
+	
 	\subsection{Broker} 
 	Broker -- program, który odpowiada za dystrybucję wiadomości w systemie telemetrycznym. Dystrybucja polega na przypisaniu każdego węzła do jednego lub wielu tematów i przekazywaniu wiadomości od producentów publikujących je w swoich tematach do konsumentów, którzy wcześniej te tematy zasubskrybowali. 
 	
@@ -305,21 +307,43 @@ Poziom uprawnień węzła wyznaczany jest na etapie procedury \textit{handshake}
 	\end{figure}
 	
 	\subsubsection{Warstwa transportowa} 
+	Warstwa transportowa odpowiada za optymalizację odbioru i nadawania wiadomości. Optymalizacja polega na wprowadzeniu podziału wiadomości na nagłówek i ciało wiadomości (ramkowanie wiadomości). Nagłówek przechowuje informacje sterujące, niezbędne do funkcjonowania protokołu. Ciało wiadomości przechowuje dane, które użytkownik (lub broker) chce wysłać. 
 	
-	\code{IConnection}, \code{Tcp/UdpConnection}, \code{ISocket}
+	W celu przekazania odbiorcy informacji o rozmiarze poszczególnych części wiadomości warstwa transportowa dodaje do nagłówka dwie liczby 64-bitowe: pierwsza oznacza rozmiar nagłówka, druga -- rozmiar ciała wiadomości. Format nagłówka wprowadzanego do wiadomości przez warstwę transportową został przedstawiony na rysunku~\ref{trans_header}.
 	
-	\subsubsection{Warstwa QoS}
-	Dekorator \code{ConnectionDecorator}, \code{IQualityStrategy}, \code{LiveMonitor}. 
+	\begin{figure}[H]
+		\centering 
+		\includegraphics[width=0.6\linewidth] {projekt/trans_header}
+		\caption{Format nagłówka warstwy transportowej.}
+		\label{trans_header}
+	\end{figure} 
+	
+	\subsubsection{Warstwa Connection Monitor}
+	
+	Warstwa Connection Monitor służy do poprawy i monitorowania szeroko pojmowanej jakości połączenia sieciowego. Warstwa składa się z dwóch części: 
+	\begin{itemize}
+		\item Mechanizm jakości usługi QoS definiuje gwarancje dostarczenia wiadomości pomiędzy nadawcą a odbiorcą poprzez wprowadzenie odpowiednich pakietów potwierdzających. W protokole wyróżnia się trzy poziomy QoS:
+		\begin{itemize}
+			\item QoS~0 (co najwyżej raz) -- transmisja bez potwierdzenia odbioru. Nadawca wysyła wiadomość jednokrotnie i nie oczekuje odpowiedzi, co zapewnia najmniejsze narzuty komunikacyjne, lecz nie gwarantuje dostarczenia komunikatu w przypadku zakłóceń sieciowych.
+			
+			\item {QoS~1 ({co najmniej raz})} -- transmisja z jednokrotnym potwierdzeniem odbioru. Po wysłaniu wiadomości nadawca oczekuje na pakiet potwierdzający \texttt{PUBACK} od odbiorcy. Jeśli nie nadejdzie on w zdefiniowanym czasie oczekiwania, nadawca ponawia transmisję wiadomości, co może skutkować jej duplikacją po stronie odbiorcy.
+			
+			\item {QoS~2 ({dokładnie raz})} -- najwyższy poziom niezawodności, realizowany za pomocą dwuetapowej (czterokierunkowej) procedury uzgadniania. Po otrzymaniu wiadomości odbiorca odsyła pakiet \code{PUBREC} ({Publish Received}), na co nadawca odpowiada pakietem \code{PUBREL} ({Publish Release}). Wymianę kończy pakiet \code{PUBCOMP} ({Publish Complete}) wysyłany przez odbiorcę, co gwarantuje jednokrotne dostarczenie komunikatu bez duplikatów.
+		\end{itemize}
+		
+		\item {{LiveMonitor}} -- moduł odpowiedzialny za ciągłe monitorowanie aktywności połączenia sieciowego z wykorzystaniem pakietów podtrzymujących \code{KeepAlive}. Węzeł cyklicznie przesyła pakiety tego typu do brokera, co pozwala na bieżącą weryfikację dostępności klienta oraz ocenę opóźnień komunikacyjnych. W przypadku nieodebrania pakietu w zdefiniowanym oknie czasowym połączenie transportowe zostaje zamknięte przez brokera przy jednoczesnym zachowaniu możliwości wznowienia sesji bez konieczności logowania. 
+	\end{itemize}
+	
 	
 	
 	\subsubsection{Warstwa sesji}
 	
-	Klasy, realizujące interfejs \code{IConnectionHandler} -- \code{Handshaker}, \code{Session}. 
+	
 	
 	
 	\subsubsection{Przedstawienie węzła w systemie}
 	
-	Klasa \code{MonitoredNode}, która jest przedstawieniem węzła w brokerze.
+	
 	
 	
 	\subsubsection{Warstwa routera}

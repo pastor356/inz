@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999995 (TeX Live 2023) (preloaded format=xelatex 2026.10.14)  4 DEC 2026 13:57
+This is XeTeX, Version 3.141592653-2.6-0.999995 (TeX Live 2023) (preloaded format=xelatex 2026.10.14)  5 DEC 2026 15:41
 entering extended mode
  \write18 enabled.
  %&-line parsing enabled.
@@ -1283,6 +1283,15 @@ Overfull \hbox (40.73474pt too wide) in paragraph at lines 272--284
 File: ./img//comp_boker.png Graphic file (type bmp)
 <./img//comp_boker.png>
  [10]
+File: ./img//projekt/trans_header.png Graphic file (type bmp)
+<./img//projekt/trans_header.png>
+
+Overfull \hbox (11.21442pt too wide) in paragraph at lines 325--327
+\TU/lmr/m/n/12 nadawcą a odbiorcą poprzez wprowadzenie odpowiednich pakietów po
+twierdzających. W pro-
+ []
+
+[11]
 Missing character: There is no К (U+041A) in font [lmroman12-regular]:mapping=t
 ex-text;!
 Missing character: There is no а (U+0430) in font [lmroman12-regular]:mapping=t
@@ -4043,7 +4052,7 @@ Missing character: There is no п (U+043F) in font [lmroman12-regular]:mapping=t
 ex-text;!
 Missing character: There is no е (U+0435) in font [lmroman12-regular]:mapping=t
 ex-text;!
-[11] [12]
+[12] [13]
 The property list \polyglossia@langsetup contains the pairs (without outer
 braces):
 >  {latex/script}  =>  {latin}
@@ -4133,18 +4142,18 @@ The property list \__xpg_alias contains the pairs (without outer braces):
 >  {newzealand/target}  =>  {english}
 >  {newzealand/variant}  =>  {newzealand}
 >  {newzealand/options}  =>  {variant=newzealand}.
- [13] (./inz.aux
+ [14] (./inz.aux
 LaTeX Info: Redefining \rmfamily on input line 4.
 LaTeX Info: Redefining \sffamily on input line 4.
 LaTeX Info: Redefining \ttfamily on input line 4.
 ) ) 
 Here is how much of TeX's memory you used:
- 33499 strings out of 477909
- 848983 string characters out of 5839781
+ 33526 strings out of 477909
+ 849763 string characters out of 5839781
  1859018 words of memory out of 6000000
- 53053 multiletter control sequences out of 15000+600000
- 515977 words of font info for 79 fonts, out of 8000000 for 9000
+ 53074 multiletter control sequences out of 15000+600000
+ 515985 words of font info for 80 fonts, out of 8000000 for 9000
  702 hyphenation exceptions out of 8191
  104i,11n,136p,1000b,479s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on inz.pdf (14 pages).
+Output written on inz.pdf (15 pages).
