@@ -83,7 +83,7 @@ Same pomiary pozostają jednak bezużyteczne bez mechanizmu ich dystrybucji do o
 
 	
 	\subsubsection{Protokół MQTT} 
-	Protokół MQTT (ang. \textit{Message Queuing Telemetry Transport}) jest protokołem zorientowanym na połączenie, wykorzystującym protokół TCP w warstwie transportowej~\cite{protocolOverviewV2I}. Protokół przewiduje 3 poziomy QoS (ang. \textit{Quality of Service}). Wyższe poziomy QoS wykorzystują mechanizm potwierdzenia dostawy wiadomości, co sprawia, że nadawca wiadomości ma pewność, że odbiorca dostał wiadomość. 
+	Protokół MQTT (ang. \textit{Message~Queuing~Telemetry~Transport}) jest protokołem zorientowanym na połączenie, wykorzystującym protokół TCP w warstwie transportowej~\cite{protocolOverviewV2I}. Protokół przewiduje 3 poziomy QoS (ang. \textit{Quality of Service}). Wyższe poziomy QoS wykorzystują mechanizm potwierdzenia dostawy wiadomości, co sprawia, że nadawca wiadomości ma pewność, że odbiorca dostał wiadomość. 
 	
 	MQTT wykorzystuje protokół TCP w warstwie transportowej, co sprawia, że w warunkach "sterylnych" (przy ciągłym połączeniu do sieci, braku możliwych zagrożeń) staje się idealnym protokołem dla tradycyjnego internetu rzeczy. 
 	
@@ -162,7 +162,7 @@ Poziom uprawnień węzła wyznaczany jest na etapie procedury \textit{handshake}
 	
 	\subsubsection{Odbiorca danych -- zewnętrzna aplikacja}
 	
-	Aplikacja znajduje się na komputerze użytkownika i pełni role komsumenta danych. Aplikacja powinna zasubskrybować wybrane tematy i przy otrzymaniu wiadomości dodać wartość do kolumny (lub tabeli) przypisanej do danego tematu. Zatem wartość powinna się wyświetlić na wykresie. 
+	Aplikacja znajduje się na komputerze użytkownika i pełni role komsumenta danych. Aplikacja powinna zasubskrybować wszystkie tematy (subskrypcja wildcard) oti przy otrzymaniu wiadomości dodać wartość do kolumny (lub tabeli) przypisanej do danego tematu. Zatem wartość powinna się wyświetlić na wykresie. 
 	 
 	
 	\subsection{Wymagania projektowe do systemu telemetrycznego V2H}
@@ -199,8 +199,11 @@ Poziom uprawnień węzła wyznaczany jest na etapie procedury \textit{handshake}
 			
 			\nr & Anulowanie subskrypcji &  Broker wspiera odłączanie węzła z konkretnego tematu \\ \hline 
 			
-			\nr & Wznowienie połączenia & Broker wspiera ponowne połączenie węzła (reconnect) – po utracie połączenia węzeł może wznowić sesję bez ponownej pełnej rejestracji. \setcounter{counter}{0} \\ \hline 
+			\nr & Wznowienie połączenia & Broker wspiera ponowne połączenie węzła (reconnect) – po utracie połączenia węzeł może wznowić sesję bez ponownej pełnej rejestracji.  \\ \hline 
 			
+			\nr & Failover broker & Jeśli aplikacja brokera przestaje działać, broker failover przejmuje obsługę węzłów \\ \hline
+		
+			\nr & Mechanizm discovery & Broker pozwala węzłowi po połączeniu zrobić zapytanie o dostępne tematy \setcounter{counter}{0} \\ \hline 
 		\end{tabular}
 		\caption{Wymagania funkcjonalne brokera.}
 	\end{table} 
@@ -219,7 +222,9 @@ Poziom uprawnień węzła wyznaczany jest na etapie procedury \textit{handshake}
 			
 			\nr & Protokół TCP/lwIP & Broker wspiera protokół TCP/lwIP. \\ \hline 
 			
-			\nr & Wsparcie szyfrowania & Broker wspiera szyfrowanie. \\ \hline 
+			\nr & Protokół UDP & Broker wspiera protokół UDP. \\ \hline 
+			
+			\nr & Protokół QUIC & Broker wspiera protokół QUIC. \\ \hline 
 			
 			\nr & Czas obsługi wiadomości & Czas obsługi jednej wiadomości musi być krótszy od 100ms. \\ \hline 
 			
@@ -279,6 +284,8 @@ Poziom uprawnień węzła wyznaczany jest na etapie procedury \textit{handshake}
 			
 			\nr & Narzędzie do obserwacji bazy danych & Grafana obserwuje bazę danych influxdb. \\ \hline 
 			
+			\nr & Subskrypcje aplikacji & Aplikacja subskrybuje się na wszystkie tematy brokera \\ \hline 
+			
 			\nr & Protokół komunikacyjny & Aplikacja łączy się z brokerem za pomocą TCP \setcounter{counter}{0}\\  \hline 
 		\end{tabular}
 		
@@ -304,6 +311,7 @@ Poziom uprawnień węzła wyznaczany jest na etapie procedury \textit{handshake}
 		\centering
 		\includegraphics[width=1\linewidth]{comp_boker.png}
 		\caption{Diagram komponentów brokera.}
+		\label{comp_broker}
 	\end{figure}
 	
 	\subsubsection{Warstwa transportowa} 
@@ -322,7 +330,7 @@ Poziom uprawnień węzła wyznaczany jest na etapie procedury \textit{handshake}
 	
 	Warstwa Connection Monitor służy do poprawy i monitorowania szeroko pojmowanej jakości połączenia sieciowego. Warstwa składa się z dwóch części: 
 	\begin{itemize}
-		\item Mechanizm jakości usługi QoS definiuje gwarancje dostarczenia wiadomości pomiędzy nadawcą a odbiorcą poprzez wprowadzenie odpowiednich pakietów potwierdzających. W protokole wyróżnia się trzy poziomy QoS:
+		\item Mechanizm jakości usługi QoS definiuje gwarancje dostarczenia wiadomości pomiędzy nadawcą a odbiorcą poprzez wprowadzenie odpowiednich pakietów potwierdzających. W protokole wyróżnia się trzy poziomy QoS~\cite{mqttspec}:
 		\begin{itemize}
 			\item QoS~0 (co najwyżej raz) -- transmisja bez potwierdzenia odbioru. Nadawca wysyła wiadomość jednokrotnie i nie oczekuje odpowiedzi, co zapewnia najmniejsze narzuty komunikacyjne, lecz nie gwarantuje dostarczenia komunikatu w przypadku zakłóceń sieciowych.
 			
@@ -334,15 +342,19 @@ Poziom uprawnień węzła wyznaczany jest na etapie procedury \textit{handshake}
 		\item {{LiveMonitor}} -- moduł odpowiedzialny za ciągłe monitorowanie aktywności połączenia sieciowego z wykorzystaniem pakietów podtrzymujących \code{KeepAlive}. Węzeł cyklicznie przesyła pakiety tego typu do brokera, co pozwala na bieżącą weryfikację dostępności klienta oraz ocenę opóźnień komunikacyjnych. W przypadku nieodebrania pakietu w zdefiniowanym oknie czasowym połączenie transportowe zostaje zamknięte przez brokera przy jednoczesnym zachowaniu możliwości wznowienia sesji bez konieczności logowania. 
 	\end{itemize}
 	
-	
-	
 	\subsubsection{Warstwa sesji}
+	
+	Warstwa sesji odpowiada za uwierzytelnianie węzłów oraz zarządzanie stanem ich sesji. Podczas procedury logowania węzeł przesyła do brokera nazwę żądanego tematu, swoje poświadczenia (login i hasło) oraz sekret określający poziom uprawnień dostępu do tego tematu. Broker weryfikuje otrzymane dane: w przypadku pozytywnej autoryzacji przypisuje węzeł do wskazanego tematu i nadaje mu prawo do publikacji lub subskrypcji danych; w przeciwnym razie odsyła komunikat o błędzie uwierzytelniania i zamyka połączenie.
+	
+	Przy ponownym nawiązywaniu połączenia węzeł przesyła zamiast pełnych danych dostępowych unikalny identyfikator sesji przydzielony przez broker bezpośrednio po pierwszym zalogowaniu. Jeżeli wznowienie połączenia nastąpi przed upływem czasu życia sesji, broker przywraca kontekst połączenia na podstawie danych zapisanych w pamięci podręcznej, pomijając ponowne odpytywanie bazy danych.
+	
 	
 	
 	
 	
 	\subsubsection{Przedstawienie węzła w systemie}
 	
+	Węzeł jest modułem, który łączy w sobie środek komunikacji oraz całą infrastrukturę do obsługi połączenia -- podmoduły sesji oraz QoS. Węzeł jest przedstawiony modułem o nazwie "Monitored Node" na rysunku~\ref{comp_broker}. Węzeł służy do wysłania i odebrania wiadomości poziomu użytkownika (user-space). 
 	
 	
 	
@@ -406,6 +418,8 @@ Poziom uprawnień węzła wyznaczany jest na etapie procedury \textit{handshake}
 		
 		\bibitem{gang} Design Patterns. Elements of Reusable Object-Oriented Software, Erich Gamma, Richard Helm, Ralph Johnson,
 		John Vlissides
+		
+		\bibitem{mqttspec} MQTT Version 5.0 Specification \code{https://mqtt.org/mqtt-specification/}
 	\end{thebibliography}
 	
 	
