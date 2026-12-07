@@ -44,5 +44,3 @@ IConnection::Status SessionClient::send(Packet& packet, int flag) {
 
 	return(status);
 }
-
-

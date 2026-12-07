@@ -1,12 +1,21 @@
 #include "BaseQualityStrategy.hpp"
 
 
+
+IConnection::Status BaseQualityStrategy::recv(Packet& packet, int flag) const {
+	return(connection->recv(packet, flag));
+}
+
+IConnection::Status BaseQualityStrategy::send(Packet& packet, int flag) const {
+	return(connection->send(packet, flag));
+}
+
+
+
 void BaseQualityStrategy::trimQosHeader(std::vector<uint8_t>& header) const {
     if (header.size() < QOSHEADER_LEN) return;
 
-    for (size_t i = 0; i < QOSHEADER_LEN; ++i) {
-        header.pop_back();
-    }
+    for (size_t i = 0; i < QOSHEADER_LEN; ++i) header.pop_back();
 }
 
 
@@ -65,12 +74,3 @@ IConnection::Status BaseQualityStrategy::sendPubComp(uint16_t packetId) const {
 	}
 	return(IConnection::Status::AGAIN);
 }
-
-IConnection::Status BaseQualityStrategy::recv(Packet& packet, int flag) const {
-	return(connection->recv(packet, flag));
-}
-
-IConnection::Status BaseQualityStrategy::send(Packet& packet, int flag) const {
-	return(connection->send(packet, flag));
-}
-

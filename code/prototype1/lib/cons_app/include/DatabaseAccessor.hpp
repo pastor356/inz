@@ -10,9 +10,9 @@ enum class DBStatus: uint8_t {
 };
 
 struct Sample {
-	std::string_view topic;
-	uint64_t value;
-	std::chrono::system_clock::time_point timePoint;
+	std::string topic{};
+	uint64_t value{};
+	std::chrono::system_clock::time_point timePoint{};
 };
 
 class DatabaseAccessor {

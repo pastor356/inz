@@ -36,9 +36,6 @@ int main(int argc, char* argv[]) {
 	sigfillset(&act.sa_mask);
 	sigaction(SIGINT, &act, NULL);
 
-	//enableLogger();
-	configureLogger("CLIENT");
-
 	if(argc < 6) {
 		std::cout << "client usage: ./client topic login password message #messages" << std::endl;
 		exit(1);
@@ -85,13 +82,16 @@ int main(int argc, char* argv[]) {
 	incoming.payload.clear();
 
 	size_t nmsg = atoi(argv[5]);
+	uint64_t value = atoll(argv[4]);
+
+	Packet data;
+	data = Serializer::serializeData(argv[1]);
+
+	data.payload.resize(sizeof(value));
+	std::memcpy(data.payload.data(), &value, sizeof(value));
 
 	for(size_t i = 0; i < nmsg; ++i) {
-		Packet data = Serializer::serializeData(argv[1]);
-		data.payload = argv[4];
-
-		data.payload += std::to_string(i);
-
+		sleep(1);
 		sess->send(data);
 		std::cout << "SENT MESSAGE No: " << i << std::endl;
 		sess->recv(incoming, MSG_DONTWAIT);

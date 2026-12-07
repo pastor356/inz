@@ -22,7 +22,6 @@ ITimerQueue::timerId TimerQueue::addTimer(ITimerQueue::timePoint tp, ITimerQueue
 
 	timePointToCb.emplace(tp, std::make_pair(thisTimerId, cb));
 
-
 	auto ret = idToTime.try_emplace(thisTimerId, tp);
 
 	if(!ret.second) {

@@ -11,6 +11,8 @@
 #include "Serializer.hpp"
 #include "SessionClient.hpp"
 
+#include <cstdio>
+
 volatile sig_atomic_t quitflag = 0;
 void sigint(int signo);
 
@@ -18,7 +20,6 @@ char appname[64];
 
 int main(int argc, char* argv[]) {
 	(void) argc;
-	memcpy(appname, argv[0], strlen(argv[0]));
 
 	sigset_t mask;
 	sigfillset(&mask);
@@ -31,19 +32,10 @@ int main(int argc, char* argv[]) {
 	sigemptyset(&act.sa_mask);
 	sigaction(SIGINT, &act, NULL);
 
-
 	enableLogger();
 	
 	auto db = std::make_shared<DatabaseAccessor>(
 				 std::string{"http://localhost:8086?db=consAppDB"});
-
-
-	if(db.get() == nullptr) {
-		 logError << std::string{"Database access failed"};
-	} else {
-		logInfo << std::string{"Database connection established"};
-	}
-
 
 	Resolver resolver;
 	std::unique_ptr<ISocket> socket = std::make_unique<TcpSocket>(
@@ -65,7 +57,7 @@ int main(int argc, char* argv[]) {
 		ROLE_CONS,
 		1,
 		true,
-		true,
+		false,
 		RIGHTS_USR,
 		argv[1], // topic
 		argv[2], // login
@@ -74,28 +66,48 @@ int main(int argc, char* argv[]) {
 	
 	conn->send(packet); // Handshake
 	Packet incoming;
-	auto status = conn->recv(incoming); // handshake ack
+	conn->recv(incoming); // handshake ack
 
 	conn = std::make_unique<Qos1>(std::move(conn), timer);
 
 	auto sess = std::make_unique<SessionClient>(std::move(conn));
 
+	Sample sampleToAppend;
+	uint8_t topicLen;
+	sampleToAppend.topic.reserve(sizeof(topicLen));
 
 	while(quitflag != 1)  {
+		incoming.header.clear();
+		incoming.payload.clear();
 
+		sess->recv(incoming);
 
+		if(incoming.header.empty()) break;
 
+		topicLen = incoming.header[0];
 
+		sampleToAppend.topic.resize(topicLen);
+
+		sampleToAppend.topic.assign(incoming.header.begin() + 1, 
+				incoming.header.begin() + 1 + topicLen); 
+
+		std::memcpy(&sampleToAppend.value, 
+				incoming.payload.data(), sizeof(sampleToAppend.value));
+
+		sampleToAppend.timePoint = std::chrono::system_clock::now();
+
+		db->append(sampleToAppend);
 	}
 
+	std::cout << "CONS_APP QUITS" << std::endl;
 
 	return(0);
 }
 
+
+
 void sigint(int signo) {
 	if(signo == SIGINT) {
-		logInfo << std::string{appname} + " quits";
 		quitflag = 1;
 	}
 }
-

@@ -138,4 +138,3 @@ void Qos1::retry(uint16_t packetId) const {
 
 	return;
 }
-

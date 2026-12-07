@@ -6,7 +6,6 @@
 #include "Reactor.hpp"
 
 
-
 #define MSGTYPE_TOPICDATA		(uint8_t)(0xa << MsgType_Pos)
 #define TOPICDATA_HEADERLEN		0x4
 
