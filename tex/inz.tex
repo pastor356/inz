@@ -1,10 +1,7 @@
 \input{/home/pastor/.preamble_pl.tex}
 
 \newcounter{counter}
-
 \newcommand{\nr}{\stepcounter{counter}\arabic{counter}}
-\usepackage{wrapfig}
-
 
 
 \begin{document}
@@ -175,7 +172,7 @@ Poziom uprawnień węzła wyznaczany jest na etapie procedury \textit{handshake}
 	
 	\begin{table}[H]
 		\centering
-		\begin{tabular}{|l|c|p{10cm}|}
+		\begin{tabular}{|l|p{6cm}|p{10cm}|}
 			\hline 
 			\textbf{№} & \textbf{Nazwa wymagania} & \textbf{Opis wymagania} \\ \hline \hline 
 			\nr & Subskrypcja na temat &  Broker pozwala węzłowi zasubskrybować się na temat. \\ \hline 
@@ -186,7 +183,11 @@ Poziom uprawnień węzła wyznaczany jest na etapie procedury \textit{handshake}
 			
 			\nr & Ustalenie połączenia & Broker wspiera mechanizm handshake. \\ \hline 
 			
-			\nr & Subskrypcja na temat & Broker otrzymuje wiadomość określonego formatu od węzła z prośbą o dodanie go do listy węzłów, przypisanych do wybranego przez węzeł tematu. \\ \hline 
+			\nr & Subskrypcja na temat przy połączeniu & Broker otrzymuje wiadomość określonego formatu od węzła z prośbą o dodanie go do listy węzłów, przypisanych do wybranego przez węzeł tematu. \\ \hline 
+			
+			\nr & Subskrypcja & Broker może na żądanie węzła zasubskrybować go na dowolną liczbę tematów \\ \hline 
+			
+			\nr & Anulowanie subskrypcji & Broker może na żądanie węzła anulować subskrypcje węzła na wybrane tematy \\ \hline 
 			
 			\nr & Prawa na publikacje-odczyt & Broker nadaje węzłom prawa do publikacji/odczytu wiadomości na konkretne tematy (gradacja praw węzłów na tematy). \\ \hline 
 			
@@ -348,18 +349,38 @@ Poziom uprawnień węzła wyznaczany jest na etapie procedury \textit{handshake}
 	
 	Przy ponownym nawiązywaniu połączenia węzeł przesyła zamiast pełnych danych dostępowych unikalny identyfikator sesji przydzielony przez broker bezpośrednio po pierwszym zalogowaniu. Jeżeli wznowienie połączenia nastąpi przed upływem czasu życia sesji, broker przywraca kontekst połączenia na podstawie danych zapisanych w pamięci podręcznej, pomijając ponowne odpytywanie bazy danych.
 	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.9\linewidth]{projekt/handshake_header.png}
+		\caption{Format nagłówków wiadomości podczas handshake.}
+		\label{handshake_header}
+	\end{figure}
 	
+	
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.4\linewidth]{projekt/session_header}
+		\caption{Format nagłówka wiadomości przesyłenej w ramach sesji.}
+		\label{session_header}
+	\end{figure}
 	
 	
 	
 	\subsubsection{Przedstawienie węzła w systemie}
+	Węzeł stanowi komponent integrujący interfejs komunikacyjny z pełną infrastrukturą obsługi połączenia, obejmującą podmoduły zarządzania sesją oraz kontroli jakości usługi (QoS). Na schemacie architektury brokera (rys.~\ref{comp_broker}) został on oznaczony jako Monitored Node. Jego głównym zadaniem jest wysyłanie oraz odbieranie komunikatów pochodzących z warstwy aplikacji użytkownika.
 	
-	Węzeł jest modułem, który łączy w sobie środek komunikacji oraz całą infrastrukturę do obsługi połączenia -- podmoduły sesji oraz QoS. Węzeł jest przedstawiony modułem o nazwie "Monitored Node" na rysunku~\ref{comp_broker}. Węzeł służy do wysłania i odebrania wiadomości poziomu użytkownika (user-space). 
+	\subsubsection{Warstwa dystrybucji danych}
 	
+	Warstwa dystrybucji utrzymuje rejestr aktywnych tematów oraz odwzorowuje każdy temat na zbiór węzłów zarejestrowanych w nim jako producenci lub konsumenci. Po odebraniu komunikatu warstwa identyfikuje tematy powiązane z węzłem nadawczym i rozsyła wiadomość do wszystkich konsumentów subskrybujących dany temat. Na schemacie architektury brokera (rys.~\ref{comp_broker}) moduł ten został oznaczony jako Message routing.
+
+	Wykrywanie gotowości gniazd sieciowych do odczytu realizowane jest przez moduł Demultiplexer. Sygnalizuje on pojawienie się nowych danych wejściowych na poszczególnych połączeniach, co umożliwia równoległą obsługę dziesiątek tysięcy jednoczesnych sesji klienckich przy niskim narzucie zasobów.
 	
-	
-	\subsubsection{Warstwa routera}
-	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.5\linewidth]{projekt/router_header}
+		\caption{Nagłówek warstwy dystrybucji.} 
+	\end{figure}
 	
 	
 	
@@ -367,7 +388,15 @@ Poziom uprawnień węzła wyznaczany jest na etapie procedury \textit{handshake}
 	
 	\subsection{Aplikacja} 
 	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.7\linewidth]{projekt/comp_app}
+		\caption{Diagram komponentów aplikacji.} 
+		\label{comp_app}
+	\end{figure}
 	
+	
+	Aplikacja 
 	
 	
 	
