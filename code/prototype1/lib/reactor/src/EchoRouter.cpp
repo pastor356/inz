@@ -3,9 +3,8 @@
 void EchoRouter::handleRead(std::shared_ptr<IStateContext> node) {
 	const char* methodName = "EchoRouter::handleRead(std::shared_ptr<IStateContext>)";
 	Packet packet;
-	IConnection::Status status = IConnection::Status::SUCCESS;
 
-	status = node->recv(packet);
+	node->recv(packet);
 
 	std::cout << std::string{methodName} + " " + packet.payload << " with len " <<
 	   packet.payload.size() << std::endl;

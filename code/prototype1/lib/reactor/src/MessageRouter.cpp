@@ -18,8 +18,11 @@ void MessageRouter::handleRead(std::shared_ptr<IStateContext> node) {
 	}
 	
 	std::string_view currMsgTopic;
+	std::string topicToSubUnsub;
+	
+	uint8_t msgType = packet.header[0] & 0b11110000;
 
-	if(packet.header[0] == MSGTYPE_TOPICDATA) {
+	if(msgType == MSGTYPE_TOPICDATA) {
 		DataHeader dh = this->parseMsg(packet);
 
 		packet.header.clear();
@@ -46,8 +49,22 @@ void MessageRouter::handleRead(std::shared_ptr<IStateContext> node) {
 			if(nodes[i]->isConsumer()) 
 				nodes[i]->send(packet, sendFlag);
 		}
+
+	} else if(msgType == MSGTYPE_TOPICSUB) {
+		uint8_t topicLen = packet.header[1];
+		topicToSubUnsub.assign(packet.header.begin() + 1, packet.header.begin() + 1 + topicLen);
+		registerNode(topicToSubUnsub, node);
+	} else if(msgType  == MSGTYPE_TOPICUNSUB) {
+		uint8_t topicLen = packet.header[1];
+		topicToSubUnsub.assign(packet.header.begin() + 1, packet.header.begin() + 1 + topicLen);
+		deregisterNode(topicToSubUnsub, node);
+	} else {
+
+		errorTrap(packet);
+
 	}
 }
+
 
 void MessageRouter::addRouterHeader(Packet& packet, std::string_view currMsgTopic) {
 	uint8_t topicLen = static_cast<uint8_t>(currMsgTopic.size());
@@ -57,6 +74,10 @@ void MessageRouter::addRouterHeader(Packet& packet, std::string_view currMsgTopi
 }
 
 
+void MessageRouter::errorTrap(Packet& packet) {
+	(void) packet;
+	logError << "Unknown MSGTYPE.";
+}
 
 
 
@@ -83,6 +104,7 @@ MessageRouter::DataHeader MessageRouter::parseMsg(Packet const& packet) const {
 
 	return(res);
 }
+
 
 
 void MessageRouter::trimDataHeader(Packet& packet) {
@@ -176,4 +198,3 @@ void MessageRouter::deregisterNode(std::shared_ptr<IStateContext> node) {
 		}
 	}
 }
-

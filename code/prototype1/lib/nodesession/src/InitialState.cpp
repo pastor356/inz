@@ -8,7 +8,7 @@ InitialState::InitialState(std::unique_ptr<IConnection> conn): connection{std::m
 IConnection::Status InitialState::recv(Packet& packet, int flag) {
 	const char* methodName = "InitialState::recv(Packet&)";
 
-	auto status = connection->recv(packet, 0);
+	auto status = connection->recv(packet, flag);
 
 	logInfo << std::string{"InitialState::recv(): got package "} + 
 		std::to_string(packet.header.size()) + " and " + 

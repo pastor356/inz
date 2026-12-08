@@ -2,16 +2,19 @@
 
 Demultiplexer::Demultiplexer(int timeout): epollTimeout{timeout} {
 	const char* methodName = "Demultiplexer::Demultiplexer(int)";
+	(void) methodName;
 
 	this->waiter = std::make_unique<EPollWaiter>();
 	this->epollFd = waiter->create();
 }
 
 Demultiplexer::Demultiplexer(std::unique_ptr<IWaiter> wait, int timeout):
-	waiter{std::move(wait)} {
+	waiter{std::move(wait)}, epollTimeout{timeout} {
 	
 	const char* methodName = "Demultiplexer::Demultiplexer(std::unique_ptr<IWaiter>, int)";
 	this->epollFd = waiter->create();
+	if(epollFd == -1) 
+		logError << std::string{methodName} + ": create failed";
 }
 
 void Demultiplexer::registerNode(std::shared_ptr<IStateContext> node,
@@ -68,6 +71,7 @@ void Demultiplexer::deregisterNode(std::shared_ptr<IStateContext> node) {
 
 void Demultiplexer::deregisterHandler(std::shared_ptr<EventHandler> handler) {
 	const char* methodName = "Poll::deregisterHandler(std::shared_ptr<EventHandler>)";
+	(void) methodName;
 
 	std::vector<IPoll::EventEntity> entityToRemove;
 	entityToRemove.reserve(30);

@@ -101,6 +101,11 @@ int main(int argc, char* argv[]) {
 
 	while(quitflag == 0) {
 		status = sess->recv(incoming);
+
+		if(status != IConnection::Status::SUCCESS) 
+			logInfo << "recv status is != SUCCESS";
+
+
 		if(incoming.header.size() == 0) break;
 
 		topicLen = incoming.header[0];

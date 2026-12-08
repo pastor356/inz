@@ -25,6 +25,7 @@
 \contentsline {subsubsection}{\numberline {3.2.4}Przedstawienie węzła w systemie}{14}{}%
 \contentsline {subsubsection}{\numberline {3.2.5}Warstwa dystrybucji danych}{14}{}%
 \contentsline {subsection}{\numberline {3.3}Aplikacja}{15}{}%
-\contentsline {section}{\numberline {4}Implementacja}{15}{}%
-\contentsline {section}{\numberline {5}Pomiary i testy systemu}{15}{}%
-\contentsline {section}{\numberline {6}Wnioski}{15}{}%
+\contentsline {subsection}{\numberline {3.4}Płytka PCB z czujnikami}{15}{}%
+\contentsline {section}{\numberline {4}Implementacja}{16}{}%
+\contentsline {section}{\numberline {5}Pomiary i testy systemu}{16}{}%
+\contentsline {section}{\numberline {6}Wnioski}{16}{}%

@@ -6,13 +6,10 @@
 #include "Reactor.hpp"
 
 
-#define MSGTYPE_TOPICDATA		(uint8_t)(0xa << MsgType_Pos)
 #define TOPICDATA_HEADERLEN		0x4
-
-// todo:
+#define MSGTYPE_TOPICDATA		(uint8_t)(0xa << MsgType_Pos)
 #define MSGTYPE_TOPICSUB		(uint8_t)(0xb << MsgType_Pos)
 #define MSGTYPE_TOPICUNSUB		(uint8_t)(0xc << MsgType_Pos)
-//
 
 class MessageRouter: public EventHandler {
 public:
@@ -25,7 +22,7 @@ public:
 private:
 	using NodeSet = std::vector<std::shared_ptr<IStateContext>>;
 	std::weak_ptr<Reactor> reactor;
-	std::shared_ptr<IDataAccessor> dataAccessor;
+	std::shared_ptr<IDataAccessor> dataAccessor; // todo
 
 	// shows topics and sub
 	std::unordered_map<std::string, NodeSet> topicsToConnections;
@@ -38,6 +35,7 @@ private:
 	DataHeader parseMsg(Packet const& packet) const;
 	void trimDataHeader(Packet& packet);
 	void addRouterHeader(Packet& packet, std::string_view currMsgTopic);
+	void errorTrap(Packet& packet);
 
 	int recvFlag = 0;
 	int sendFlag = 0;
@@ -56,4 +54,3 @@ public:
 	void handleHup(std::shared_ptr<IStateContext> node) override;
 	void handleError(std::shared_ptr<IStateContext> node) override;
 };
-

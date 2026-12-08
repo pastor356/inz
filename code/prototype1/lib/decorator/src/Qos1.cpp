@@ -38,6 +38,8 @@ IConnection::Status Qos1::recv(Packet& packet, int flag) const {
 	} else if(pending->msgType == MsgType::PUBACK && 
 			pending->state == QosState::FINISHED) { // this Msg
 
+		packet.header.clear(); // clear header (contains MSGTYPE_PUBACK)
+
 		auto iter = pendingMessages.find(pending->packetId);
 		logInfo << "received PubAck";
 		timer->cancelTimer(iter->second.timerId);
