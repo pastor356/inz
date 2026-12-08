@@ -22,9 +22,9 @@
 \contentsline {subsubsection}{\numberline {3.2.1}Warstwa transportowa}{10}{}%
 \contentsline {subsubsection}{\numberline {3.2.2}Warstwa Connection Monitor}{11}{}%
 \contentsline {subsubsection}{\numberline {3.2.3}Warstwa sesji}{12}{}%
-\contentsline {subsubsection}{\numberline {3.2.4}Przedstawienie węzła w systemie}{13}{}%
-\contentsline {subsubsection}{\numberline {3.2.5}Warstwa dystrybucji danych}{13}{}%
-\contentsline {subsection}{\numberline {3.3}Aplikacja}{14}{}%
-\contentsline {section}{\numberline {4}Implementacja}{14}{}%
-\contentsline {section}{\numberline {5}Pomiary i testy systemu}{14}{}%
-\contentsline {section}{\numberline {6}Wnioski}{14}{}%
+\contentsline {subsubsection}{\numberline {3.2.4}Przedstawienie węzła w systemie}{14}{}%
+\contentsline {subsubsection}{\numberline {3.2.5}Warstwa dystrybucji danych}{14}{}%
+\contentsline {subsection}{\numberline {3.3}Aplikacja}{15}{}%
+\contentsline {section}{\numberline {4}Implementacja}{15}{}%
+\contentsline {section}{\numberline {5}Pomiary i testy systemu}{15}{}%
+\contentsline {section}{\numberline {6}Wnioski}{15}{}%

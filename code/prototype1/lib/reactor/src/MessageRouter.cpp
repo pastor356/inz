@@ -1,7 +1,8 @@
 #include "MessageRouter.hpp"
 
-MessageRouter::MessageRouter(std::shared_ptr<Reactor> poll, int recvflag, int sendflag): 
-	reactor{poll}, recvFlag{recvflag}, sendFlag{sendflag} {}
+MessageRouter::MessageRouter(std::shared_ptr<Reactor> poll, 
+		std::shared_ptr<IDataAccessor> dataStorage, int recvflag, int sendflag): 
+	reactor{poll}, dataAccessor{dataStorage}, recvFlag{recvflag}, sendFlag{sendflag} {}
 
 
 void MessageRouter::handleRead(std::shared_ptr<IStateContext> node) {
@@ -22,6 +23,8 @@ void MessageRouter::handleRead(std::shared_ptr<IStateContext> node) {
 		DataHeader dh = this->parseMsg(packet);
 
 		packet.header.clear();
+
+		// map query
 		std::unordered_map<std::string, NodeSet>::iterator nodesOnTopic 
 				= topicsToConnections.find(dh.topic);
 
@@ -32,6 +35,7 @@ void MessageRouter::handleRead(std::shared_ptr<IStateContext> node) {
 		if(nodesOnTopic == topicsToConnections.end()) {
 			NodeSet newSet;
 			newSet.push_back(node);
+
 			auto result = topicsToConnections.emplace(dh.topic, std::move(newSet));
 			nodesOnTopic = result.first;
 		}
@@ -79,7 +83,6 @@ MessageRouter::DataHeader MessageRouter::parseMsg(Packet const& packet) const {
 
 	return(res);
 }
-
 
 
 void MessageRouter::trimDataHeader(Packet& packet) {

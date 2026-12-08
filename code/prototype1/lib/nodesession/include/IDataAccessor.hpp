@@ -32,5 +32,6 @@ public:
 	virtual void getTopics(TopicSet& topicSet) const = 0;
 	virtual void addTopic(std::string const& topic) = 0;
 
+
 	virtual ~IDataAccessor() = default;
 };

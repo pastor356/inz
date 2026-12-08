@@ -306,7 +306,7 @@ Poziom uprawnień węzła wyznaczany jest na etapie procedury \textit{handshake}
 		
 	Oprócz danych dostępowych broker przechowuje dane sesji. Sesja -- abstrakcja procesu wymiany wiadomości pomiędzy węzłem a brokerem, która ułatwia komunikację. Po niepożądanym przerwaniu połączenia węzeł może ponownie połączyć się z brokerem bez konieczności ponownego logowania, które zwykle jest relatywnie długie z powodu konieczności wykonania zapytań do bazy danych.
 
-	Broker składa się z 5-ciu głównych komponentów, które są wyróżnione na diagramie komponentów:
+	Broker składa się z 5-ciu głównych komponentów, które są pokazane na diagramie komponentów:
 	
 	\begin{figure}[H]
 		\centering
@@ -352,9 +352,39 @@ Poziom uprawnień węzła wyznaczany jest na etapie procedury \textit{handshake}
 	\begin{figure}[H]
 		\centering
 		\includegraphics[width=0.9\linewidth]{projekt/handshake_header.png}
-		\caption{Format nagłówków wiadomości podczas handshake.}
+		\caption{Format nagłówków wiadomości (zapytanie o subskrypcję oraz potwierdzenia) podczas handshake.}
 		\label{handshake_header}
 	\end{figure}
+	
+	\begin{table}[H]
+		\centering
+		\begin{tabular}{|l|p{10cm}|} 
+			\hline 
+			\textbf{Nazwa pola} & \textbf{Wyjaśnienie} \\ \hline \hline
+			\multicolumn{2}{|c|}{Zapytanie o subskrypcję} \\ \hline 
+			\code{MsgType} & liczba magiczna, dzięki której przy serializiacji możemy odróżnić rodzaj wiadomości. \\ \hline
+			\code{Role} & rola węzła: konsument, producent lub konsument i producent jednocześnie. \\ \hline
+			\code{QoS} & poziom Quality of Service: 0, 1 lub 2. \\ \hline
+			\code{Creat} & bit informujący, że węzeł chce utworzyć nowy temat. \\ \hline
+			\code{New usr} & bit informujący, że węzeł chce utworzyć nowe konto. \\ \hline
+			\code{Rights} & poziom uprawnień. \\ \hline
+			\code{Login length} & długość loginu (1 bajt). \\ \hline
+			\code{Password length} & długość hasła (1 bajt). \\ \hline
+			\code{Secret length} & długość sekretu (1 bajt). \\ \hline
+			\code{Topicname length} & długość tematu (1 bajt). \\ \hline
+			
+			\multicolumn{2}{|c|}{Potwierdzenie} \\ \hline 
+			\code{Auth} & Informuje węzeł, czy udało się zalogować \\ \hline 
+			\code{Created} & Informuje węzeł, czy udało się utworzyć temat \\ \hline 
+			\code{Acc Creat} & Informuje węzeł, czy udało się utworzyć  konto \\ \hline 
+			\code{Secret Passed} & Informuje węzeł, czy przesłany sekret jest poprawny \\ \hline 
+		\end{tabular}
+		\caption{Wyjaśnienie wartości pól nagłówków wiadomości przesyłanych w ramach handshake.}
+	\end{table}
+	
+	
+	
+	
 	
 	
 	
@@ -365,6 +395,17 @@ Poziom uprawnień węzła wyznaczany jest na etapie procedury \textit{handshake}
 		\label{session_header}
 	\end{figure}
 	
+	\begin{table}[H]
+		\centering
+		\begin{tabular}{|l|p{10cm}|}
+			\hline 
+			\textbf{Nazwa pola} & \textbf{Wyjaśnienie} \\ \hline \hline
+			\code{Session Id Lo} & Młodsze 8 bitów identyfikatora sesji \\ \hline 
+			\code{SessionId Hi} & Starsze 8 bitów identyfikatora sesji \\ \hline 
+			\code{TimeStamp} & Stępel czasowy (8 bajtów) \\ \hline 
+		\end{tabular}
+		\caption{Wyjaśnienie wartości pól nagłówka wiadomości przesłanych w ramach sesji.}
+	\end{table}
 	
 	
 	\subsubsection{Przedstawienie węzła w systemie}
@@ -396,7 +437,7 @@ Poziom uprawnień węzła wyznaczany jest na etapie procedury \textit{handshake}
 	\end{figure}
 	
 	
-	Aplikacja 
+	
 	
 	
 	

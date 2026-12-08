@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999995 (TeX Live 2023) (preloaded format=xelatex 2026.10.14)  8 DEC 2026 15:16
+This is XeTeX, Version 3.141592653-2.6-0.999995 (TeX Live 2023) (preloaded format=xelatex 2026.10.14)  8 DEC 2026 17:46
 entering extended mode
  \write18 enabled.
  %&-line parsing enabled.
@@ -1282,10 +1282,9 @@ Overfull \hbox (40.73474pt too wide) in paragraph at lines 278--292
 [8] [9]
 File: ./img//comp_boker.png Graphic file (type bmp)
 <./img//comp_boker.png>
- [10]
 File: ./img//projekt/trans_header.png Graphic file (type bmp)
 <./img//projekt/trans_header.png>
-
+ [10]
 Overfull \hbox (11.21442pt too wide) in paragraph at lines 334--336
 \TU/lmr/m/n/12 nadawcą a odbiorcą poprzez wprowadzenie odpowiednich pakietów po
 twierdzających. W pro-
@@ -1294,14 +1293,15 @@ twierdzających. W pro-
 [11]
 File: ./img//projekt/handshake_header.png Graphic file (type bmp)
 <./img//projekt/handshake_header.png>
+ [12]
 File: ./img//projekt/session_header.png Graphic file (type bmp)
 <./img//projekt/session_header.png>
- [12]
+ [13]
 File: ./img//projekt/router_header.png Graphic file (type bmp)
 <./img//projekt/router_header.png>
 File: ./img//projekt/comp_app.png Graphic file (type bmp)
 <./img//projekt/comp_app.png>
- [13]
+ [14]
 Missing character: There is no К (U+041A) in font [lmroman12-regular]:mapping=t
 ex-text;!
 Missing character: There is no а (U+0430) in font [lmroman12-regular]:mapping=t
@@ -4062,7 +4062,7 @@ Missing character: There is no п (U+043F) in font [lmroman12-regular]:mapping=t
 ex-text;!
 Missing character: There is no е (U+0435) in font [lmroman12-regular]:mapping=t
 ex-text;!
-[14] [15]
+[15] [16]
 The property list \polyglossia@langsetup contains the pairs (without outer
 braces):
 >  {latex/script}  =>  {latin}
@@ -4152,7 +4152,7 @@ The property list \__xpg_alias contains the pairs (without outer braces):
 >  {newzealand/target}  =>  {english}
 >  {newzealand/variant}  =>  {newzealand}
 >  {newzealand/options}  =>  {variant=newzealand}.
- [16] (./inz.aux
+ [17] (./inz.aux
 LaTeX Info: Redefining \rmfamily on input line 4.
 LaTeX Info: Redefining \sffamily on input line 4.
 LaTeX Info: Redefining \ttfamily on input line 4.
@@ -4166,4 +4166,4 @@ Here is how much of TeX's memory you used:
  702 hyphenation exceptions out of 8191
  104i,11n,136p,1000b,479s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on inz.pdf (17 pages).
+Output written on inz.pdf (18 pages).

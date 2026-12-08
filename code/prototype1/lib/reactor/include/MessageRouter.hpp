@@ -9,6 +9,11 @@
 #define MSGTYPE_TOPICDATA		(uint8_t)(0xa << MsgType_Pos)
 #define TOPICDATA_HEADERLEN		0x4
 
+// todo:
+#define MSGTYPE_TOPICSUB		(uint8_t)(0xb << MsgType_Pos)
+#define MSGTYPE_TOPICUNSUB		(uint8_t)(0xc << MsgType_Pos)
+//
+
 class MessageRouter: public EventHandler {
 public:
 
@@ -20,6 +25,7 @@ public:
 private:
 	using NodeSet = std::vector<std::shared_ptr<IStateContext>>;
 	std::weak_ptr<Reactor> reactor;
+	std::shared_ptr<IDataAccessor> dataAccessor;
 
 	// shows topics and sub
 	std::unordered_map<std::string, NodeSet> topicsToConnections;
@@ -37,7 +43,9 @@ private:
 	int sendFlag = 0;
 
 public:
-	MessageRouter(std::shared_ptr<Reactor> poll, int recvflag = 0, int sendflag = 0);
+	MessageRouter(std::shared_ptr<Reactor> poll, 
+			std::shared_ptr<IDataAccessor> dataStorage, 
+			int recvflag = 0, int sendflag = 0);
 
 	void registerNode(std::string const& topic, std::shared_ptr<IStateContext> node);
 	void deregisterNode(std::string const& topic, std::shared_ptr<IStateContext> node);
@@ -48,3 +56,4 @@ public:
 	void handleHup(std::shared_ptr<IStateContext> node) override;
 	void handleError(std::shared_ptr<IStateContext> node) override;
 };
+
