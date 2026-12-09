@@ -6,7 +6,7 @@
 \contentsline {subsubsection}{\numberline {2.2.1}Protokół MQTT}{3}{}%
 \contentsline {subsubsection}{\numberline {2.2.2}Protokół CoAP}{3}{}%
 \contentsline {subsubsection}{\numberline {2.2.3}Protokół QUIC}{4}{}%
-\contentsline {subsection}{\numberline {2.3}System Vehicle to Home}{4}{}%
+\contentsline {subsection}{\numberline {2.3}System Vehicle to Home (V2H)}{4}{}%
 \contentsline {subsection}{\numberline {2.4}Idea projektowanego systemu telemetrycznego}{4}{}%
 \contentsline {subsubsection}{\numberline {2.4.1}Źródło danych -- płytka z czujnikami}{5}{}%
 \contentsline {subsubsection}{\numberline {2.4.2}Broker i protokół}{5}{}%
@@ -25,7 +25,7 @@
 \contentsline {subsubsection}{\numberline {3.2.4}Przedstawienie węzła w systemie}{14}{}%
 \contentsline {subsubsection}{\numberline {3.2.5}Warstwa dystrybucji danych}{14}{}%
 \contentsline {subsection}{\numberline {3.3}Aplikacja}{15}{}%
-\contentsline {subsection}{\numberline {3.4}Płytka PCB z czujnikami}{15}{}%
+\contentsline {subsection}{\numberline {3.4}Płytka PCB z czujnikami}{16}{}%
 \contentsline {section}{\numberline {4}Implementacja}{16}{}%
 \contentsline {section}{\numberline {5}Pomiary i testy systemu}{16}{}%
 \contentsline {section}{\numberline {6}Wnioski}{16}{}%

@@ -105,9 +105,9 @@ Same pomiary pozostają jednak bezużyteczne bez mechanizmu ich dystrybucji do o
 	
 	
 	
-	\subsection{System Vehicle to Home}
+	\subsection{System Vehicle to Home (V2H)}
 	
-	System \textit{Vehicle-to-Home} (V2H) zakłada integrację pojazdu elektrycznego z Internetem Rzeczy (IoT) inteligentnego domu w roli aktywnego, mobilnego magazynu energii~\cite{vehIoT}. W odróżnieniu od klasycznego ładowania jednokierunkowego, technologia V2H umożliwia dwukierunkowy przepływ mocy pomiędzy akumulatorem pojazdu a domową instalacją elektryczną~\cite{vehIoT}. Pozwala to na zasilanie gospodarstwa domowego energią zgromadzoną w pojeździe w przypadku awarii sieci elektroenergetycznej (funkcja zasilania rezerwowego) oraz na optymalizację kosztów poprzez oddawanie energii w godzinach szczytowego zapotrzebowania~\cite{vehIoT}.
+	System \textit{Vehicle-to-Home} (V2H) zakłada integrację pojazdu elektrycznego z Internetem Rzeczy (IoT) inteligentnego domu. W odróżnieniu od klasycznego ładowania jednokierunkowego, technologia V2H umożliwia dwukierunkowy przepływ mocy pomiędzy akumulatorem pojazdu a domową instalacją elektryczną~\cite{vehIoT}. Pozwala to na zasilanie gospodarstwa domowego energią zgromadzoną w pojeździe w przypadku awarii sieci elektroenergetycznej (funkcja zasilania rezerwowego) oraz na optymalizację kosztów poprzez oddawanie energii w godzinach szczytowego zapotrzebowania~\cite{vehIoT}.
 	
 	
 	
@@ -362,7 +362,7 @@ Poziom uprawnień węzła wyznaczany jest na etapie procedury \textit{handshake}
 			\hline 
 			\textbf{Nazwa pola} & \textbf{Wyjaśnienie} \\ \hline \hline
 			\multicolumn{2}{|c|}{Zapytanie o subskrypcję} \\ \hline 
-			\code{MsgType} & Liczba magiczna, dzięki której przy serializiacji możemy odróżnić rodzaj wiadomości. \\ \hline
+			\code{MsgType} & Liczba magiczna, dzięki której przy deserializiacji możemy odróżnić rodzaj wiadomości. \\ \hline
 			\code{Role} & Rola węzła: konsument, producent lub konsument i producent jednocześnie. \\ \hline
 			\code{QoS} & Poziom Quality of Service: 0, 1 lub 2. \\ \hline
 			\code{Creat} & Bit informujący, że węzeł żąda utworzenia nowy temat. \\ \hline
@@ -438,9 +438,9 @@ Poziom uprawnień węzła wyznaczany jest na etapie procedury \textit{handshake}
 	
 	
 	
-	Aplikacja zapisuje dane otrzymane od brokera w bazie danych. Blok Active Queue odpowiada za rozdzielenie zlecenia zapisu danych do bazy od jego faktycznego wykonania, dzięki czemu operacja ta nie blokuje głównego procesu aplikacji klienta. 
+	Aplikacja subskrybuje się na każdy temat i zapisuje dane otrzymane od brokera w bazie danych. Blok Active Queue odpowiada za rozdzielenie zlecenia zapisu danych do bazy od jego faktycznego wykonania, dzięki czemu operacja ta nie blokuje głównego procesu aplikacji klienta. 
 
-	Jako bazę danych w aplikacji klienta zastosowano system InfluxDB, ponieważ jest on zoptymalizowany pod kątem przechowywania szeregów czasowych. Do wizualizacji danych na wykresach wykorzystano narzędzie open-source Grafana, które cyklicznie odpytuje bazę danych w poszukiwaniu nowych rekordów i w przypadku ich pojawienia się aktualizuje wykres.
+	Jako bazę danych w aplikacji klienta zastosowano system InfluxDB, ponieważ jest on zoptymalizowany pod kątem przechowywania szeregów czasowych. W bazie danych każdemu tematowi odpowiada para kolumn -- stempel czasowy oraz wartość, którą aplikacja zapisuje do bazy danych. Do wizualizacji danych na wykresach wykorzystano narzędzie open-source Grafana, które cyklicznie odpytuje bazę danych w poszukiwaniu nowych rekordów i w przypadku ich pojawienia się aktualizuje wykres. Przy pojawieniu się nowego tematu aplikacja odrazu subskrybuje się i dodaje nowy wykres na pulpit.
 	
 	
 	
@@ -455,9 +455,16 @@ Poziom uprawnień węzła wyznaczany jest na etapie procedury \textit{handshake}
 		\label{pcb}
 	\end{figure}
 	
-	Płytka pełni role producenta danych w systemie telemetrycznym. 
+	Płytka pełni role producenta danych w systemie telemetrycznym. Na płytce znajduje się 3 czujniki cyfrowe:
+	\begin{enumerate}
+		\item Akcelerometr \code{LIS2DW12}: publikuje trzy wartości, które oznaczają trzy wartości przyspieszenia ziemskiego. 
+		
+		\item Czujnik MEMS temperatury i wilgotność \code{AHT20}: publikuje dwie wartości: temperaturę i wilgotność. 
+		
+		\item Czujnik absolutnej orientacji \code{BNO055}: % TODO
+	\end{enumerate}
 	
-	
+	oraz analogowy czujnik gazu CO (jedno miejsce pod czujnik analogowy zostaje swobodne). 
 	\section{Implementacja}
 	
 	\section{Pomiary i testy systemu}
@@ -466,19 +473,31 @@ Poziom uprawnień węzła wyznaczany jest na etapie procedury \textit{handshake}
 	
 	\section{Wnioski}
 	
-	Каждый день (особенно в век развития ИИ) в мире пишеться миллион строк кода, который, вопреки ожиданиям, не решает новых проблем. Код, который нужно удерживать копится. Удерживание кода стоит времени, денег и сил. 
-	
-	Например, существует несколько сотен дистрибутивов Линукса. Почти каждый дистрибутив пытается выделится за счет мнимых качеств, при этом в своей сути являясь той же операционной системой, нацеленной на тех же пользователей, что и условно называемые первичные  дистрибутивы (Debian, Fedora, Arch). Поддерживание малопопулярных дистрибутивов имеет смысл только тогда, когда они имеют целевую аудиторию, которая имеет конкретные, технически оправданные причины для использования малопопулярного дистрибутива. 
-	
-	Если бы силы и время, потраченные на поддержку рудиментарных дистрибутивов были вложены в развитие первичных дистрибутивов, то произошло бы следующее: 
 	\begin{itemize}
-		\item Тысячи программистов не писали бы параллельно код, решающий одну и ту же задачу тысячью разных способов;
+		\item Каждый день (особенно в век развития ИИ) в мире пишеться миллион строк кода, который, вопреки ожиданиям, не решает новых проблем. Код, который нужно удерживать копится. Удерживание кода стоит времени, денег и сил. 
 		
-		\item Развитие основных дистрибутивов значительно ускорилось бы. 
+		Например, существует несколько сотен дистрибутивов Линукса. Почти каждый дистрибутив пытается выделится за счет мнимых качеств, при этом в своей сути являясь той же операционной системой, нацеленной на тех же пользователей, что и условно называемые первичные  дистрибутивы (Debian, Fedora, Arch). Поддерживание малопопулярных дистрибутивов имеет смысл только тогда, когда они имеют целевую аудиторию, которая имеет конкретные, технически оправданные причины для использования малопопулярного дистрибутива. 
+		
+		Если бы силы и время, потраченные на поддержку рудиментарных дистрибутивов были вложены в развитие первичных дистрибутивов, то произошло бы следующее: 
+		\begin{itemize}
+			\item Тысячи программистов не писали бы параллельно код, решающий одну и ту же задачу тысячью разных способов;
+			
+			\item Развитие основных дистрибутивов значительно ускорилось бы. 
+		\end{itemize}
+		
+		
+		Проводя аналогию с моей работой -- я написал протокол для обслуживания сенсорных сетей с нуля, то есть мне пришлось иметь дело с имплементацией и отладкой, в частности, транспортного слоя, что не было оправдано в случае с моей работой. Я потратил много времени и сил на то, что было уже многократно написано кем-то кроме меня (причем, по моему предположению, написано намного лучше). Я мог бы взять готовое решение и потратить время на проектирование и разработку логики связанной с моей непосредственной работой, а именно логика обслуживания сенсорных систем, то есть пройти по ёще непротоптанной (по крайней мере не так сильно) тропе. 
+		
+		
+		\item Не совсем удачным архитектурным решением было перенести ответственность за определение роли узла на класс \code{MonitoredNode} (который представляет готовое для работы сетевое подключение). Такое решение ведет к ситуации, когда одно сетевое подключение может быть \textit{только} потребителем или \textit{только} издателем на нескольких темах одновременно. Хранить роль узла должен класс \code{MessageRouter}. Тогда один объект \code{MonitoredNode} может быть потребителем в одной теме и издателем в другой.
+		
+		\item Паттерн Декоратор обеспечивает линейное масштабирование функционального набора протокола, позволяя в рантайме конфигурировать стек под конкретный узел.
+		
+		
 	\end{itemize}
 	
 	
-	Проводя аналогию с моей работой -- я написал протокол для обслуживания сенсорных сетей с нуля, то есть мне пришлось иметь дело с имплементацией и отладкой, в частности, транспортного слоя, что не было оправдано в случае с моей работой. Я потратил много времени и сил на то, что было уже многократно написано кем-то кроме меня (причем, по моему предположению, написано намного лучше). Я мог бы взять готовое решение и потратить время на проектирование и разработку логики связанной с моей непосредственной работой, а именно логика обслуживания сенсорных систем, то есть пройти по ёще непротоптанной (по крайней мере не так сильно) тропе. 
+	
 	
 	\newpage
 	\section*{Rysunki}

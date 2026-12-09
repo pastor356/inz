@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999995 (TeX Live 2023) (preloaded format=xelatex 2026.10.14)  8 DEC 2026 20:12
+This is XeTeX, Version 3.141592653-2.6-0.999995 (TeX Live 2023) (preloaded format=xelatex 2026.10.14)  9 DEC 2026 14:29
 entering extended mode
  \write18 enabled.
  %&-line parsing enabled.
@@ -1309,6 +1309,14 @@ Missing character: There is no К (U+041A) in font [lmroman12-regular]:mapping=t
 ex-text;!
 Missing character: There is no а (U+0430) in font [lmroman12-regular]:mapping=t
 ex-text;!
+Missing character: There is no К (U+041A) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no а (U+0430) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no К (U+041A) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no а (U+0430) in font [lmroman12-regular]:mapping=t
+ex-text;!
 Missing character: There is no ж (U+0436) in font [lmroman12-regular]:mapping=t
 ex-text;!
 Missing character: There is no д (U+0434) in font [lmroman12-regular]:mapping=t
@@ -2481,6 +2489,14 @@ Missing character: There is no Е (U+0415) in font [lmroman12-regular]:mapping=t
 ex-text;!
 Missing character: There is no с (U+0441) in font [lmroman12-regular]:mapping=t
 ex-text;!
+Missing character: There is no Е (U+0415) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no с (U+0441) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no Е (U+0415) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no с (U+0441) in font [lmroman12-regular]:mapping=t
+ex-text;!
 Missing character: There is no л (U+043B) in font [lmroman12-regular]:mapping=t
 ex-text;!
 Missing character: There is no и (U+0438) in font [lmroman12-regular]:mapping=t
@@ -2733,6 +2749,7 @@ Missing character: There is no е (U+0435) in font [lmroman12-regular]:mapping=t
 ex-text;!
 Missing character: There is no е (U+0435) in font [lmroman12-regular]:mapping=t
 ex-text;!
+[16]
 Missing character: There is no Т (U+0422) in font [lmroman12-regular]:mapping=t
 ex-text;!
 Missing character: There is no ы (U+044B) in font [lmroman12-regular]:mapping=t
@@ -4065,7 +4082,1013 @@ Missing character: There is no п (U+043F) in font [lmroman12-regular]:mapping=t
 ex-text;!
 Missing character: There is no е (U+0435) in font [lmroman12-regular]:mapping=t
 ex-text;!
-[16] [17]
+Missing character: There is no Н (U+041D) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no е (U+0435) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no Н (U+041D) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no е (U+0435) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no Н (U+041D) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no е (U+0435) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no с (U+0441) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no о (U+043E) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no в (U+0432) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no с (U+0441) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no е (U+0435) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no м (U+043C) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no у (U+0443) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no д (U+0434) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no а (U+0430) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no ч (U+0447) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no н (U+043D) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no ы (U+044B) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no м (U+043C) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no а (U+0430) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no р (U+0440) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no х (U+0445) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no и (U+0438) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no т (U+0442) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no е (U+0435) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no к (U+043A) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no т (U+0442) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no у (U+0443) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no р (U+0440) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no н (U+043D) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no ы (U+044B) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no м (U+043C) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no р (U+0440) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no е (U+0435) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no ш (U+0448) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no е (U+0435) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no н (U+043D) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no и (U+0438) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no е (U+0435) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no м (U+043C) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no б (U+0431) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no ы (U+044B) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no л (U+043B) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no о (U+043E) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no п (U+043F) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no е (U+0435) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no р (U+0440) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no е (U+0435) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no н (U+043D) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no е (U+0435) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no с (U+0441) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no т (U+0442) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no и (U+0438) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no о (U+043E) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no т (U+0442) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no в (U+0432) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no е (U+0435) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no т (U+0442) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no с (U+0441) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no т (U+0442) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no в (U+0432) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no е (U+0435) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no н (U+043D) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no н (U+043D) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no о (U+043E) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no с (U+0441) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no т (U+0442) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no ь (U+044C) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no з (U+0437) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no а (U+0430) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no о (U+043E) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no п (U+043F) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no р (U+0440) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no е (U+0435) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no д (U+0434) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no е (U+0435) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no л (U+043B) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no е (U+0435) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no н (U+043D) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no и (U+0438) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no е (U+0435) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no р (U+0440) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no о (U+043E) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no л (U+043B) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no и (U+0438) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no у (U+0443) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no з (U+0437) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no л (U+043B) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no а (U+0430) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no н (U+043D) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no а (U+0430) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no к (U+043A) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no л (U+043B) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no а (U+0430) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no с (U+0441) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no с (U+0441) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no к (U+043A) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no о (U+043E) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no т (U+0442) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no о (U+043E) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no р (U+0440) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no ы (U+044B) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no й (U+0439) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no п (U+043F) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no р (U+0440) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no е (U+0435) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no д (U+0434) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no с (U+0441) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no т (U+0442) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no а (U+0430) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no в (U+0432) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no л (U+043B) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no я (U+044F) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no е (U+0435) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no т (U+0442) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no г (U+0433) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no о (U+043E) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no т (U+0442) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no о (U+043E) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no в (U+0432) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no о (U+043E) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no е (U+0435) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no д (U+0434) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no л (U+043B) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no я (U+044F) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no р (U+0440) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no а (U+0430) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no б (U+0431) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no о (U+043E) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no т (U+0442) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no ы (U+044B) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no с (U+0441) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no е (U+0435) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no т (U+0442) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no е (U+0435) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no в (U+0432) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no о (U+043E) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no е (U+0435) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no п (U+043F) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no о (U+043E) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no д (U+0434) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no к (U+043A) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no л (U+043B) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no ю (U+044E) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no ч (U+0447) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no е (U+0435) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no н (U+043D) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no и (U+0438) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no е (U+0435) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no Т (U+0422) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no а (U+0430) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no к (U+043A) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no о (U+043E) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no е (U+0435) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no р (U+0440) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no е (U+0435) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no ш (U+0448) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no е (U+0435) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no н (U+043D) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no и (U+0438) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no е (U+0435) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no в (U+0432) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no е (U+0435) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no д (U+0434) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no е (U+0435) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no т (U+0442) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no к (U+043A) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no с (U+0441) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no и (U+0438) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no т (U+0442) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no у (U+0443) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no а (U+0430) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no ц (U+0446) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no и (U+0438) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no и (U+0438) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no к (U+043A) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no о (U+043E) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no г (U+0433) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no д (U+0434) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no а (U+0430) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no о (U+043E) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no д (U+0434) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no н (U+043D) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no о (U+043E) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no с (U+0441) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no е (U+0435) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no т (U+0442) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no е (U+0435) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no в (U+0432) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no о (U+043E) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no е (U+0435) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no п (U+043F) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no о (U+043E) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no д (U+0434) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no к (U+043A) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no л (U+043B) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no ю (U+044E) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no ч (U+0447) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no е (U+0435) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no н (U+043D) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no и (U+0438) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no е (U+0435) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no м (U+043C) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no о (U+043E) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no ж (U+0436) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no е (U+0435) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no т (U+0442) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no б (U+0431) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no ы (U+044B) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no т (U+0442) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no ь (U+044C) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no т (U+0442) in font [lmroman12-italic]:mapping=te
+x-text;!
+Missing character: There is no о (U+043E) in font [lmroman12-italic]:mapping=te
+x-text;!
+Missing character: There is no л (U+043B) in font [lmroman12-italic]:mapping=te
+x-text;!
+Missing character: There is no ь (U+044C) in font [lmroman12-italic]:mapping=te
+x-text;!
+Missing character: There is no к (U+043A) in font [lmroman12-italic]:mapping=te
+x-text;!
+Missing character: There is no о (U+043E) in font [lmroman12-italic]:mapping=te
+x-text;!
+Missing character: There is no п (U+043F) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no о (U+043E) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no т (U+0442) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no р (U+0440) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no е (U+0435) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no б (U+0431) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no и (U+0438) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no т (U+0442) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no е (U+0435) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no л (U+043B) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no е (U+0435) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no м (U+043C) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no и (U+0438) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no л (U+043B) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no и (U+0438) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no т (U+0442) in font [lmroman12-italic]:mapping=te
+x-text;!
+Missing character: There is no о (U+043E) in font [lmroman12-italic]:mapping=te
+x-text;!
+Missing character: There is no л (U+043B) in font [lmroman12-italic]:mapping=te
+x-text;!
+Missing character: There is no ь (U+044C) in font [lmroman12-italic]:mapping=te
+x-text;!
+Missing character: There is no к (U+043A) in font [lmroman12-italic]:mapping=te
+x-text;!
+Missing character: There is no о (U+043E) in font [lmroman12-italic]:mapping=te
+x-text;!
+Missing character: There is no и (U+0438) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no з (U+0437) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no д (U+0434) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no а (U+0430) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no т (U+0442) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no е (U+0435) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no л (U+043B) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no е (U+0435) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no м (U+043C) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no н (U+043D) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no а (U+0430) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no н (U+043D) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no е (U+0435) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no с (U+0441) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no к (U+043A) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no о (U+043E) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no л (U+043B) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no ь (U+044C) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no к (U+043A) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no и (U+0438) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no х (U+0445) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no т (U+0442) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no е (U+0435) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no м (U+043C) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no а (U+0430) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no х (U+0445) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no о (U+043E) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no д (U+0434) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no н (U+043D) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no о (U+043E) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no в (U+0432) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no р (U+0440) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no е (U+0435) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no м (U+043C) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no е (U+0435) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no н (U+043D) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no н (U+043D) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no о (U+043E) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no Х (U+0425) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no р (U+0440) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no а (U+0430) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no н (U+043D) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no и (U+0438) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no т (U+0442) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no ь (U+044C) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no р (U+0440) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no о (U+043E) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no л (U+043B) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no ь (U+044C) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no у (U+0443) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no з (U+0437) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no л (U+043B) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no а (U+0430) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no д (U+0434) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no о (U+043E) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no л (U+043B) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no ж (U+0436) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no е (U+0435) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no н (U+043D) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no к (U+043A) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no л (U+043B) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no а (U+0430) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no с (U+0441) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no с (U+0441) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no Т (U+0422) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no о (U+043E) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no г (U+0433) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no д (U+0434) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no а (U+0430) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no о (U+043E) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no д (U+0434) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no и (U+0438) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no н (U+043D) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no о (U+043E) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no б (U+0431) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no ъ (U+044A) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no е (U+0435) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no к (U+043A) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no т (U+0442) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no м (U+043C) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no о (U+043E) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no ж (U+0436) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no е (U+0435) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no т (U+0442) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no б (U+0431) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no ы (U+044B) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no т (U+0442) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no ь (U+044C) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no п (U+043F) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no о (U+043E) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no т (U+0442) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no р (U+0440) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no е (U+0435) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no б (U+0431) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no и (U+0438) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no т (U+0442) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no е (U+0435) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no л (U+043B) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no е (U+0435) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no м (U+043C) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no в (U+0432) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no о (U+043E) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no д (U+0434) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no н (U+043D) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no о (U+043E) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no й (U+0439) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no т (U+0442) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no е (U+0435) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no м (U+043C) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no е (U+0435) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no и (U+0438) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no и (U+0438) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no з (U+0437) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no д (U+0434) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no а (U+0430) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no т (U+0442) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no е (U+0435) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no л (U+043B) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no е (U+0435) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no м (U+043C) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no в (U+0432) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no д (U+0434) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no р (U+0440) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no у (U+0443) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no г (U+0433) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no о (U+043E) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no й (U+0439) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no П (U+041F) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no а (U+0430) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no П (U+041F) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no а (U+0430) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no П (U+041F) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no а (U+0430) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no т (U+0442) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no т (U+0442) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no е (U+0435) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no р (U+0440) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no н (U+043D) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no Д (U+0414) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no е (U+0435) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no к (U+043A) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no о (U+043E) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no р (U+0440) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no а (U+0430) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no т (U+0442) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no о (U+043E) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no р (U+0440) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no о (U+043E) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no б (U+0431) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no е (U+0435) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no с (U+0441) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no п (U+043F) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no е (U+0435) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no ч (U+0447) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no и (U+0438) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no в (U+0432) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no а (U+0430) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no е (U+0435) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no т (U+0442) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no л (U+043B) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no и (U+0438) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no н (U+043D) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no е (U+0435) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no й (U+0439) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no н (U+043D) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no о (U+043E) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no е (U+0435) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no м (U+043C) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no а (U+0430) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no с (U+0441) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no ш (U+0448) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no т (U+0442) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no а (U+0430) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no б (U+0431) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no и (U+0438) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no р (U+0440) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no о (U+043E) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no в (U+0432) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no а (U+0430) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no н (U+043D) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no и (U+0438) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no е (U+0435) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no ф (U+0444) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no у (U+0443) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no н (U+043D) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no к (U+043A) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no ц (U+0446) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no и (U+0438) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no о (U+043E) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no н (U+043D) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no а (U+0430) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no л (U+043B) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no ь (U+044C) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no н (U+043D) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no о (U+043E) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no г (U+0433) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no о (U+043E) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no н (U+043D) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no а (U+0430) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no б (U+0431) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no о (U+043E) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no р (U+0440) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no а (U+0430) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no п (U+043F) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no р (U+0440) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no о (U+043E) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no т (U+0442) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no о (U+043E) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no к (U+043A) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no о (U+043E) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no л (U+043B) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no а (U+0430) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no п (U+043F) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no о (U+043E) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no з (U+0437) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no в (U+0432) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no о (U+043E) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no л (U+043B) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no я (U+044F) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no я (U+044F) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no в (U+0432) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no р (U+0440) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no а (U+0430) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no н (U+043D) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no т (U+0442) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no а (U+0430) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no й (U+0439) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no м (U+043C) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no е (U+0435) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no к (U+043A) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no о (U+043E) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no н (U+043D) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no ф (U+0444) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no и (U+0438) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no г (U+0433) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no у (U+0443) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no р (U+0440) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no и (U+0438) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no р (U+0440) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no о (U+043E) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no в (U+0432) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no а (U+0430) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no т (U+0442) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no ь (U+044C) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no с (U+0441) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no т (U+0442) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no е (U+0435) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no к (U+043A) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no п (U+043F) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no о (U+043E) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no д (U+0434) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no к (U+043A) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no о (U+043E) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no н (U+043D) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no к (U+043A) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no р (U+0440) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no е (U+0435) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no т (U+0442) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no н (U+043D) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no ы (U+044B) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no й (U+0439) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no у (U+0443) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no з (U+0437) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no е (U+0435) in font [lmroman12-regular]:mapping=t
+ex-text;!
+Missing character: There is no л (U+043B) in font [lmroman12-regular]:mapping=t
+ex-text;!
+[17] [18]
 The property list \polyglossia@langsetup contains the pairs (without outer
 braces):
 >  {latex/script}  =>  {latin}
@@ -4155,7 +5178,7 @@ The property list \__xpg_alias contains the pairs (without outer braces):
 >  {newzealand/target}  =>  {english}
 >  {newzealand/variant}  =>  {newzealand}
 >  {newzealand/options}  =>  {variant=newzealand}.
- [18] (./inz.aux
+ [19] (./inz.aux
 LaTeX Info: Redefining \rmfamily on input line 4.
 LaTeX Info: Redefining \sffamily on input line 4.
 LaTeX Info: Redefining \ttfamily on input line 4.
@@ -4169,4 +5192,4 @@ Here is how much of TeX's memory you used:
  702 hyphenation exceptions out of 8191
  104i,11n,136p,1000b,479s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on inz.pdf (19 pages).
+Output written on inz.pdf (20 pages).
