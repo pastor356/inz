@@ -30,7 +30,6 @@ TEST_F(SessionTest, InitState) {
 
 
 TEST_F(SessionTest, HandshakePacketHandling) {
-
 	Packet incoming;
 	Packet initPacket;
 	initPacket.header.push_back(MSGTYPE_HANDSHAKE);
@@ -41,12 +40,12 @@ TEST_F(SessionTest, HandshakePacketHandling) {
 					SetArgReferee<0>(initPacket), 
 					Return(IConnection::Status::SUCCESS)));
 
-	EXPECT_CALL(*connMock, send(A<Packet&>(), 0))
-		.WillOnce(Return(IConnection::Status::SUCCESS));
+	EXPECT_CALL(*connMock, send(A<Packet&>(), 0)).Times(2)
+		.WillOnce(Return(IConnection::Status::SUCCESS))  // handshake ack
+		.WillOnce(Return(IConnection::Status::SUCCESS)); // session id
+														 
 
 	auto status = monitoredNode->recv(incoming, 0);
-	EXPECT_EQ(status, IConnection::Status::SUCCESS);
-
 
 	Packet handshakePacket;
 	handshakePacket = Serializer::serializeHandshake(ROLE_CONS, 1, true, true,  

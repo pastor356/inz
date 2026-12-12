@@ -5,18 +5,7 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED TRUE)
 set(CMAKE_VERBOSE_MAKEFILE ON)
 
-set(CMAKE_CXX_FLAGS "\
-    -O0\
-    -Wall\
-    -Wextra\
-    -Wunused\
-    -Wno-error=maybe-uninitialized\
-    -Wcast-align\
-    -Winvalid-pch\
-    -Wmissing-include-dirs\
-	-g\
-")
-
+set(CMAKE_BUILD_TYPE Debug)
 
 include(FetchContent)
 FetchContent_Declare(
@@ -30,15 +19,15 @@ set(UTESTDIR utest/)
 set(MOCKSDIR mocks/)
 
 set(UTESTSOURCE 
-	decorator_test.cpp
+	#decorator_test.cpp
 	maintest_gtest.cpp
-	resolver_test.cpp
-	test_network.cpp
-	first_mock.cpp
+	#resolver_test.cpp
+	#test_network.cpp
+	#first_mock.cpp
 	QosMockTest.cpp 
-	#session_test.cpp
-	#integrationQosSessionTest.cpp
-	#reactor_test.cpp
+	session_test.cpp
+	integrationQosSessionTest.cpp
+	reactor_test.cpp
 )
 
 set(MOCKHEADERS

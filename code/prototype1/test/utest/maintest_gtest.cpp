@@ -2,7 +2,7 @@
 #include "ConsoleLogger.hpp"
 
 int main(int argc, char* argv[]) {
-	enableLogger();
+	//enableLogger();
 	configureLogger("Test");
 
 	testing::InitGoogleTest(&argc, argv);

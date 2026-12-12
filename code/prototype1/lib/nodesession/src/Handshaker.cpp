@@ -89,7 +89,6 @@ IConnection::Status Handshaker::recv(Packet& packet, int flag) {
 			logError << "Handshaker::recv() failed: context ptr is nullptr";
 	}
 
-
 	return(status);
 }
 

@@ -5,6 +5,7 @@ MessageRouter::MessageRouter(std::shared_ptr<Reactor> poll,
 	reactor{poll}, dataAccessor{dataStorage}, recvFlag{recvflag}, sendFlag{sendflag} {}
 
 
+
 void MessageRouter::handleRead(std::shared_ptr<IStateContext> node) {
 	const char* methodName = "MessageRouter::handleRead(std::shared_ptr<IStateContext>)";
 	Packet packet; 

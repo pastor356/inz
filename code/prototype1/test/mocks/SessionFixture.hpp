@@ -25,17 +25,20 @@ public:
 	std::shared_ptr<IStateContext> monitoredNode;
 	std::shared_ptr<IConnectionHandler> state;
 	std::shared_ptr<NodeRegistry> nodeRegistry;
+	std::shared_ptr<TimerQueue> timer;
+
 
 	SessionTest() {
 		owner = std::make_unique<StrictMock<ConnectionMock>>();
 		connMock = owner.get();
 
+		timer = std::make_shared<TimerQueue>();
 
 		dataAccessor = std::make_shared<CacheAccessor>();
 		nodeRegistry = std::make_shared<NodeRegistry>();
 
 		state = std::make_shared<InitialState>(std::move(owner));
-		monitoredNode = std::make_shared<MonitoredNode>(state, dataAccessor, nodeRegistry);
+		monitoredNode = std::make_shared<MonitoredNode>(state, dataAccessor, nodeRegistry, timer);
 
 		state->setContext(monitoredNode);
 	}

@@ -18,6 +18,7 @@ public:
 	std::shared_ptr<EventHandler>		messageRouter;
 	std::shared_ptr<EventHandler>		acceptorSocket;
 	std::shared_ptr<EventHandler>		nodeInitializer;
+	std::shared_ptr<IDataAccessor>		dataAccessor;
 
 	std::shared_ptr<Reactor>			reactor;
 	std::shared_ptr<StrictMock<PollMock>>	demux;
@@ -34,8 +35,10 @@ public:
 		demux = std::make_shared<StrictMock<PollMock>>();
 		dispatcher = std::make_shared<Invoker>();
 		reactor = std::make_shared<Reactor>(demux, dispatcher);
+		dataAccessor = std::make_shared<CacheAccessor>();
 
-		messageRouter = std::make_shared<MessageRouter>(reactor);
+
+		messageRouter = std::make_shared<MessageRouter>(reactor, dataAccessor);
 		nodeInitializer = std::make_shared<NodeInitializer>(reactor, messageRouter);
 		acceptorNode = std::make_shared<AcceptorNode>(std::move(sockMock));
 

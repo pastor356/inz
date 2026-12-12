@@ -28,10 +28,7 @@ IConnection::Status Qos1::recv(Packet& packet, int flag) const {
 
 	auto pending = parseMsg(packet);
 
-	if(!pending) {
-		return(IConnection::Status::ERROR);
-	}
-
+	if(!pending) return(IConnection::Status::ERROR);
 	
 	if(pending->msgType == MsgType::DATA) {
 		status = sendPubAck(pending->packetId);

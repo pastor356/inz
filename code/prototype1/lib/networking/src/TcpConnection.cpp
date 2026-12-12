@@ -62,7 +62,7 @@ std::string TcpConnection::sock_ntop() const {
 
 			if(inet_ntop(AF_INET, &sin->sin_addr, res, MAXLINE) != NULL) {
 					return(std::string{res});
-			}
+			} else return(std::string{});
 
 			break;
 		} case AF_INET6: {
@@ -70,7 +70,7 @@ std::string TcpConnection::sock_ntop() const {
 
 			if(inet_ntop(AF_INET6, &sin6->sin6_addr, res, MAXLINE) != NULL) {
 					return(std::string{res});
-			}
+			} else return(std::string{});
 
 			break;
 		} default: {
@@ -214,14 +214,14 @@ IConnection::Status TcpConnection::recv(Packet& packet, int flag) const {
 IConnection::Status TcpConnection::recvHeader(std::vector<uint8_t>& header, int flag) const {
 	std::string tmp;
 	size_t headerSize;
-	tmp.resize(2);
+	tmp.resize(sizeof(headerSize));
 
 	auto status = this->recv(tmp, sizeof(headerSize), flag);
 
 	if(status != IConnection::Status::SUCCESS)
 		return(status);
 
-	headerSize = (size_t)*(tmp.data());
+	std::memcpy(&headerSize, tmp.data(), sizeof(headerSize));
 	tmp.clear();
 
 	status = this->recv(tmp, headerSize, 0);

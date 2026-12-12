@@ -27,7 +27,7 @@ DBStatus DatabaseAccessor::append(Sample const& sample) {
 
     try {
         auto point = influxdb::Point{std::string{sample.topic}}
-            .addField("value", static_cast<long long>(sample.value))
+            .addField("value", static_cast<double>(sample.value))
             .setTimestamp(sample.timePoint);
 
         connection->write(std::move(point));

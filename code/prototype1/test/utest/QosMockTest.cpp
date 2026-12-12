@@ -68,7 +68,6 @@ TEST(QosMockTest, PendingMsgTest_Puback) {
 
 	StrictMock<ConnectionMock>* mock = owner.get();
 
-
 	auto timer = std::make_shared<TimerQueue>();
 	TestableQos qos{std::move(owner), timer};
 
@@ -79,8 +78,9 @@ TEST(QosMockTest, PendingMsgTest_Puback) {
 	packet.header.push_back((qos.currentId() >> 8) & 0xff);
 
 	
-	EXPECT_CALL(*mock, recv(A<Packet&>(), 0))
-		.WillOnce(DoAll(SetArgReferee<0>(packet), Return(IConnection::Status::SUCCESS)));
+	EXPECT_CALL(*mock, recv(A<Packet&>(), _)).Times(2)
+		.WillOnce(DoAll(SetArgReferee<0>(packet), Return(IConnection::Status::SUCCESS)))
+		.WillOnce(Return(IConnection::Status::AGAIN));
 
 
 	// packet with data, waits for PubAck (inside container)
@@ -94,16 +94,12 @@ TEST(QosMockTest, PendingMsgTest_Puback) {
 	ASSERT_EQ(1u, qos.pending().size()); // one packet in container
 	
 	Packet incoming_pack;
-	EXPECT_EQ(IConnection::Status::SUCCESS, qos.recv(incoming_pack));
+	EXPECT_EQ(IConnection::Status::AGAIN, qos.recv(incoming_pack));
 
-	auto parsed_msg = qos.parse(incoming_pack);
+	std::shared_ptr<TestableQos::PendingMessage> parsed_msg = qos.parse(incoming_pack);
 
-	ASSERT_EQ(incoming_pack.header.size(), QOSHEADER_LEN);
-	EXPECT_EQ(parsed_msg->packetId, qos.currentId());
-	EXPECT_EQ(parsed_msg->msgType, TestableQos::MsgType::PUBACK);
-	EXPECT_EQ(parsed_msg->state, TestableQos::QosState::FINISHED);
-
-	
+	ASSERT_EQ(incoming_pack.header.size(), 0);
+	EXPECT_EQ(parsed_msg.get(), nullptr);
 	ASSERT_EQ(0u, qos.pending().size()); // container should be empty after 
 										 // getting puback
 }

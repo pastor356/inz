@@ -17,7 +17,7 @@ public:
 			(std::unique_ptr<IConnection>, std::shared_ptr<IStateContext> ctx));
 
 	MOCK_METHOD(void, changeStateSession, 
-			(std::unique_ptr<IConnection>, std::shared_ptr<IStateContext>, UserAuth));
+			(std::unique_ptr<IConnection>, std::shared_ptr<IStateContext>, SessionConfig));
 
 	MOCK_METHOD(void, changeStateTerminated, 
 			(std::shared_ptr<IStateContext>, UserAuth));
@@ -33,4 +33,5 @@ public:
 	MOCK_METHOD(IConnection::Status, recv, (Packet&, int), (override));
 	MOCK_METHOD(IConnection::Status, send, (Packet&, int), (override));
 	MOCK_METHOD(bool, isInitialized, (), (const, override));
+	MOCK_METHOD(std::string, getTopic, (), (const, override));
 };

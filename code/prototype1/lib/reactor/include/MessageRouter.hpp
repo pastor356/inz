@@ -6,6 +6,7 @@
 #include "Reactor.hpp"
 
 
+#define TopicRole_Pos			0x1
 #define TOPICDATA_HEADERLEN		0x4
 #define MSGTYPE_TOPICDATA		(uint8_t)(0xa << MsgType_Pos)
 #define MSGTYPE_TOPICSUB		(uint8_t)(0xb << MsgType_Pos)
@@ -13,7 +14,6 @@
 
 class MessageRouter: public EventHandler {
 public:
-
 	struct DataHeader {
 		std::string topic;
 		uint16_t dataLen;
@@ -21,6 +21,7 @@ public:
 
 private:
 	using NodeSet = std::vector<std::shared_ptr<IStateContext>>;
+
 	std::weak_ptr<Reactor> reactor;
 	std::shared_ptr<IDataAccessor> dataAccessor; // todo
 

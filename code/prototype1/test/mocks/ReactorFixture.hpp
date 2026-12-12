@@ -56,7 +56,6 @@ public:
 		sockOwner = std::make_unique<StrictMock<SocketMock>>();
 		sockMock = sockOwner.get();
 
-
 		dataAccessor = std::make_shared<CacheAccessor>();
 		nodeRegistry = std::make_shared<NodeRegistry>();
 		//state = std::make_shared<InitialState>(std::move(owner));
@@ -66,13 +65,14 @@ public:
 		waiter = std::make_unique<StrictMock<WaiterMock>>();
 		waiterPtr = waiter.get();
 
-		EXPECT_CALL(*waiterPtr, create()).WillOnce(Return(0));
+		waiter->create();
 
 		poller = std::make_shared<Demultiplexer>(std::move(waiter));
+
 		dispatcher = std::make_shared<Invoker>();
 		reactor = std::make_shared<Reactor>(poller, dispatcher);
 
-		messageRouter = std::make_shared<MessageRouter>(reactor);
+		messageRouter = std::make_shared<MessageRouter>(reactor, dataAccessor);
 		nodeInitializer = std::make_shared<NodeInitializer>(reactor, messageRouter);
 
 		acceptorNode = std::make_shared<AcceptorNode>(std::move(sockOwner));

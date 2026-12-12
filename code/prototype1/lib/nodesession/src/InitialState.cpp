@@ -10,6 +10,8 @@ IConnection::Status InitialState::recv(Packet& packet, int flag) {
 
 	auto status = connection->recv(packet, flag);
 
+	if(packet.header.size() == 0) return(IConnection::Status::ERROR);
+
 	logInfo << std::string{"InitialState::recv(): got package "} + 
 		std::to_string(packet.header.size()) + " and " + 
 		std::to_string(packet.payload.size());

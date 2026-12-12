@@ -24,7 +24,6 @@ Session::Session(std::unique_ptr<IConnection> conn, std::shared_ptr<IStateContex
 	Packet packet;
 	packet.payload.resize(sizeof(thisSessionId));
 	memcpy(packet.payload.data(), &thisSessionId, sizeof(thisSessionId)); // UNSAFE
-
 	connection->send(packet);
 }
 

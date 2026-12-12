@@ -32,7 +32,6 @@ int main(int argc, char* argv[]) {
 	sigemptyset(&act.sa_mask);
 	sigaction(SIGINT, &act, NULL);
 
-	enableLogger();
 	
 	auto db = std::make_shared<DatabaseAccessor>(
 				 std::string{"http://localhost:8086?db=consAppDB"});
@@ -43,7 +42,7 @@ int main(int argc, char* argv[]) {
 				SocketParams{AF_INET, SOCK_STREAM, SockRole::CLI, true}));
 
 
-	auto conn = socket->connect(resolver.resolve("127.0.0.1", "4242", 
+	auto conn = socket->connect(resolver.resolve("192.168.0.228", "4242", 
 				SocketParams{AF_INET, SOCK_STREAM, SockRole::CLI, true}));
 
 
@@ -66,7 +65,11 @@ int main(int argc, char* argv[]) {
 	
 	conn->send(packet); // Handshake
 	Packet incoming;
-	conn->recv(incoming); // handshake ack
+
+	while(1) {
+		auto status = conn->recv(incoming, MSG_DONTWAIT); // handshake ack
+		if(status == IConnection::Status::SUCCESS) break;
+	}
 
 	conn = std::make_unique<Qos1>(std::move(conn), timer);
 

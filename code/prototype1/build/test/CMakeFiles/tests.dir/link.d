@@ -3,11 +3,10 @@ tests: \
   /usr/lib/gcc/x86_64-redhat-linux/15/../../../../lib64/crti.o \
   /usr/lib/gcc/x86_64-redhat-linux/15/crtbegin.o \
   CMakeFiles/tests.dir/utest/maintest_gtest.cpp.o \
-  CMakeFiles/tests.dir/utest/decorator_test.cpp.o \
-  CMakeFiles/tests.dir/utest/resolver_test.cpp.o \
-  CMakeFiles/tests.dir/utest/test_network.cpp.o \
-  CMakeFiles/tests.dir/utest/first_mock.cpp.o \
   CMakeFiles/tests.dir/utest/QosMockTest.cpp.o \
+  CMakeFiles/tests.dir/utest/session_test.cpp.o \
+  CMakeFiles/tests.dir/utest/integrationQosSessionTest.cpp.o \
+  CMakeFiles/tests.dir/utest/reactor_test.cpp.o \
   ../lib/reactor/libreactor.so \
   ../lib/libgtest_main.so.1.12.1 \
   ../lib/libgmock.so.1.12.1 \
@@ -55,15 +54,13 @@ tests: \
 
 CMakeFiles/tests.dir/utest/maintest_gtest.cpp.o:
 
-CMakeFiles/tests.dir/utest/decorator_test.cpp.o:
-
-CMakeFiles/tests.dir/utest/resolver_test.cpp.o:
-
-CMakeFiles/tests.dir/utest/test_network.cpp.o:
-
-CMakeFiles/tests.dir/utest/first_mock.cpp.o:
-
 CMakeFiles/tests.dir/utest/QosMockTest.cpp.o:
+
+CMakeFiles/tests.dir/utest/session_test.cpp.o:
+
+CMakeFiles/tests.dir/utest/integrationQosSessionTest.cpp.o:
+
+CMakeFiles/tests.dir/utest/reactor_test.cpp.o:
 
 ../lib/reactor/libreactor.so:
 

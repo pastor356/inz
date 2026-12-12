@@ -5,17 +5,6 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED TRUE)
 set(CMAKE_VERBOSE_MAKEFILE ON)
 
-set(CMAKE_CXX_FLAGS "\
-	-O0\
-	-Wall\
-	-Wextra\
-	-Wunused\
-	-Wno-error=maybe-uninitialized\
-	-Wcast-align\
-	-Winvalid-pch\
-	-Wmissing-include-dirs\
-	-g\
-")
 
 
 set(INCLUDEDIR include/)

@@ -11,7 +11,7 @@ enum class DBStatus: uint8_t {
 
 struct Sample {
 	std::string topic{};
-	uint64_t value{};
+	double value{};
 	std::chrono::system_clock::time_point timePoint{};
 };
 

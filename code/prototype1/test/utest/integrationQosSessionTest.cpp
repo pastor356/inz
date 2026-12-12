@@ -27,10 +27,11 @@ TEST_F(SessionTest, TransitionToSession) {
 	);
 
 	Packet sendPack;
-	EXPECT_CALL(*connMock, send(A<Packet&>(), 0))
+	EXPECT_CALL(*connMock, send(A<Packet&>(), 0)).Times(3)
 		.WillOnce(DoAll(SaveArg<0>(&sendPack), // actual message
 					Return(IConnection::Status::SUCCESS)))
-		.WillOnce(Return(IConnection::Status::SUCCESS)); // ack in Handshaker::recv()
+		.WillOnce(Return(IConnection::Status::SUCCESS)) // ack in Handshaker::recv()
+		.WillOnce(Return(IConnection::Status::SUCCESS)); // sessionId in Session::Session
 	
 	monitoredNode->send(packet, 0);
 
@@ -58,12 +59,16 @@ TEST_F(SessionTest, TransitionToTerminated) {
 
 	SessionConfig sc{};
 	sc.authData = auth;
+	
+	EXPECT_CALL(*connMock, send(A<Packet&>(), 0)).Times(2)
+		.WillOnce(Return(IConnection::Status::SUCCESS)) // to terminated
+		.WillOnce(Return(IConnection::Status::ERROR)); // sessionId (in changeStateSession)
+
 	monitoredNode->changeStateSession(state->getConnection(), monitoredNode, sc);
 
 	auto* session = dynamic_cast<Session*>(monitoredNode->getHandler());
+	EXPECT_NE(session, nullptr);
 
-	EXPECT_CALL(*connMock, send(A<Packet&>(), 0))
-		.WillOnce(Return(IConnection::Status::ERROR));
 
 	Packet dummy;
 	dummy.header.push_back(33);
@@ -86,7 +91,11 @@ TEST_F(SessionTest, TransitionTerminatedToSession) {
 	auth.password = std::move(std::string{"password"});
 	auth.secret = std::move(std::string{"secret"});
 	auth.rights = RIGHTS_USR;
-	nodeRegistry->addSession(300, auth);
+
+	SessionConfig sessConf;
+	sessConf.authData = auth;
+
+	nodeRegistry->addSession(300, sessConf);
 
 	monitoredNode->changeStateTerminated(monitoredNode, auth);
 
@@ -95,6 +104,8 @@ TEST_F(SessionTest, TransitionTerminatedToSession) {
 		.WillOnce(DoAll(SetArgReferee<0>(reconnectPack),
 				Return(IConnection::Status::SUCCESS)));
 
+	EXPECT_CALL(*connMock, send(A<Packet&>(), 0))
+		.WillOnce(Return(IConnection::Status::SUCCESS));
 
 	(monitoredNode->getHandler())->setConnection(state->getConnection());
 
@@ -131,7 +142,8 @@ TEST_F(SessionTest, TransitionInitToSession) {
 		.WillOnce(DoAll(SetArgReferee<0>(handshake),
 					Return(IConnection::Status::SUCCESS)));
 
-	EXPECT_CALL(*connMock, send(A<Packet&>(), 0))
+	EXPECT_CALL(*connMock, send(A<Packet&>(), 0)).Times(2)
+		.WillOnce(Return(IConnection::Status::SUCCESS))
 		.WillOnce(Return(IConnection::Status::SUCCESS));
 
 	monitoredNode->recv(incoming, 0);

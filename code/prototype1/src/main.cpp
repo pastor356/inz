@@ -48,7 +48,7 @@ int main() {
 
 	Resolver resolver;
 	std::unique_ptr<ISocket> tcpSocket = std::make_unique<TcpSocket>(
-			resolver.resolve("127.0.0.1", "4242", 
+			resolver.resolve("192.168.0.228", "4242", 
 				SocketParams{AF_INET, SOCK_STREAM, SockRole::SERV, true}));
 
 	tcpSocket->bind();
@@ -61,9 +61,12 @@ int main() {
 		std::make_shared<Demultiplexer>(std::make_unique<EPollWaiter>());
 
 	std::shared_ptr<IInvoker> dispatcher = std::make_shared<Invoker>();
+
 	reactor = std::make_shared<Reactor>(poller, dispatcher);
 
-	std::shared_ptr<EventHandler> messageRouter = std::make_shared<MessageRouter>(reactor, dataAccessor);
+	std::shared_ptr<EventHandler> messageRouter = 
+		std::make_shared<MessageRouter>(reactor, dataAccessor);
+
 	std::shared_ptr<EventHandler> nodeInitializer = std::make_shared<NodeInitializer>(reactor,
 		messageRouter);
 
@@ -80,6 +83,7 @@ int main() {
 
 	reactor->registerNode(timer, timerHandler);
 	reactor->registerNode(acceptorNode, acceptorSocket);
+
 	reactor->run();
 
 	return(0);

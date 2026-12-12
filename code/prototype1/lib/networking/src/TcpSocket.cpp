@@ -224,7 +224,7 @@ std::string TcpSocket::sock_ntop() const {
 
 			if(inet_ntop(AF_INET, &sin->sin_addr, res, MAXLINE) != NULL) {
 				return(std::string{res} + ":" + std::to_string(ntohs(sin->sin_port)));
-			}
+			} else return(std::string{});
 
 			break;
 		} case AF_INET6: {
@@ -232,7 +232,7 @@ std::string TcpSocket::sock_ntop() const {
 
 			if(inet_ntop(AF_INET6, &sin6->sin6_addr, res, MAXLINE) != NULL) {
 				return(std::string{res} + ":" + std::to_string(ntohs(sin6->sin6_port)));
-			}
+			} else return(std::string{});
 
 			break;
 		} default: {
@@ -241,35 +241,4 @@ std::string TcpSocket::sock_ntop() const {
 		}
 	}
 }
-
-/*
-std::string TcpSocket::sock_ntop(struct addrinto* ai) const {
-	char res[MAXLINE];
-
-	struct sockaddr* address = ai->ai_addr;
-
-	switch(address->sa_family) {
-		case AF_INET: {
-			auto *sin = reinterpret_cast<const struct sockaddr_in*>(address);
-
-			if(inet_ntop(AF_INET, &sin->sin_addr, res, MAXLINE) != NULL) {
-				return(std::string{res} + ":" + std::to_string(ntohs(sin->sin_port)));
-			}
-
-			break;
-		} case AF_INET6: {
-			 auto *sin6 = reinterpret_cast<const struct sockaddr_in6*>(address);
-
-			if(inet_ntop(AF_INET6, &sin6->sin6_addr, res, MAXLINE) != NULL) {
-				return(std::string{res} + ":" + std::to_string(ntohs(sin6->sin6_port)));
-			}
-
-			break;
-		} default: {
-			printf("%s: unknown sa_family\n", __func__);
-			return(std::string{});
-		}
-	}
-}
-*/
 

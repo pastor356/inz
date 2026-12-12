@@ -202,53 +202,29 @@ utest/QosMockTest.cpp.s:
 	cd /home/pastor/Public/books/VI_sem/inz/code/prototype1/build && $(MAKE) $(MAKESILENT) -f test/CMakeFiles/tests.dir/build.make test/CMakeFiles/tests.dir/utest/QosMockTest.cpp.s
 .PHONY : utest/QosMockTest.cpp.s
 
-utest/decorator_test.o: utest/decorator_test.cpp.o
-.PHONY : utest/decorator_test.o
+utest/integrationQosSessionTest.o: utest/integrationQosSessionTest.cpp.o
+.PHONY : utest/integrationQosSessionTest.o
 
 # target to build an object file
-utest/decorator_test.cpp.o:
-	cd /home/pastor/Public/books/VI_sem/inz/code/prototype1/build && $(MAKE) $(MAKESILENT) -f test/CMakeFiles/tests.dir/build.make test/CMakeFiles/tests.dir/utest/decorator_test.cpp.o
-.PHONY : utest/decorator_test.cpp.o
+utest/integrationQosSessionTest.cpp.o:
+	cd /home/pastor/Public/books/VI_sem/inz/code/prototype1/build && $(MAKE) $(MAKESILENT) -f test/CMakeFiles/tests.dir/build.make test/CMakeFiles/tests.dir/utest/integrationQosSessionTest.cpp.o
+.PHONY : utest/integrationQosSessionTest.cpp.o
 
-utest/decorator_test.i: utest/decorator_test.cpp.i
-.PHONY : utest/decorator_test.i
-
-# target to preprocess a source file
-utest/decorator_test.cpp.i:
-	cd /home/pastor/Public/books/VI_sem/inz/code/prototype1/build && $(MAKE) $(MAKESILENT) -f test/CMakeFiles/tests.dir/build.make test/CMakeFiles/tests.dir/utest/decorator_test.cpp.i
-.PHONY : utest/decorator_test.cpp.i
-
-utest/decorator_test.s: utest/decorator_test.cpp.s
-.PHONY : utest/decorator_test.s
-
-# target to generate assembly for a file
-utest/decorator_test.cpp.s:
-	cd /home/pastor/Public/books/VI_sem/inz/code/prototype1/build && $(MAKE) $(MAKESILENT) -f test/CMakeFiles/tests.dir/build.make test/CMakeFiles/tests.dir/utest/decorator_test.cpp.s
-.PHONY : utest/decorator_test.cpp.s
-
-utest/first_mock.o: utest/first_mock.cpp.o
-.PHONY : utest/first_mock.o
-
-# target to build an object file
-utest/first_mock.cpp.o:
-	cd /home/pastor/Public/books/VI_sem/inz/code/prototype1/build && $(MAKE) $(MAKESILENT) -f test/CMakeFiles/tests.dir/build.make test/CMakeFiles/tests.dir/utest/first_mock.cpp.o
-.PHONY : utest/first_mock.cpp.o
-
-utest/first_mock.i: utest/first_mock.cpp.i
-.PHONY : utest/first_mock.i
+utest/integrationQosSessionTest.i: utest/integrationQosSessionTest.cpp.i
+.PHONY : utest/integrationQosSessionTest.i
 
 # target to preprocess a source file
-utest/first_mock.cpp.i:
-	cd /home/pastor/Public/books/VI_sem/inz/code/prototype1/build && $(MAKE) $(MAKESILENT) -f test/CMakeFiles/tests.dir/build.make test/CMakeFiles/tests.dir/utest/first_mock.cpp.i
-.PHONY : utest/first_mock.cpp.i
+utest/integrationQosSessionTest.cpp.i:
+	cd /home/pastor/Public/books/VI_sem/inz/code/prototype1/build && $(MAKE) $(MAKESILENT) -f test/CMakeFiles/tests.dir/build.make test/CMakeFiles/tests.dir/utest/integrationQosSessionTest.cpp.i
+.PHONY : utest/integrationQosSessionTest.cpp.i
 
-utest/first_mock.s: utest/first_mock.cpp.s
-.PHONY : utest/first_mock.s
+utest/integrationQosSessionTest.s: utest/integrationQosSessionTest.cpp.s
+.PHONY : utest/integrationQosSessionTest.s
 
 # target to generate assembly for a file
-utest/first_mock.cpp.s:
-	cd /home/pastor/Public/books/VI_sem/inz/code/prototype1/build && $(MAKE) $(MAKESILENT) -f test/CMakeFiles/tests.dir/build.make test/CMakeFiles/tests.dir/utest/first_mock.cpp.s
-.PHONY : utest/first_mock.cpp.s
+utest/integrationQosSessionTest.cpp.s:
+	cd /home/pastor/Public/books/VI_sem/inz/code/prototype1/build && $(MAKE) $(MAKESILENT) -f test/CMakeFiles/tests.dir/build.make test/CMakeFiles/tests.dir/utest/integrationQosSessionTest.cpp.s
+.PHONY : utest/integrationQosSessionTest.cpp.s
 
 utest/maintest_gtest.o: utest/maintest_gtest.cpp.o
 .PHONY : utest/maintest_gtest.o
@@ -274,53 +250,53 @@ utest/maintest_gtest.cpp.s:
 	cd /home/pastor/Public/books/VI_sem/inz/code/prototype1/build && $(MAKE) $(MAKESILENT) -f test/CMakeFiles/tests.dir/build.make test/CMakeFiles/tests.dir/utest/maintest_gtest.cpp.s
 .PHONY : utest/maintest_gtest.cpp.s
 
-utest/resolver_test.o: utest/resolver_test.cpp.o
-.PHONY : utest/resolver_test.o
+utest/reactor_test.o: utest/reactor_test.cpp.o
+.PHONY : utest/reactor_test.o
 
 # target to build an object file
-utest/resolver_test.cpp.o:
-	cd /home/pastor/Public/books/VI_sem/inz/code/prototype1/build && $(MAKE) $(MAKESILENT) -f test/CMakeFiles/tests.dir/build.make test/CMakeFiles/tests.dir/utest/resolver_test.cpp.o
-.PHONY : utest/resolver_test.cpp.o
+utest/reactor_test.cpp.o:
+	cd /home/pastor/Public/books/VI_sem/inz/code/prototype1/build && $(MAKE) $(MAKESILENT) -f test/CMakeFiles/tests.dir/build.make test/CMakeFiles/tests.dir/utest/reactor_test.cpp.o
+.PHONY : utest/reactor_test.cpp.o
 
-utest/resolver_test.i: utest/resolver_test.cpp.i
-.PHONY : utest/resolver_test.i
+utest/reactor_test.i: utest/reactor_test.cpp.i
+.PHONY : utest/reactor_test.i
 
 # target to preprocess a source file
-utest/resolver_test.cpp.i:
-	cd /home/pastor/Public/books/VI_sem/inz/code/prototype1/build && $(MAKE) $(MAKESILENT) -f test/CMakeFiles/tests.dir/build.make test/CMakeFiles/tests.dir/utest/resolver_test.cpp.i
-.PHONY : utest/resolver_test.cpp.i
+utest/reactor_test.cpp.i:
+	cd /home/pastor/Public/books/VI_sem/inz/code/prototype1/build && $(MAKE) $(MAKESILENT) -f test/CMakeFiles/tests.dir/build.make test/CMakeFiles/tests.dir/utest/reactor_test.cpp.i
+.PHONY : utest/reactor_test.cpp.i
 
-utest/resolver_test.s: utest/resolver_test.cpp.s
-.PHONY : utest/resolver_test.s
+utest/reactor_test.s: utest/reactor_test.cpp.s
+.PHONY : utest/reactor_test.s
 
 # target to generate assembly for a file
-utest/resolver_test.cpp.s:
-	cd /home/pastor/Public/books/VI_sem/inz/code/prototype1/build && $(MAKE) $(MAKESILENT) -f test/CMakeFiles/tests.dir/build.make test/CMakeFiles/tests.dir/utest/resolver_test.cpp.s
-.PHONY : utest/resolver_test.cpp.s
+utest/reactor_test.cpp.s:
+	cd /home/pastor/Public/books/VI_sem/inz/code/prototype1/build && $(MAKE) $(MAKESILENT) -f test/CMakeFiles/tests.dir/build.make test/CMakeFiles/tests.dir/utest/reactor_test.cpp.s
+.PHONY : utest/reactor_test.cpp.s
 
-utest/test_network.o: utest/test_network.cpp.o
-.PHONY : utest/test_network.o
+utest/session_test.o: utest/session_test.cpp.o
+.PHONY : utest/session_test.o
 
 # target to build an object file
-utest/test_network.cpp.o:
-	cd /home/pastor/Public/books/VI_sem/inz/code/prototype1/build && $(MAKE) $(MAKESILENT) -f test/CMakeFiles/tests.dir/build.make test/CMakeFiles/tests.dir/utest/test_network.cpp.o
-.PHONY : utest/test_network.cpp.o
+utest/session_test.cpp.o:
+	cd /home/pastor/Public/books/VI_sem/inz/code/prototype1/build && $(MAKE) $(MAKESILENT) -f test/CMakeFiles/tests.dir/build.make test/CMakeFiles/tests.dir/utest/session_test.cpp.o
+.PHONY : utest/session_test.cpp.o
 
-utest/test_network.i: utest/test_network.cpp.i
-.PHONY : utest/test_network.i
+utest/session_test.i: utest/session_test.cpp.i
+.PHONY : utest/session_test.i
 
 # target to preprocess a source file
-utest/test_network.cpp.i:
-	cd /home/pastor/Public/books/VI_sem/inz/code/prototype1/build && $(MAKE) $(MAKESILENT) -f test/CMakeFiles/tests.dir/build.make test/CMakeFiles/tests.dir/utest/test_network.cpp.i
-.PHONY : utest/test_network.cpp.i
+utest/session_test.cpp.i:
+	cd /home/pastor/Public/books/VI_sem/inz/code/prototype1/build && $(MAKE) $(MAKESILENT) -f test/CMakeFiles/tests.dir/build.make test/CMakeFiles/tests.dir/utest/session_test.cpp.i
+.PHONY : utest/session_test.cpp.i
 
-utest/test_network.s: utest/test_network.cpp.s
-.PHONY : utest/test_network.s
+utest/session_test.s: utest/session_test.cpp.s
+.PHONY : utest/session_test.s
 
 # target to generate assembly for a file
-utest/test_network.cpp.s:
-	cd /home/pastor/Public/books/VI_sem/inz/code/prototype1/build && $(MAKE) $(MAKESILENT) -f test/CMakeFiles/tests.dir/build.make test/CMakeFiles/tests.dir/utest/test_network.cpp.s
-.PHONY : utest/test_network.cpp.s
+utest/session_test.cpp.s:
+	cd /home/pastor/Public/books/VI_sem/inz/code/prototype1/build && $(MAKE) $(MAKESILENT) -f test/CMakeFiles/tests.dir/build.make test/CMakeFiles/tests.dir/utest/session_test.cpp.s
+.PHONY : utest/session_test.cpp.s
 
 # Help Target
 help:
@@ -338,21 +314,18 @@ help:
 	@echo "... utest/QosMockTest.o"
 	@echo "... utest/QosMockTest.i"
 	@echo "... utest/QosMockTest.s"
-	@echo "... utest/decorator_test.o"
-	@echo "... utest/decorator_test.i"
-	@echo "... utest/decorator_test.s"
-	@echo "... utest/first_mock.o"
-	@echo "... utest/first_mock.i"
-	@echo "... utest/first_mock.s"
+	@echo "... utest/integrationQosSessionTest.o"
+	@echo "... utest/integrationQosSessionTest.i"
+	@echo "... utest/integrationQosSessionTest.s"
 	@echo "... utest/maintest_gtest.o"
 	@echo "... utest/maintest_gtest.i"
 	@echo "... utest/maintest_gtest.s"
-	@echo "... utest/resolver_test.o"
-	@echo "... utest/resolver_test.i"
-	@echo "... utest/resolver_test.s"
-	@echo "... utest/test_network.o"
-	@echo "... utest/test_network.i"
-	@echo "... utest/test_network.s"
+	@echo "... utest/reactor_test.o"
+	@echo "... utest/reactor_test.i"
+	@echo "... utest/reactor_test.s"
+	@echo "... utest/session_test.o"
+	@echo "... utest/session_test.i"
+	@echo "... utest/session_test.s"
 .PHONY : help
 
 
