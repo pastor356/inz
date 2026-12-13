@@ -1,31 +1,35 @@
 \selectlanguage *{polish}
-\contentsline {section}{\numberline {1}Motywacja i cele pracy}{2}{}%
-\contentsline {section}{\numberline {2}Część teoretyczna (nazwać inaczej)}{2}{}%
-\contentsline {subsection}{\numberline {2.1}Architektura publikacja-subskrypcja}{2}{}%
-\contentsline {subsection}{\numberline {2.2}Przegląd protokołów komunikacyjnych w IoT z zastosowaniem w elektromobilności}{3}{}%
-\contentsline {subsubsection}{\numberline {2.2.1}Protokół MQTT}{3}{}%
-\contentsline {subsubsection}{\numberline {2.2.2}Protokół CoAP}{3}{}%
-\contentsline {subsubsection}{\numberline {2.2.3}Protokół QUIC}{4}{}%
-\contentsline {subsection}{\numberline {2.3}System Vehicle to Home (V2H)}{4}{}%
-\contentsline {subsection}{\numberline {2.4}Idea projektowanego systemu telemetrycznego}{4}{}%
-\contentsline {subsubsection}{\numberline {2.4.1}Źródło danych -- płytka z czujnikami}{5}{}%
-\contentsline {subsubsection}{\numberline {2.4.2}Broker i protokół}{5}{}%
-\contentsline {subsubsection}{\numberline {2.4.3}Odbiorca danych -- zewnętrzna aplikacja}{6}{}%
-\contentsline {subsection}{\numberline {2.5}Wymagania projektowe do systemu telemetrycznego V2H}{6}{}%
-\contentsline {subsubsection}{\numberline {2.5.1}Wymagania funkcjonalne brokera}{6}{}%
-\contentsline {subsubsection}{\numberline {2.5.2}Wymagania niefunkcjonalne brokera}{7}{}%
-\contentsline {subsubsection}{\numberline {2.5.3}Wymagania funkcjonalne do aplikacji}{8}{}%
-\contentsline {subsubsection}{\numberline {2.5.4}Wymagania niefunkcjonalne do aplikacji}{9}{}%
-\contentsline {section}{\numberline {3}Projekt systemu}{10}{}%
-\contentsline {subsection}{\numberline {3.1}Ogólny zarys systemu telemetrycznego}{10}{}%
-\contentsline {subsection}{\numberline {3.2}Broker}{10}{}%
-\contentsline {subsubsection}{\numberline {3.2.1}Warstwa transportowa}{10}{}%
-\contentsline {subsubsection}{\numberline {3.2.2}Warstwa Connection Monitor}{11}{}%
-\contentsline {subsubsection}{\numberline {3.2.3}Warstwa sesji}{12}{}%
-\contentsline {subsubsection}{\numberline {3.2.4}Przedstawienie węzła w systemie}{14}{}%
-\contentsline {subsubsection}{\numberline {3.2.5}Warstwa dystrybucji danych}{14}{}%
-\contentsline {subsection}{\numberline {3.3}Aplikacja}{15}{}%
-\contentsline {subsection}{\numberline {3.4}Płytka PCB z czujnikami}{16}{}%
-\contentsline {section}{\numberline {4}Implementacja}{16}{}%
-\contentsline {section}{\numberline {5}Pomiary i testy systemu}{16}{}%
-\contentsline {section}{\numberline {6}Wnioski}{16}{}%
+\contentsline {section}{\numberline {1}Motywacja i cele pracy}{3}{}%
+\contentsline {section}{\numberline {2}Część teoretyczna (nazwać inaczej)}{3}{}%
+\contentsline {subsection}{\numberline {2.1}Architektura publikacja-subskrypcja}{3}{}%
+\contentsline {subsection}{\numberline {2.2}Przegląd protokołów komunikacyjnych w IoT w zastosowanu do elektromobilności}{5}{}%
+\contentsline {subsection}{\numberline {2.3}System Vehicle to Home (V2H)}{6}{}%
+\contentsline {subsection}{\numberline {2.4}Idea projektowanego systemu telemetrycznego}{7}{}%
+\contentsline {subsubsection}{\numberline {2.4.1}Źródło danych}{7}{}%
+\contentsline {subsubsection}{\numberline {2.4.2}Broker i protokół komunikacyjny}{7}{}%
+\contentsline {subsubsection}{\numberline {2.4.3}Odbiorca danych -- zewnętrzna aplikacja}{8}{}%
+\contentsline {subsection}{\numberline {2.5}Wymagania projektowe do systemu telemetrycznego V2H}{8}{}%
+\contentsline {subsubsection}{\numberline {2.5.1}Wymagania funkcjonalne brokera}{8}{}%
+\contentsline {subsubsection}{\numberline {2.5.2}Wymagania niefunkcjonalne brokera}{9}{}%
+\contentsline {subsubsection}{\numberline {2.5.3}Wymagania funkcjonalne do aplikacji}{10}{}%
+\contentsline {subsubsection}{\numberline {2.5.4}Wymagania niefunkcjonalne do aplikacji}{11}{}%
+\contentsline {section}{\numberline {3}Projekt systemu}{12}{}%
+\contentsline {subsection}{\numberline {3.1}Ogólny zarys systemu telemetrycznego}{12}{}%
+\contentsline {subsection}{\numberline {3.2}Broker}{12}{}%
+\contentsline {subsubsection}{\numberline {3.2.1}Warstwa transportowa}{12}{}%
+\contentsline {subsubsection}{\numberline {3.2.2}Warstwa Connection Monitor}{13}{}%
+\contentsline {subsubsection}{\numberline {3.2.3}Warstwa sesji}{15}{}%
+\contentsline {subsubsection}{\numberline {3.2.4}Przedstawienie węzła w systemie}{17}{}%
+\contentsline {subsubsection}{\numberline {3.2.5}Warstwa dystrybucji danych}{17}{}%
+\contentsline {subsection}{\numberline {3.3}Aplikacja}{18}{}%
+\contentsline {subsection}{\numberline {3.4}Płytka PCB z czujnikami}{19}{}%
+\contentsline {section}{\numberline {4}Implementacja protokołu oraz brokera}{20}{}%
+\contentsline {subsection}{\numberline {4.1}Warstwa transportowa}{20}{}%
+\contentsline {subsection}{\numberline {4.2}Warstwa Connection Monitor}{20}{}%
+\contentsline {subsection}{\numberline {4.3}Warstwa sesji}{20}{}%
+\contentsline {subsection}{\numberline {4.4}Przedstawienie węzła w systemie}{20}{}%
+\contentsline {subsection}{\numberline {4.5}Warstwa dystrybucji danych}{20}{}%
+\contentsline {section}{\numberline {5}Zewnętrzna aplikacja konsumenta}{20}{}%
+\contentsline {section}{\numberline {6}Pomiary i testy systemu}{20}{}%
+\contentsline {subsection}{\numberline {6.1}Testy jednostkowe}{20}{}%
+\contentsline {subsection}{\numberline {6.2}Test wydajnościowy}{20}{}%

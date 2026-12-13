@@ -42,7 +42,7 @@ int main(int argc, char* argv[]) {
 				SocketParams{AF_INET, SOCK_STREAM, SockRole::CLI, true}));
 
 
-	auto conn = socket->connect(resolver.resolve("192.168.0.228", "4242", 
+	auto conn = socket->connect(resolver.resolve("192.168.0.157", "4242", 
 				SocketParams{AF_INET, SOCK_STREAM, SockRole::CLI, true}));
 
 

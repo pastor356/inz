@@ -4,61 +4,90 @@
 \newcommand{\nr}{\stepcounter{counter}\arabic{counter}}
 
 
+\usepackage{subcaption}
+
+\newcommand{\emphasize}[1]{\color{blue}{#1}\normalcolor}
+
 \begin{document}
 	\begin{titlepage}
 		\null
-		\begin{center}
+		
 			\begin{minipage}[c]{0.12\textwidth}
 				\includegraphics[width=\textwidth]{pwrlogo}
 			\end{minipage}
 			\hspace{0.3cm}
 			\begin{minipage}[c]{0.5\textwidth}
-				\large \textbf{Politechnika Wrocławska} \\ \textbf{Wydział Elektryczny }
+				\large \textbf{Politechnika Wrocławska} \\  \textbf{Wydział Elektryczny}
 			\end{minipage}
-		\end{center}
-
-		\begin{center}	
-			{Kierunek Elektromobilność, \\moduł Elektronika w elektromobilności}
-			\vspace{1cm}
 			
+			\vspace{0.2cm}
+			\begin{tabular}{p{2cm} l}
+				& Kierunek Elektromobilność, \\
+				& moduł Elektronika w elektromobilności \\ 
+			\end{tabular}
+
+			\vspace{1.5cm}
+			\begin{center}
 			{
-				\LARGE{
-					\textbf{Praca inżynierska} \\ 
-				}
+				Illia Arkhipchuk \\ Numer albumu: 274912 \\ \vspace{0.5cm}
 				\Large{
-						\textbf{Platforma telemetryczna dla sieci sensorycznych \\V2H w architekturze publikacja-subskrypcja}
+						\textbf{Platforma telemetryczna dla sieci sensorycznych \\V2H w architekturze publikacja-subskrypcja} \\ 
+						\vspace{0.5cm}
+						A telematics platform for V2H sensor networks in publication-subscription architecture 
 				}
+			}
+			
+			\vspace{1cm} 
+			\Large{
+				\textbf{Inżynierska praca dyplomowa} \\ 
 			}
 		\end{center}
 
 		\vspace{1cm}
 		\begin{table}[H]
-			\centering
 			\begin{tabular}{l l}
-				Autor pracy & Illia Arkhipchuk 274912 \\ 
-				Opiekun pracy   & dr. inż. Michał Stępniak \\ 
+				Studia: & stacjonarne  \\ 
+				Opiekun:  & dr. inż. Michał Stępniak \\ 
+				Katedra: & Mikroelektroniki i Nanotechnologii \\ 
 			\end{tabular}
 		\end{table}
 		
+		\begin{table}[H]
+			\raggedleft
+			\begin{tabular}{|c|p{6cm}|}
+				\hline 
+				& \\ 
+				& \\ \hline 
+				Ocena & Data, podpis opiekuna \\ \hline 
+			\end{tabular}
+		\end{table}
 
 		\vspace{\fill}
 		\begin{center}
 			Wrocław, 2026	
 		\end{center}
-		
 	\end{titlepage}
 	
 	\tableofcontents
 	\newpage
 	\section{Motywacja i cele pracy}
-Współczesne pojazdy elektryczne wyposażone są w rozbudowane układy sensoryczne monitorujące zarówno otoczenie i bezpieczeństwo jazdy (lidary, radary, kamery, systemy ABS i ESP), jak i kluczowe parametry napędu, takie jak prąd uzwojeń czy prędkość obrotowa silnika. Pozyskiwane dane telemetryczne są niezbędne nie tylko w bieżącej eksploatacji, lecz także na etapie projektowania i diagnostyki — pozwalają na dobór nastaw regulatorów, analizę procesów starzeniowych oraz ocenę zachowania podzespołów w skrajnych warunkach bez konieczności stosowania kosztownych badań inwazyjnych.
+	Współczesne pojazdy elektryczne wyposażone są w rozbudowane układy sensoryczne monitorujące zarówno otoczenie i bezpieczeństwo jazdy:
+	lidary, radary, kamery, 
+	\emphasize{przeciwblokujący układ hamulcowy (ang. Anti-lock Braking System, ABS) i system elektronicznej stabilizacji jazdy (ang. electronic stability program, ESP)}, 
+	jak i kluczowe parametry napędu, takie jak natężenie prądu uzwojeń czy prędkość obrotowa silnika. Pozyskiwane dane telemetryczne są niezbędne nie tylko w bieżącej eksploatacji, lecz także na~etapie projektowania i diagnostyki — pozwalają na~dobór nastaw regulatorów, analizę procesów starzeniowych oraz ocenę zachowania podzespołów w skrajnych warunkach bez konieczności stosowania kosztownych badań inwazyjnych.
 
-Same pomiary pozostają jednak bezużyteczne bez mechanizmu ich dystrybucji do odbiorców końcowych, co wymusza przekształcenie autonomicznych układów pomiarowych w sieć sensoryczną. Jej centralnym elementem staje się broker pośredniczący w wymianie danych między węzłami-producentami a konsumentami. Węzły te komunikują się zazwyczaj bezprzewodowo w oparciu o ustandaryzowany model odniesienia ISO/OSI (ISO/IEC 7498-1).
+	Same wyniki pomiarów pozostają jednak bezużyteczne bez mechanizmu ich dystrybucji do odbiorców końcowych, co wymusza przekształcenie autonomicznych układów pomiarowych w sieć sensoryczną. Jej centralnym elementem staje się broker pośredniczący w wymianie danych między węzłami-producentami a konsumentami. Węzły te komunikują się zazwyczaj bezprzewodowo zgodnie z normą ISO/IEC 7498-1.
+	
+	Motywacją jest brak protokołów komunikacyjnych, które byłyby jednocześnie bezpieczne, wydajne i relatywnie dostępne. Celem pracy jest pokazać zastosowanie zaprojektowanego protokołu i uruchomić platformę telemetryczną do dystrybucji danych w systemie Samochód-Dom (ang. Vehicle To Home, V2H). Praca przewiduje również testowanie aplikacji brokera za pomocą węzłów wirtualnych, które służą do obciążenia brokera i weryfikacji pracy protokołu. 
+	
+	
 	\section{Część teoretyczna (nazwać inaczej)}
 	
 	\subsection{Architektura publikacja-subskrypcja}
 	
-	Architektura publikacja-subskrypcja (ang. \textit{publish--subscribe}) to wzorzec komunikacyjny znajdujący szerokie zastosowanie w systemach Internetu Rzeczy (IoT) oraz sieciach rozproszonych. W modelu tym wyróżnia się dwie główne role węzłów: wydawcę (producenta), który generuje i wysyła dane, oraz subskrybenta (konsumenta), który odbiera interesujące go informacje. Centralnym pojęciem tej architektury jest kanał logiczny określany jako temat. Producent publikuje komunikaty w ramach konkretnego tematu, natomiast konsument zgłasza subskrypcję wybranego tematu, dzięki czemu automatycznie otrzymuje wszystkie przypisane do niego wiadomości.
+	Architektura publikacja-subskrypcja (ang. publish--subscribe) to wzorzec komunikacyjny znajdujący szerokie zastosowanie w systemach Internetu Rzeczy (ang. Internet of Things, IoT) oraz sieciach rozproszonych. \emphasize{W sieci rozproszonej węzłem się nazywa aplikacja, który nawiązuje komunikację z brokerem}. W modelu tym wyróżnia się dwie główne role węzłów: wydawcę (producenta), który generuje i wysyła dane, oraz subskrybenta (konsumenta), który odbiera interesujące go informacje. Centralnym pojęciem tej architektury jest kanał logiczny określany jako temat. Producent publikuje komunikaty w ramach konkretnego tematu, natomiast konsument subskrybuje się na wybrany temat, dzięki czemu automatycznie otrzymuje wszystkie przypisane do niego wiadomości.
+	
+
 	
 	W klasycznej architekturze klient-serwer bezpośrednia wymiana wiadomości pomiędzy producentem a konsumentem wymagałaby od odbiorcy znajomości szczegółów technicznych nadawcy, takich jak:
 	\begin{enumerate}
@@ -67,64 +96,86 @@ Same pomiary pozostają jednak bezużyteczne bez mechanizmu ich dystrybucji do o
 		\item protokół warstwy transportowej i aplikacyjnej,
 		\item struktura oraz format serializacji przesyłanych danych.
 	\end{enumerate}
+
 	
-	W takim podejściu każdy węzeł sensoryczny musiałby pełnić funkcję serwera, samodzielnie obsługując połączenia przychodzące od wszystkich zainteresowanych konsumentów. Prowadzi to do silnego sprzężenia (ang. \textit{tight coupling}) komponentów, nadmiernego obciążenia zasobów obliczeniowych oraz sieciowych czujników, a także istotnie utrudnia skalowanie systemu.
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.6\linewidth]{intro/cli-serv-arch}
+		\caption{Dystrybucja danych w architekturze klient-serwer. Klient powinien znać adresy sieciowe serwerów, które publikują mierzone wielkości.}
+	\end{figure}
 	
-	Zastosowanie architektury publikacja-subskrypcja eliminuje te ograniczenia poprzez wprowadzenie pośrednika -- brokera wiadomości. Konsument nie musi znać adresu IP, portu ani parametrów sieciowych węzła produkującego, a jedynie adres samego brokera. Zapewnia to luźne sprzężenie
-	w wymiarze przestrzennym i czasowym, umożliwiając niezależną rozbudowę sieci sensorycznej oraz dynamiczne dołączanie kolejnych odbiorców danych telemetrycznych.
+	W takim podejściu każdy węzeł sensoryczny musiałby pełnić funkcję serwera, samodzielnie obsługując połączenia przychodzące od wszystkich zainteresowanych konsumentów. Prowadzi to do silnego sprzężenia (ang. tight coupling) komponentów, nadmiernego obciążenia zasobów obliczeniowych oraz sieciowych czujników, a także istotnie utrudnia skalowanie systemu.
+	
+	Zastosowanie architektury publikacja-subskrypcja eliminuje te ograniczenia poprzez wprowadzenie pośrednika -- brokera wiadomości. Konsument nie musi znać adresu IP, portu ani parametrów sieciowych węzła produkującego, a jedynie adres samego brokera. Zapewnia to luźne sprzężenie, umożliwiając niezależną rozbudowę sieci sensorycznej oraz dynamiczne dołączanie kolejnych odbiorców danych telemetrycznych.
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.6\linewidth]{intro/pub-sub-arch}
+		\caption{Dystrybucja danych w architekturze publikacja-subskrypcja. Klient zna adres sieciowy brokera i nazwę tematu, na którym będą pojawiać się wyniki pomiarów.}
+	\end{figure}
+	
+	
 	
 	W elektromobilności prowadzone są liczne eksperymenty dotyczące danej architektury\cite{mqttV2I}, ale na dzień dzisiejszy nie znaleziono jednolitego rozwiązania, który dałoby się rozwinąć do skali przemysłowej\cite{vehIoT}. 
 	
-	\subsection{Przegląd protokołów komunikacyjnych w IoT z zastosowaniem w elektromobilności}
+	\subsection{Przegląd protokołów komunikacyjnych w IoT w zastosowanu do elektromobilności}
+	
+	% TODO: opisać punktowo protokóły komunikacyjne. 
+	
+
+	Protokół MQTT (ang. Message~Queuing~Telemetry~Transport) jest protokołem zorientowanym na połączenie, wykorzystującym protokół TCP (ang. Transmission Control Protocol) w warstwie transportowej~\cite{protocolOverviewV2I}. Protokół przewiduje trzy poziomy jakości usług  (ang. Quality of Service, QoS). \emphasize{Drugi i trzeci poziomy QoS wykorzystują mechanizm potwierdzenia dostawy wiadomości, co sprawia, że nadawca wiadomości ma pewność, że odbiorca dostał wiadomość.}
+	
+	% TODO: diagram sekwencji QoS 1/2
 	
 
 	
-	\subsubsection{Protokół MQTT} 
-	Protokół MQTT (ang. \textit{Message~Queuing~Telemetry~Transport}) jest protokołem zorientowanym na połączenie, wykorzystującym protokół TCP w warstwie transportowej~\cite{protocolOverviewV2I}. Protokół przewiduje 3 poziomy QoS (ang. \textit{Quality of Service}). Wyższe poziomy QoS wykorzystują mechanizm potwierdzenia dostawy wiadomości, co sprawia, że nadawca wiadomości ma pewność, że odbiorca dostał wiadomość. 
+	MQTT wykorzystuje protokół TCP w warstwie transportowej, co sprawia, że w warunkach \emphasize{pokojowych} % review
+	(przy stałym połączeniu do sieci) jest popularnym~\cite{protocolOverviewV2I} protokołem komunikacyjnym w systemach z obszaru IoT. 
 	
-	MQTT wykorzystuje protokół TCP w warstwie transportowej, co sprawia, że w warunkach "sterylnych" (przy ciągłym połączeniu do sieci, braku możliwych zagrożeń) staje się idealnym protokołem dla tradycyjnego internetu rzeczy. 
+	W warunkach dużej mobilności pojazdu bezprzewodowe łącze TCP ulega częstemu zerwaniu, a ponowne ustanowienie transmisji wymaga każdorazowego przeprowadzenia trójstopniowej procedury nawiązywania połączenia (ang. three-way handshake). Przy znacznej częstotliwości rozłączeń konieczność ciągłej renegocjacji sesji generuje istotny narzut sieciowy i czasowy, co negatywnie wpływa na płynność oraz ciągłość przekazu danych.
 	
-	W warunkach wysokiej mobilności pojazdu bezprzewodowe łącze TCP ulega częstemu zerwaniu, a ponowne ustanowienie transmisji wymaga każdorazowego przeprowadzenia trójstopniowej procedury nawiązywania połączenia (ang. \textit{three-way handshake}). Przy znacznej częstotliwości rozłączeń konieczność ciągłej renegocjacji sesji generuje istotny narzut sieciowy i czasowy, co negatywnie wpływa na płynność oraz ciągłość przekazu danych.
-	
-	Surowa wersja protokołu MQTT przesyła pakiety tekstem jawnym, co stwarza ryzyko naruszenia poufności danych w przypadku braku zabezpieczeń sieciowych. W celu spełnienia wymogów ochrony danych osobowych i telemetrycznych konieczne staje się wdrożenie protokołu MQTTS (z wykorzystaniem TLS/SSL) lub autorskiego szyfrowania ramek danych przed ich publikacją.
-	
+	\emphasize{W podstawowej wersji broker MQTT przesyła} pakiety w postaci jawnej, % review
+	co stwarza ryzyko naruszenia poufności danych w wypadku transmisjiz wykorzystaniem niezabezpieczonego kanału komunikacyjnego. W celu spełnienia wymogów ochrony danych osobowych i telemetrycznych konieczne staje się wdrożenie protokołu MQTTS z wykorzystaniem TLS (ang. Transport Layer Security), lub autorskiego szyfrowania ramek danych przed ich publikacją.
 	
 	
-	\subsubsection{Protokół CoAP}
-	CoAP (ang. \textit{Constrained Application Protocol}) jest protokołem bazującym na UDP, znajduje szerokie zastosowanie w systemach wbudowanych i zeroenergetycznych. Wykorzystuje architekturę klient-serwer. System niezawodności ma tylko dwie opcje: \code{Confirmable} -- wymagające komunikatu ACK (ang. \textit{Acknowledgment}) i \code{Non-confirmable}.
-	
-	Charakteryzuje się największą efektywnością nagłówka oraz najniższych czasów odpowiedzi\cite{protocolOverviewV2I} dla małych (poniżej 10 kB) porcji danych. 
-	
-	Głównym ograniczeniem protokołu CoAP w rozbudowanych platformach telemetrycznych V2H jest jego architektura klient–serwer, która wymusza bezpośrednią znajomość adresów punktów końcowych i nie zapewnia pełnego rozsprzężenia producentów oraz konsumentów danych, charakterystycznego dla systemów z centralnym brokerem.
 	
 	
-	\subsubsection{Protokół QUIC} 
-	QUIC (ang. \textit{Quick UDP Internet Connections}) to nowoczesny protokół warstwy transportowej ogólnego przeznaczenia, łączący mechanizmy niezawodności znane z protokołu TCP (gwarancja dostarczenia danych, kontrola przeciążeń, retransmisja utraconych pakietów) z szybkością oraz niskim narzutem obliczeniowym bezpołączeniowego protokołu UDP~\cite{protocolOverviewV2I}. Protokół ten wypełnia lukę pomiędzy klasycznym TCP a UDP, stanowiąc rozwiązanie dla aplikacji wymagających jednocześnie niezawodnej transmisji, niskich opóźnień oraz wbudowanego szyfrowania (TLS 1.3)~\cite{protocolOverviewV2I}.
+	CoAP (ang. Constrained Application Protocol) jest protokołem bazującym na UDP (ang. User Datagram Protocol), znajdującym szerokie zastosowanie w systemach wbudowanych i zeroenergetycznych. Wykorzystuje architekturę klient-serwer. Pod względem niezawodności protokół wspiera opcjonalne potwierdzanie otrzymanych wiadomości. 
 	
-	Kluczowymi cechami QUIC z perspektywy komunikacji pojazdowej są multipleksowanie strumieni (eliminujące problem blokowania nagłówka linii, ang. \textit{head-of-line blocking}) oraz mechanizm migracji połączeń (ang. \textit{connection migration})~\cite{protocolOverviewV2I}. Pozwala on na utrzymanie ciągłości sesji przy zmianie adresu IP lub interfejsu sieciowego (np. podczas przełączania pojazdu między domową siecią Wi-Fi a siecią komórkową), bez konieczności ponownego przeprowadzania kosztownej procedury nawiązywania połączenia.
+	% TODO: diagram sekwencji potwierdzenia
+	
+	Charakteryzuje się \emphasize{najmniejszym rozmiarem nagłówka} spośród protokołów komunikacyjnych oraz najniższych czasów odpowiedzi~\cite{protocolOverviewV2I} dla małych (poniżej 10 kB) pakietów danych. 
+	
+	Głównym ograniczeniem protokołu CoAP w rozbudowanych platformach telemetrycznych V2H jest jego architektura klient–serwer, która wymusza bezpośrednią znajomość adresów punktów końcowych i nie zapewnia pełnej separacji producentów oraz konsumentów danych, charakterystycznej dla systemów z centralnym brokerem wiadomości.
+	
+	
+	QUIC (ang. \textit{Quick UDP Internet Connections}) to protokół warstwy transportowej ogólnego przeznaczenia, opracowany w 2012 roku, łączący mechanizmy niezawodności znane z protokołu TCP (gwarancja dostarczenia danych, kontrola przeciążeń, retransmisja utraconych pakietów) z szybkością oraz niskim narzutem obliczeniowym bezpołączeniowego protokołu UDP~\cite{protocolOverviewV2I}. Protokół ten wypełnia lukę pomiędzy klasycznym TCP a UDP, stanowiąc rozwiązanie dla aplikacji wymagających jednocześnie niezawodnej transmisji, niskich opóźnień oraz wbudowanego szyfrowania (TLS 1.3)~\cite{protocolOverviewV2I}.
+	
+	Kluczowymi cechami QUIC z perspektywy komunikacji między pojazdami są multipleksowanie strumieni (eliminujące problem blokowania nagłówka linii, ang. head-of-line blocking) oraz mechanizm migracji połączeń (ang. connection migration)~\cite{protocolOverviewV2I}. Pozwala on na utrzymanie ciągłości sesji przy zmianie adresu IP lub interfejsu sieciowego (np. podczas przełączania pojazdu między domową siecią Wi-Fi a siecią komórkową), bez konieczności ponownego przeprowadzania kosztownej procedury nawiązywania połączenia.
 	
 	
 	
 	\subsection{System Vehicle to Home (V2H)}
 	
-	System \textit{Vehicle-to-Home} (V2H) zakłada integrację pojazdu elektrycznego z Internetem Rzeczy (IoT) inteligentnego domu. W odróżnieniu od klasycznego ładowania jednokierunkowego, technologia V2H umożliwia dwukierunkowy przepływ mocy pomiędzy akumulatorem pojazdu a domową instalacją elektryczną~\cite{vehIoT}. Pozwala to na zasilanie gospodarstwa domowego energią zgromadzoną w pojeździe w przypadku awarii sieci elektroenergetycznej (funkcja zasilania rezerwowego) oraz na optymalizację kosztów poprzez oddawanie energii w godzinach szczytowego zapotrzebowania~\cite{vehIoT}.
+	System Vehicle-to-Home (V2H) zakłada integrację pojazdu elektrycznego z infrastrukturą Internetu Rzeczy (IoT) inteligentnego domu w celu dwukierunkowej wymiany energii -- w takim układzie samochód pełni rolę mobilnego magazynu energii \cite{energyMenegmentForEVOwners} -- oraz ciągłego przesyłania danych telemetrycznych dotyczących stanu baterii, warunków środowiskowych czy dynamiki pojazdu \cite{IoTinV2I}. Pozwala to na inteligentne zarządzanie domowym bilansem energetycznym, np. zasilanie budynku w godzinach szczytu lub podczas awarii sieci elektroenergetycznej \cite{energyMenegmentForEVOwners}, a także na bieżące monitorowanie bezpieczeństwa i warunków eksploatacji akumulatora \cite{chemIndustryIoT}.
 	
+	% TODO: za krótkie na podrozdział	
 	
 	
 
 	
 	\subsection{Idea projektowanego systemu telemetrycznego}
-	W inteligentnym domu zazwyczaj przetwarzane są dane z wielu czujników, które monitorują, np. temperaturę i ciśnienie w konkretnym pomieszczeniu, na podstawie których system generuje odpowiedne sygnały sterujące (np. ustawienie/zmiana temperatury na grzejniku termostatycznym). 
+	W inteligentnym domu zazwyczaj przetwarzane są dane z wielu czujników, które monitorują, np. temperaturę i ciśnienie w konkretnym pomieszczeniu. Na podstawie tych danych system generuje odpowiedne sygnały sterujące (np. ustalającę temperaturę na grzejniku termostatycznym). 
 	
-	Samochód elektryczny, jako nośnik czujników, również mógłby stać się częścią inteligentnego domu, udostępniając dane o SoC, stanie baterii oraz zużyciu części mechanicznych (np. bieżnika opon); ułatwia to między innymi diagnostykę elementów energoelektronicznych. Dodatkowo pozwala planować serwisowanie samochodu oraz dłuższe podróże. 
+	Samochód elektryczny, jako nośnik czujników, również mógłby stać się częścią inteligentnego domu, udostępniając dane o SoC (ang. State of Charge), stanie baterii oraz zużyciu części mechanicznych (np. bieżnika opon); ułatwiałoby to między innymi diagnostykę elementów energoelektronicznych. Dodatkowo pozwalałoby planowanie serwisowanię samochodu oraz dłuższe podróże. 
 	
 	Głównymi elementami platformy telemetrycznej są:
 	\begin{itemize}
-		\item Źródło danych -- czujniki znajdujące się w samochodzie.
+		\item \emphasize{źródło danych} -- czujniki znajdujące się w samochodzie;
 		
-		\item Broker -- służy do sortowania danych pomiędzy tematami oraz przekazywania wiadomości do konsumentów. Odpowiada za logowanie węzłów, utrzymywanie sesji, procedurę wznowienia połączenia oraz przechowywanie danych dostępowych w bazie danych. 
+		\item broker -- program służący do dystrybucji danych pomiędzy tematami oraz przekazywania wiadomości do konsumentów. Odpowiada za uwierzytelnienie węzłów, utrzymywanie sesji, wznowienie połączenia;
 		
-		\item Odbiorca danych -- otrzymuje dane od brokera, zapisuje je w bazie danych i wyświetla na wykresach czasowych. 
+		\item odbiorca danych -- otrzymuje dane brokera, zapisuje je w bazie danych wizualizuje w postaci szeregów czasowych. 
 	\end{itemize}
 	
 	
@@ -133,40 +184,39 @@ Same pomiary pozostają jednak bezużyteczne bez mechanizmu ich dystrybucji do o
 	
 	
 	
-	\subsubsection{Źródło danych -- płytka z czujnikami} 
+	\subsubsection{Źródło danych} 
 
-	Źródłem danych jest płytka PCB (ang. \textit{Printed Circuit Board}) z maksymalnie trzema czujnikami cyfrowymi, maksymalnie dwoma czujnikami analogowymi oraz modułem komunikacyjnym w postaci układu ESP32-S3. 
+	Źródłem danych jest płytka obwodu drukowanego (ang. rinted Circuit Board, PCB) z trzema czujnikami cyfrowymi, dwoma czujnikami analogowymi oraz modułem komunikacyjnym w postaci układu ESP32-S3. 
 
-	Mikrokontroler ESP32-S3 odczytuje dane z magistrali $\text{I}^2\text{C}$ (ang. \textit{Inter-Integrated Circuit}) oraz za pomocą przetwornika ADC (ang. \textit{Analog-to-Digital Converter}), a następnie publikuje je w określonych tematach. Cała płytka zasilana jest ze złącza USB-C lub złącza zaciskowego.
+	Mikrokontroler ESP32-S3 odczytuje dane z magistrali $\text{I}^2\text{C}$ (ang. Inter-Integrated Circuit) oraz za pomocą przetwornika ADC (ang. Analog-to-Digital Converter), a następnie publikuje je w określonych tematach. Cała układ zasilany jest ze złącza USB-C \emphasize{(ang. Universal Serial Bus)} lub złącza zaciskowego.
 	
 	
-\subsubsection{Broker i protokół} 
+\subsubsection{Broker i protokół komunikacyjny} 
 
-Broker jest integralną częścią platformy. Przechowuje informacje o tym, które węzły są zasubskrybowane na dane tematy. Gdy otrzymuje wiadomość, wyszukuje temat, do którego jest ona przypisana, i przesyła ją do wszystkich węzłów, które wcześniej ten temat zasubskrybowały. 
-
-Odpowiada również za rejestrację i logowanie węzłów. Podczas procedury handshake oczekuje od węzła loginu, hasła oraz sekretu. 
-
-Wprowadza gradację uprawnień do tematów. Oznacza to, że nie każdy węzeł może zasubskrybować dany temat lub publikować w nim dane. Przewidziano 3 poziomy uprawnień:
+	Broker jest integralną częścią platformy. Przechowuje informacje o tym, które węzły są~zasubskrybowane na dane tematy. Gdy otrzymuje wiadomość, wyszukuje temat, do którego jest ona przypisana, i przesyła ją do wszystkich węzłów, które wcześniej ten temat zasubskrybowały. 
+	Odpowiada również za rejestrację i logowanie węzłów. Podczas procedury nawiązywania połączenia oczekuje od węzła loginu, hasła oraz sekretu. \emphasize{Login i hasło służą do uwierzytelniania użytkownika w systemie, podczas gdy sekret jest hasłem ustalającym prawa węzła w ramach konkretnego tematu.}
+	Wprowadza gradację uprawnień do tematów. Oznacza to, że nie każdy węzeł może zasubskrybować się na konkretny temat lub publikować w nim dane. Przewidziano 3 poziomy uprawnień:
 \begin{enumerate}
-	\item Poziom użytkownika -- najniższy poziom. 
+	\item poziom użytkownika -- najniższy poziom; 
 	
-	\item Poziom administratora -- upoważniony do subskrypcji tematów wymagających poziomu użytkownika oraz poziomu administratora.
+	\item poziom administratora -- upoważniony do subskrypcji tematów wymagających poziomu użytkownika oraz poziomu administratora;
 	
-	\item Poziom systemowy -- najwyższy poziom, uprawniający do odczytu i publikacji w dowolnych tematach.
+	\item poziom systemowy -- najwyższy poziom; uprawia do odczytu i publikacji w dowolnych tematach;
 \end{enumerate}
 
-Poziom uprawnień węzła wyznaczany jest na etapie procedury \textit{handshake}. W celu uzyskania określonych uprawnień węzeł powinien przesłać odpowiedni sekret -- jest to swego rodzaju hasło przypisane do danego poziomu dostępu.
+	Poziom uprawnień węzła wyznaczany jest na etapie procedury \emphasize{nawiązywania połączenia (handshake)}. W celu uzyskania określonych uprawnień węzeł powinien przesłać odpowiedni sekret -- jest to swego rodzaju hasło przypisane do danego poziomu dostępu.
 	
 	\subsubsection{Odbiorca danych -- zewnętrzna aplikacja}
 	
-	Aplikacja znajduje się na komputerze użytkownika i pełni role komsumenta danych. Aplikacja powinna zasubskrybować wszystkie tematy (subskrypcja wildcard) oti przy otrzymaniu wiadomości dodać wartość do kolumny (lub tabeli) przypisanej do danego tematu. Zatem wartość powinna się wyświetlić na wykresie. 
+	Aplikacja znajduje się na komputerze użytkownika i pełni role konsumenta danych. Aplikacja powinna zasubskrybować wszystkie tematy (subskrypcja wildcard) oti przy otrzymaniu wiadomości dodać wartość do kolumny (lub tabeli) przypisanej do danego tematu. Zatem wartość powinna się wyświetlić na wykresie. 
 	 
 	
 	\subsection{Wymagania projektowe do systemu telemetrycznego V2H}
 
 	\subsubsection{Wymagania funkcjonalne brokera} 
-	
-	Wymagania funkcjonalne -- zbiór wymagań, które opisują to \textit{co} powinien system robić. 
+	\emphasize{System składa się z trzech głównych modułów: brokera, aplikacji klienta oraz węzła produkującego dane. Każdemu modułowi stawia się wymagania funkcjonalne -- które opisują funkcjonalne możliwości modułu, oraz niefunkcjonalne, które stanowią ograniczenia implementacyjne. 
+		Wymagania do modułów zebrano z uwzględnieniem wad i zalet istniejących narzędzi i protokołów, służących do dystrybucji danych w sieciach IoT oraz możliwości ich zastosowania w sieciach V2H.
+		System opisany poniższymi wymaganiami definiuje system telemetryczny, który wykorzystuje zaprojektowany protokół komunikacyjny, który jest jednocześnie bezpieczny i bardziej funkcjonalny w porównianiu do istniejących protokołów.} 
 	
 	\setcounter{counter}{0}
 	
@@ -270,12 +320,13 @@ Poziom uprawnień węzła wyznaczany jest na etapie procedury \textit{handshake}
 	
 	
 	
+	% TODO: wymagania do węzła
 	
 	\subsubsection{Wymagania niefunkcjonalne do aplikacji}
 	
 	\begin{table}[H]
 		\centering
-		\begin{tabular}{|l|c|p{10cm}|}
+		\begin{tabular}{|l|c|p{9cm}|}
 			\hline 
 			\textbf{№} & \textbf{Nazwa wymagania} & \textbf{Opis wymagania} \\ \hline \hline 
 			
@@ -343,6 +394,31 @@ Poziom uprawnień węzła wyznaczany jest na etapie procedury \textit{handshake}
 		\item {{LiveMonitor}} -- moduł odpowiedzialny za ciągłe monitorowanie aktywności połączenia sieciowego z wykorzystaniem pakietów podtrzymujących \code{KeepAlive}. Węzeł cyklicznie przesyła pakiety tego typu do brokera, co pozwala na bieżącą weryfikację dostępności klienta oraz ocenę opóźnień komunikacyjnych. W przypadku nieodebrania pakietu w zdefiniowanym oknie czasowym połączenie transportowe zostaje zamknięte przez brokera przy jednoczesnym zachowaniu możliwości wznowienia sesji bez konieczności logowania. 
 	\end{itemize}
 	
+	
+		\begin{figure}[H]
+		\centering
+		\begin{subfigure}[t]{0.49\linewidth}
+			\includegraphics[width=\linewidth]{intro/qosack}
+			\caption{Potwierdzenie dotarło w określonym czasie.}
+		\end{subfigure}
+		\hfill
+		\begin{subfigure}[t]{0.49\linewidth}
+			\includegraphics[width=\linewidth]{intro/qosack_retry}
+			\caption{Potwierdzenie nie dotarło w określonym czasie.}
+		\end{subfigure}
+		\caption{Mechanizm potwierdzenia odebrania waidomości w ramach QoS1. Jeśli potwierdzenie odebrania nie dotarło do nadawcy w określonym czasie, to nadawca wysyła pakiet ponownie.}
+	\end{figure}
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.5\linewidth]{intro/qoscomp}
+		\caption{Sekwencja potwierdzenia odebrania wiadomości w ramach QoS2. Wieloetapowa wymiana pakietami sprawia, że.}
+	\end{figure}
+	
+	
+	
+	% TODO: opisać nagłówek 
+	
 	\subsubsection{Warstwa sesji}
 	
 	Warstwa sesji odpowiada za uwierzytelnianie węzłów oraz zarządzanie stanem ich sesji. Podczas procedury logowania węzeł przesyła do brokera nazwę żądanego tematu, swoje poświadczenia (login i hasło) oraz sekret określający poziom uprawnień dostępu do tego tematu. Broker weryfikuje otrzymane dane: w przypadku pozytywnej autoryzacji przypisuje węzeł do wskazanego tematu i nadaje mu prawo do publikacji lub subskrypcji danych; w przeciwnym razie odsyła komunikat o błędzie uwierzytelniania i zamyka połączenie.
@@ -355,6 +431,8 @@ Poziom uprawnień węzła wyznaczany jest na etapie procedury \textit{handshake}
 		\caption{Format nagłówków wiadomości (zapytanie o subskrypcję oraz potwierdzenia) podczas handshake.}
 		\label{handshake_header}
 	\end{figure}
+	
+	
 	
 	\begin{table}[H]
 		\centering
@@ -385,6 +463,7 @@ Poziom uprawnień węzła wyznaczany jest na etapie procedury \textit{handshake}
 	
 	
 	
+	% TODO: opisać nagłówek 
 	
 	
 	
@@ -401,7 +480,7 @@ Poziom uprawnień węzła wyznaczany jest na etapie procedury \textit{handshake}
 			\hline 
 			\textbf{Nazwa pola} & \textbf{Wyjaśnienie} \\ \hline \hline
 			\code{Session Id Lo} & Młodsze 8 bitów identyfikatora sesji \\ \hline 
-			\code{SessionId Hi} & Starsze 8 bitów identyfikatora sesji \\ \hline 
+			\code{Session Id Hi} & Starsze 8 bitów identyfikatora sesji \\ \hline 
 			\code{TimeStamp} & Stempel czasowy (8 bajtów) \\ \hline 
 		\end{tabular}
 		\caption{Wyjaśnienie wartości pól nagłówka wiadomości przesłanych w ramach sesji.}
@@ -416,6 +495,8 @@ Poziom uprawnień węzła wyznaczany jest na etapie procedury \textit{handshake}
 	Warstwa dystrybucji utrzymuje rejestr aktywnych tematów oraz odwzorowuje każdy temat na zbiór węzłów zarejestrowanych w nim jako producenci lub konsumenci. Po odebraniu komunikatu warstwa identyfikuje tematy powiązane z węzłem nadawczym i rozsyła wiadomość do wszystkich konsumentów subskrybujących dany temat. Na schemacie architektury brokera (rys.~\ref{comp_broker}) moduł ten został oznaczony jako Message routing.
 
 	Wykrywanie gotowości gniazd sieciowych do odczytu realizowane jest przez moduł Demultiplexer. Sygnalizuje on pojawienie się nowych danych wejściowych na poszczególnych połączeniach, co umożliwia równoległą obsługę dziesiątek tysięcy jednoczesnych sesji klienckich przy niskim narzucie zasobów.
+	
+	% TODO: opisać nagłówek 
 	
 	\begin{figure}[H]
 		\centering
@@ -438,7 +519,7 @@ Poziom uprawnień węzła wyznaczany jest na etapie procedury \textit{handshake}
 	
 	
 	
-	Aplikacja subskrybuje się na każdy temat i zapisuje dane otrzymane od brokera w bazie danych. Blok Active Queue odpowiada za rozdzielenie zlecenia zapisu danych do bazy od jego faktycznego wykonania, dzięki czemu operacja ta nie blokuje głównego procesu aplikacji klienta. 
+	Aplikacja subskrybuje się na każdy temat i zapisuje dane otrzymane od brokera w bazie danych. Blok Active Queue odpowiada za rozdzielenie zlecenia zapisu danych do bazy od jego faktycznego wykonania \cite{posa} \cite{conc}, dzięki czemu operacja ta nie blokuje głównego procesu aplikacji klienta. 
 
 	Jako bazę danych w aplikacji klienta zastosowano system InfluxDB, ponieważ jest on zoptymalizowany pod kątem przechowywania szeregów czasowych. W bazie danych każdemu tematowi odpowiada para kolumn -- stempel czasowy oraz wartość, którą aplikacja zapisuje do bazy danych. Do wizualizacji danych na wykresach wykorzystano narzędzie open-source Grafana, które cyklicznie odpytuje bazę danych w poszukiwaniu nowych rekordów i w przypadku ich pojawienia się aktualizuje wykres. Przy pojawieniu się nowego tematu aplikacja odrazu subskrybuje się i dodaje nowy wykres na pulpit.
 	
@@ -455,23 +536,50 @@ Poziom uprawnień węzła wyznaczany jest na etapie procedury \textit{handshake}
 		\label{pcb}
 	\end{figure}
 	
-	Płytka pełni role producenta danych w systemie telemetrycznym. Na płytce znajduje się 3 czujniki cyfrowe:
+	Płytka pełni rolę producenta danych w systemie telemetrycznym. Na płytce znajdują się trzy czujniki cyfrowe:
 	\begin{enumerate}
-		\item Akcelerometr \code{LIS2DW12}: publikuje trzy wartości, które oznaczają trzy wartości przyspieszenia ziemskiego. 
-		
-		\item Czujnik MEMS temperatury i wilgotność \code{AHT20}: publikuje dwie wartości: temperaturę i wilgotność. 
-		
-		\item Czujnik absolutnej orientacji \code{BNO055}: % TODO
+		\item Akcelerometr \code{LIS2DW12}: publikuje trzy wartości odpowiadające składowym przyspieszenia w osiach X, Y i Z. 
+	
+		\item Czujnik temperatury i wilgotności \code{AHT20}: publikuje dwie wartości -- temperaturę oraz wilgotność względną. 
+	
+		\item Czujnik orientacji bezwzględnej \code{BNO055}: publikuje wartości opisujące położenie kątowe w przestrzeni (kąty Eulera: przechył, pochylenie i odchylenie -- roll, pitch, yaw).
 	\end{enumerate}
 	
-	oraz analogowy czujnik gazu CO (jedno miejsce pod czujnik analogowy zostaje swobodne). 
-	\section{Implementacja}
+	\noindent Ponadto na płytce umieszczono analogowy czujnik tlenku węgla (CO), a jedno złącze przeznaczone na czujnik analogowy pozostaje wolne (jako rezerwa pod rozbudowę). 
+
+	Moduł komunikacyjny oparty na mikrokontrolerze ESP32-S3 cyklicznie odpytuje poszczególne czujniki i publikuje odczytane pomiary w odpowiednich tematach.
+	
+	
+	\section{Implementacja protokołu oraz brokera}
+	
+	
+	
+	\subsection{Warstwa transportowa} 
+	
+	
+	\subsection{Warstwa Connection Monitor}
+	
+	
+	\subsection{Warstwa sesji} 
+	
+	
+	\subsection{Przedstawienie węzła w systemie} 
+	
+	
+	\subsection{Warstwa dystrybucji danych} 
+	
+	
+	\section{Zewnętrzna aplikacja konsumenta} 
+	
 	
 	\section{Pomiary i testy systemu}
-
+	
+	\subsection{Testy jednostkowe}
 	
 	
-	\section{Wnioski}
+	\subsection{Test wydajnościowy}
+	
+	\section*{Podsumowanie}
 	
 	\begin{itemize}
 		\item Каждый день (особенно в век развития ИИ) в мире пишеться миллион строк кода, который, вопреки ожиданиям, не решает новых проблем. Код, который нужно удерживать копится. Удерживание кода стоит времени, денег и сил. 
@@ -494,6 +602,13 @@ Poziom uprawnień węzła wyznaczany jest na etapie procedury \textit{handshake}
 		\item Паттерн Декоратор обеспечивает линейное масштабирование функционального набора протокола, позволяя в рантайме конфигурировать стек под конкретный узел.
 		
 		
+		\item Машина состояний на уровне сессии -- удачный выбор для управления сессией. Поскольку каждое состояние содержит указатель (\code{weak_ptr}) на контекст, от контекста не требуется знать в каком состоянии он находится, а только исполнять роль фасада для обмена сообщениями. 
+		
+		
+		\item Класс \code{MessageRouter} хранит список тем в хэш-таблице, не пользуясь базой данных. Поэтому список тем хранится в двух местах одновременно без какого-либо источника истины или синхронизации. Хранение списка тем только в базе данных привело бы к тому, что при обработке каждого сообщения пришлось бы делать запросы к базе данных, что чревато относительно большой задержкой. 
+		
+		Эффективным архитектурным решением в этом случае было бы снять с уровня сессии ответственность за подписки и выделить под подписки/отписки отдельные запросы (pub, sub, unsub), которые удовлетворял бы класс \code{MessageRouter}. 
+		
 	\end{itemize}
 	
 	
@@ -503,7 +618,7 @@ Poziom uprawnień węzła wyznaczany jest na etapie procedury \textit{handshake}
 	\section*{Rysunki}
 	
 	
-		\newpage
+	\newpage
 	\begin{thebibliography}{9}
 		\bibitem{protocolOverviewV2I} Investigation of Data Quality Assurance across IoT Protocol
 		Stack for V2I Interactions. 
@@ -525,6 +640,15 @@ Poziom uprawnień węzła wyznaczany jest na etapie procedury \textit{handshake}
 		John Vlissides
 		
 		\bibitem{mqttspec} MQTT Version 5.0 Specification \code{https://mqtt.org/mqtt-specification/}
+		
+		\bibitem{energyMenegmentForEVOwners} Energy Management for EV Owners in V2H: Case Study in Colombia
+		
+		
+		\bibitem{chemIndustryIoT} Research on Real time Monitoring System for Chemical 		Production Based on Industrial Internet of Things
+		
+		\bibitem{IoTinV2I} Enhancing Real-Time Data Communication and Security in Connected  Vehicles Using MQTT Protocol
+		
+		
 	\end{thebibliography}
 	
 	
