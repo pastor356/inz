@@ -78,14 +78,14 @@
 
 	Same wyniki pomiarów pozostają jednak bezużyteczne bez mechanizmu ich dystrybucji do odbiorców końcowych, co wymusza przekształcenie autonomicznych układów pomiarowych w sieć sensoryczną. Jej centralnym elementem staje się broker pośredniczący w wymianie danych między węzłami-producentami a konsumentami. Węzły te komunikują się zazwyczaj bezprzewodowo zgodnie z normą ISO/IEC 7498-1.
 	
-	Motywacją jest brak protokołów komunikacyjnych, które byłyby jednocześnie bezpieczne, wydajne i relatywnie dostępne. Celem pracy jest pokazać zastosowanie zaprojektowanego protokołu i uruchomić platformę telemetryczną do dystrybucji danych w systemie Samochód-Dom (ang. Vehicle To Home, V2H). Praca przewiduje również testowanie aplikacji brokera za pomocą węzłów wirtualnych, które służą do obciążenia brokera i weryfikacji pracy protokołu. 
+	\emphasize{Motywacją do podjęcia tematu jest brak protokołów komunikacyjnych, które byłyby jednocześnie bezpieczne, wydajne oraz łatwe we wdrożeniu. Celem pracy jest wykazanie praktycznego zastosowania zaprojektowanego protokołu oraz uruchomienie platformy telemetrycznej do dystrybucji danych w systemie pojazd–dom (ang. Vehicle-to-Home, V2H). W ramach pracy przewidziano również przeprowadzenie testów aplikacji brokera z wykorzystaniem węzłów wirtualnych, które posłużą do jego obciążenia i weryfikacji poprawności działania protokołu.}
 	
 	
 	\section{Część teoretyczna (nazwać inaczej)}
 	
 	\subsection{Architektura publikacja-subskrypcja}
 	
-	Architektura publikacja-subskrypcja (ang. publish--subscribe) to wzorzec komunikacyjny znajdujący szerokie zastosowanie w systemach Internetu Rzeczy (ang. Internet of Things, IoT) oraz sieciach rozproszonych. \emphasize{W sieci rozproszonej węzłem się nazywa aplikacja, który nawiązuje komunikację z brokerem}. W modelu tym wyróżnia się dwie główne role węzłów: wydawcę (producenta), który generuje i wysyła dane, oraz subskrybenta (konsumenta), który odbiera interesujące go informacje. Centralnym pojęciem tej architektury jest kanał logiczny określany jako temat. Producent publikuje komunikaty w ramach konkretnego tematu, natomiast konsument subskrybuje się na wybrany temat, dzięki czemu automatycznie otrzymuje wszystkie przypisane do niego wiadomości.
+	Architektura publikacja-subskrypcja (ang. publish--subscribe) to wzorzec komunikacyjny znajdujący szerokie zastosowanie w systemach Internetu Rzeczy (ang. Internet of Things,~IoT) oraz sieciach rozproszonych. \emphasize{W sieci rozproszonej węzłem się nazywa aplikacja, który nawiązuje komunikację z brokerem i publikuje dane lub subskrybuje się na obsługiwane przez broker tematy}. W modelu tym wyróżnia się dwie główne role węzłów: wydawcę (producenta), który generuje i wysyła dane, oraz subskrybenta (konsumenta), który odbiera interesujące go informacje. Centralnym pojęciem tej architektury jest kanał logiczny określany jako temat. Producent publikuje komunikaty w ramach konkretnego tematu, natomiast konsument subskrybuje się na wybrany temat, dzięki czemu automatycznie otrzymuje wszystkie przypisane do niego wiadomości.
 	
 
 	
@@ -120,12 +120,19 @@
 	
 	\subsection{Przegląd protokołów komunikacyjnych w IoT w zastosowanu do elektromobilności}
 	
-	% TODO: opisać punktowo protokóły komunikacyjne. 
+	Protokoły komunikacyjne w stosowane w sieciach IoT można klasyfikować według następujących kryteriów:
+	
+	\begin{itemize}
+		\item niezawodności; 
+		\item opóźnień czasowych;  
+		\item złożoności wdrożenia;
+		\item architekrury.  
+	\end{itemize}
+	Zwiększanie poziomu niezawodności — realizowane poprzez mechanizmy potwierdzania odbioru, retransmisji oraz kontroli błędów — wiąże się zazwyczaj ze wzrostem opóźnień czasowych wynikających z dodatkowego przetwarzania wiadomości. Wraz z wymaganiami dotyczącymi niezawodności i bezpieczeństwa rośnie również złożoność wdrożenia (przykładem są rozbudowane protokoły przemysłowe, takie jak OPC UA, Profinet czy DDS). Przyjęta architektura komunikacji (np. model klient–serwer lub publikacja/subskrypcja) wyznacza docelowy obszar zastosowania danego protokołu.
 	
 
 	Protokół MQTT (ang. Message~Queuing~Telemetry~Transport) jest protokołem zorientowanym na połączenie, wykorzystującym protokół TCP (ang. Transmission Control Protocol) w warstwie transportowej~\cite{protocolOverviewV2I}. Protokół przewiduje trzy poziomy jakości usług  (ang. Quality of Service, QoS). \emphasize{Drugi i trzeci poziomy QoS wykorzystują mechanizm potwierdzenia dostawy wiadomości, co sprawia, że nadawca wiadomości ma pewność, że odbiorca dostał wiadomość.}
 	
-	% TODO: diagram sekwencji QoS 1/2
 	
 
 	
@@ -155,19 +162,15 @@
 	
 	
 	
-	\subsection{System Vehicle to Home (V2H)}
-	
-	System Vehicle-to-Home (V2H) zakłada integrację pojazdu elektrycznego z infrastrukturą Internetu Rzeczy (IoT) inteligentnego domu w celu dwukierunkowej wymiany energii -- w takim układzie samochód pełni rolę mobilnego magazynu energii \cite{energyMenegmentForEVOwners} -- oraz ciągłego przesyłania danych telemetrycznych dotyczących stanu baterii, warunków środowiskowych czy dynamiki pojazdu \cite{IoTinV2I}. Pozwala to na inteligentne zarządzanie domowym bilansem energetycznym, np. zasilanie budynku w godzinach szczytu lub podczas awarii sieci elektroenergetycznej \cite{energyMenegmentForEVOwners}, a także na bieżące monitorowanie bezpieczeństwa i warunków eksploatacji akumulatora \cite{chemIndustryIoT}.
-	
-	% TODO: za krótkie na podrozdział	
-	
-	
 
 	
 	\subsection{Idea projektowanego systemu telemetrycznego}
+	
+	System Vehicle-to-Home (V2H) zakłada integrację pojazdu elektrycznego z infrastrukturą Internetu Rzeczy (IoT) inteligentnego domu w celu dwukierunkowej wymiany energii -- w takim układzie samochód pełni rolę mobilnego magazynu energii \cite{energyMenegmentForEVOwners} -- oraz ciągłego przesyłania danych telemetrycznych dotyczących stanu baterii, warunków środowiskowych czy dynamiki pojazdu \cite{IoTinV2I}. Pozwala to na inteligentne zarządzanie domowym bilansem energetycznym, np. zasilanie budynku w godzinach szczytu lub podczas awarii sieci elektroenergetycznej \cite{energyMenegmentForEVOwners}, a także na bieżące monitorowanie bezpieczeństwa i warunków eksploatacji akumulatora \cite{chemIndustryIoT}.
+	
 	W inteligentnym domu zazwyczaj przetwarzane są dane z wielu czujników, które monitorują, np. temperaturę i ciśnienie w konkretnym pomieszczeniu. Na podstawie tych danych system generuje odpowiedne sygnały sterujące (np. ustalającę temperaturę na grzejniku termostatycznym). 
 	
-	Samochód elektryczny, jako nośnik czujników, również mógłby stać się częścią inteligentnego domu, udostępniając dane o SoC (ang. State of Charge), stanie baterii oraz zużyciu części mechanicznych (np. bieżnika opon); ułatwiałoby to między innymi diagnostykę elementów energoelektronicznych. Dodatkowo pozwalałoby planowanie serwisowanię samochodu oraz dłuższe podróże. 
+	Samochód elektryczny, jako nośnik czujników, również mógłby stać się częścią inteligentnego domu, udostępniając dane o Stanie naładowania baterii \emphasize{(ang. State of Charge, SoC)}, temperaturze baterii oraz zużyciu części mechanicznych (np. bieżnika opon); ułatwiałoby to między innymi diagnostykę elementów energoelektronicznych. Dodatkowo pozwalałoby planowanie serwisowanię samochodu oraz dłuższe podróże. 
 	
 	Głównymi elementami platformy telemetrycznej są:
 	\begin{itemize}
@@ -208,147 +211,159 @@
 	
 	\subsubsection{Odbiorca danych -- zewnętrzna aplikacja}
 	
-	Aplikacja znajduje się na komputerze użytkownika i pełni role konsumenta danych. Aplikacja powinna zasubskrybować wszystkie tematy (subskrypcja wildcard) oti przy otrzymaniu wiadomości dodać wartość do kolumny (lub tabeli) przypisanej do danego tematu. Zatem wartość powinna się wyświetlić na wykresie. 
+	Aplikacja znajduje się na komputerze użytkownika i pełni role konsumenta danych. Aplikacja powinna zasubskrybować się na wszystkie tematy. Przy otrzymaniu wiadomości z wynikiem pomiaru, aplikacja dodaje wartość próbki do bazy danych, po czym wyświetla ją na wykresie.
 	 
 	
 	\subsection{Wymagania projektowe do systemu telemetrycznego V2H}
 
-	\subsubsection{Wymagania funkcjonalne brokera} 
 	\emphasize{System składa się z trzech głównych modułów: brokera, aplikacji klienta oraz węzła produkującego dane. Każdemu modułowi stawia się wymagania funkcjonalne -- które opisują funkcjonalne możliwości modułu, oraz niefunkcjonalne, które stanowią ograniczenia implementacyjne. 
-		Wymagania do modułów zebrano z uwzględnieniem wad i zalet istniejących narzędzi i protokołów, służących do dystrybucji danych w sieciach IoT oraz możliwości ich zastosowania w sieciach V2H.
-		System opisany poniższymi wymaganiami definiuje system telemetryczny, który wykorzystuje zaprojektowany protokół komunikacyjny, który jest jednocześnie bezpieczny i bardziej funkcjonalny w porównianiu do istniejących protokołów.} 
+	Wymagania do modułów zebrano z uwzględnieniem wad i zalet istniejących narzędzi i protokołów, służących do dystrybucji danych w sieciach IoT oraz możliwości ich zastosowania w sieciach V2H.
 	
-	\setcounter{counter}{0}
+	System opisany poniższymi wymaganiami definiuje system telemetryczny, który wykorzystuje zaprojektowany protokół komunikacyjny, który jest jednocześnie bezpieczny i bardziej funkcjonalny w porównianiu do istniejących protokołów. Weryfikacja wymagań została przeprowadzona za pomocą testów jednostkowych oraz integracyjnych.} 
 	
+\setcounter{counter}{0}
+\newcounter{fr}
+\newcounter{nfr}
+
+\newcommand{\stepfr}{\stepcounter{fr}FR\arabic{fr}}
+\newcommand{\stepnfr}{\stepcounter{nfr}NFR\arabic{nfr}}
+
+\setcounter{fr}{0}
+\setcounter{nfr}{0}
+
 	\begin{table}[H]
 		\centering
+		\caption{Wymagania funkcjonalne brokera.}
 		\begin{tabular}{|l|p{6cm}|p{10cm}|}
 			\hline 
 			\textbf{№} & \textbf{Nazwa wymagania} & \textbf{Opis wymagania} \\ \hline \hline 
-			\nr & Subskrypcja na temat &  Broker pozwala węzłowi zasubskrybować się na temat. \\ \hline 
+			\stepfr & Subskrypcja na temat &  Broker pozwala węzłowi zasubskrybować się na temat. \\ \hline 
 			
-			\nr & Przesyłanie wiadomości & Broker przesyła węzłowi-konsumentowi wiadomości na temat(y), na który(e) węzeł jest zasubskrybowany. \\ \hline 
+			\stepfr & Przesyłanie wiadomości & Broker przesyła węzłowi-konsumentowi wiadomości na temat(y), na który(e) węzeł jest zasubskrybowany. \\ \hline 
 			
-			\nr & Źródła wiadomości (danych) & Broker oczekuje wiadomości od węzłów (producentów i konsumentów). \\ \hline 
+			\stepfr & Źródła wiadomości (danych) & Broker oczekuje wiadomości od węzłów (producentów i konsumentów). \\ \hline 
 			
-			\nr & Ustalenie połączenia & Broker wspiera mechanizm handshake. \\ \hline 
+			\stepfr & Ustalenie połączenia & Broker wspiera mechanizm handshake. \\ \hline 
 			
-			\nr & Subskrypcja na temat przy połączeniu & Broker otrzymuje wiadomość określonego formatu od węzła z prośbą o dodanie go do listy węzłów, przypisanych do wybranego przez węzeł tematu. \\ \hline 
+			\stepfr & Subskrypcja na temat przy połączeniu & Broker otrzymuje wiadomość określonego formatu od węzła z prośbą o dodanie go do listy węzłów, przypisanych do wybranego przez węzeł tematu. \\ \hline 
 			
-			\nr & Subskrypcja & Broker może na żądanie węzła zasubskrybować go na dowolną liczbę tematów \\ \hline 
+			\stepfr & Subskrypcja & Broker może na żądanie węzła zasubskrybować go na dowolną liczbę tematów \\ \hline 
 			
-			\nr & Anulowanie subskrypcji & Broker może na żądanie węzła anulować subskrypcje węzła na wybrane tematy \\ \hline 
+			\stepfr & Anulowanie subskrypcji & Broker może na żądanie węzła anulować subskrypcje węzła na wybrane tematy \\ \hline 
 			
-			\nr & Prawa na publikacje-odczyt & Broker nadaje węzłom prawa do publikacji/odczytu wiadomości na konkretne tematy (gradacja praw węzłów na tematy). \\ \hline 
+			\stepfr & Prawa na publikacje-odczyt & Broker nadaje węzłom prawa do publikacji/odczytu wiadomości na konkretne tematy (gradacja praw węzłów na tematy). \\ \hline 
 			
 			
-			\nr & Przechowywanie listy tematów & Broker przechowuje listę tematów w bazie danych i pamięci podręcznej. \\ \hline 
+			\stepfr & Przechowywanie listy tematów & Broker przechowuje listę tematów w bazie danych i pamięci podręcznej. \\ \hline 
 			
-			\nr & Przechowywanie danych o węźle & Broker dodaje do bazy danych każde nowe konto. \\ \hline 
+			\stepfr & Przechowywanie danych o węźle & Broker dodaje do bazy danych każde nowe konto. \\ \hline 
 			
-			\nr & Potwierdzenie subskrypcji & Broker po dodaniu węzła do tematu wysyła potwierdzenie do węzła. \\ \hline 
+			\stepfr & Potwierdzenie subskrypcji & Broker po dodaniu węzła do tematu wysyła potwierdzenie do węzła. \\ \hline 
 			
-			\nr & Anulowanie subskrypcji &  Broker wspiera odłączanie węzła z konkretnego tematu \\ \hline 
+			\stepfr & Wznowienie połączenia & Broker wspiera ponowne połączenie węzła (reconnect) – po utracie połączenia węzeł może wznowić sesję bez ponownej pełnej rejestracji.  \\ \hline 
 			
-			\nr & Wznowienie połączenia & Broker wspiera ponowne połączenie węzła (reconnect) – po utracie połączenia węzeł może wznowić sesję bez ponownej pełnej rejestracji.  \\ \hline 
-			
-			\nr & Failover broker & Jeśli aplikacja brokera przestaje działać, broker failover przejmuje obsługę węzłów \\ \hline
+			\stepfr & Failover broker & Jeśli aplikacja brokera przestaje działać, broker failover przejmuje obsługę węzłów \\ \hline
 		
-			\nr & Mechanizm discovery & Broker pozwala węzłowi po połączeniu zrobić zapytanie o dostępne tematy \setcounter{counter}{0} \\ \hline 
+			\stepfr & Mechanizm discovery & Broker pozwala węzłowi po połączeniu zrobić zapytanie o dostępne tematy \setcounter{counter}{0} \\ \hline 
 		\end{tabular}
-		\caption{Wymagania funkcjonalne brokera.}
 	\end{table} 
-	
-	\subsubsection{Wymagania niefunkcjonalne brokera}
 	
 	Wymagania niefunkcjonalne -- zbiór wymagań, który określa ograniczenia implementacji projektowanego systemu. 
 	
 	\begin{table}[H]
 		\centering
+		\caption{Wymagania niefunkcjonalne brokera.}
 		\begin{tabular}{|l|c|p{10cm}|} 
 			\hline 
 			\textbf{№} & \textbf{Nazwa wymagania} & \textbf{Opis wymagania} \\ \hline \hline 
 			
-			\nr & Protokół TCP/IP & Broker wspiera protokół TCP/IP. \\ \hline 
+			\stepnfr & Protokół TCP/IP & Broker wspiera protokół TCP/IP. \\ \hline 
 			
-			\nr & Protokół TCP/lwIP & Broker wspiera protokół TCP/lwIP. \\ \hline 
+			\stepnfr & Protokół TCP/lwIP & Broker wspiera protokół TCP/lwIP. \\ \hline 
 			
-			\nr & Protokół UDP & Broker wspiera protokół UDP. \\ \hline 
+			\stepnfr & Protokół UDP & Broker wspiera protokół UDP. \\ \hline 
 			
-			\nr & Protokół QUIC & Broker wspiera protokół QUIC. \\ \hline 
+			\stepnfr & Protokół QUIC & Broker wspiera protokół QUIC. \\ \hline 
 			
-			\nr & Czas obsługi wiadomości & Czas obsługi jednej wiadomości musi być krótszy od 100ms. \\ \hline 
+			\stepnfr & Czas obsługi wiadomości & Czas obsługi jednej wiadomości musi być krótszy od 100ms. \\ \hline 
 			
-			\nr & Liczba zasubskrybowanych węzłów & Broker utrzymuje do 500 węzłów przypisanych do jednego tematu. \\ \hline 
+			\stepnfr & Liczba zasubskrybowanych węzłów & Broker utrzymuje do 500 węzłów przypisanych do jednego tematu. \\ \hline 
 			
-			\nr & Maksymalna długość wiadomości & Maksymalna długość wiadomości, którą może przyjąć/wysłać broker wynosi 1MB. \\ \hline 
+			\stepnfr & Maksymalna długość wiadomości & Maksymalna długość wiadomości, którą może przyjąć/wysłać broker wynosi 1MB. \\ \hline 
 			
-			\nr & Logowanie &  Broker wspiera logowanie zdarzeń (np. do pliku lub syslog) z konfigurowalnym poziomem szczegółowości. \\ \hline 
+			\stepnfr & Logowanie &  Broker wspiera logowanie zdarzeń (np. do pliku lub syslog) z konfigurowalnym poziomem szczegółowości. \\ \hline 
 			
-			\nr & Szyfrowanie & Broker wspiera TLS 1.2 dla szyfrowania komunikacji. \setcounter{counter}{0}\\ \hline 
-			
+			\stepnfr & Szyfrowanie & Broker wspiera TLS 1.2 dla szyfrowania komunikacji. \setcounter{counter}{0}\\ \hline 
 		\end{tabular}
-		
-		\caption{Wymagania niefunkcjonalne brokera.}
 	\end{table}
 	
-	
-	\subsubsection{Wymagania funkcjonalne do aplikacji} 
+
 	
 	\begin{table}[H]
 		\centering
+		\caption{Wymagania funkcjonalne do aplikacji.}
 		\begin{tabular}{|l|c|p{10cm}|}
 			\hline 
 			\textbf{№} & \textbf{Nazwa wymagania} & \textbf{Opis wymagania} \\ \hline \hline 
-			\nr & Subskrypcja na temat & Aplikacja subskrybuje się na jeden temat brokera, przy czym aplikacja ma prawa ADMIN do odczytu wiadomości. \\ \hline 
+			\stepfr & Subskrypcja na temat & Aplikacja subskrybuje się na jeden temat brokera, przy czym aplikacja ma prawa ADMIN do odczytu wiadomości. \\ \hline 
 			
-			\nr &  Akumulacja danych  & Aplikacja akumuluje otrzymane dane w bazie danych \\ \hline 
+			\stepfr &  Akumulacja danych  & Aplikacja akumuluje otrzymane dane w bazie danych \\ \hline 
 			
-			\nr & Rola aplikacji & Aplikacja jest węzłem-konsumentem. \\ \hline 
+			\stepfr & Rola aplikacji & Aplikacja jest węzłem-konsumentem. \\ \hline 
 			
-			\nr & Wyświatlanie danych & Aplikacja na bieżąco wyświetla dane otrzymane od brokera w postaci wykresów czasowych. \\ \hline 
+			\stepfr & Wyświatlanie danych & Aplikacja na bieżąco wyświetla dane otrzymane od brokera w postaci wykresów czasowych. \\ \hline 
 			
-			\nr & Zadanie aplikacji & Aplikacja dostaje dane od brokera i dodaje je do bazy danych \\ \hline 
+			\stepfr & Zadanie aplikacji & Aplikacja dostaje dane od brokera i dodaje je do bazy danych \\ \hline 
 			
-			\nr & Uruchomienie aplikacji & Aplikacja przy uruchomieniu odczytuje dane z bazy danych w celu wykreślenia ostatnich podbranych (od brokera) danych. \setcounter{counter}{0}\\ \hline 
+			\stepfr & Uruchomienie aplikacji & Aplikacja przy uruchomieniu odczytuje dane z bazy danych w celu wykreślenia ostatnich podbranych (od brokera) danych. \setcounter{counter}{0}\\ \hline 
 			
 		\end{tabular}
 		
-		\caption{Wymagania funkcjonalne do aplikacji.}
 	\end{table}
 	
 	
 	
 	
 	% TODO: wymagania do węzła
-	
-	\subsubsection{Wymagania niefunkcjonalne do aplikacji}
+
 	
 	\begin{table}[H]
 		\centering
+		\caption{Wymagania niefunkcjonalne do aplikacji.} 
 		\begin{tabular}{|l|c|p{9cm}|}
 			\hline 
 			\textbf{№} & \textbf{Nazwa wymagania} & \textbf{Opis wymagania} \\ \hline \hline 
 			
-			\nr & Rola aplikacji & Aplikacja jest middleware pomiędzy bazą danych a brokerem. \\ \hline 
+			\stepnfr & Rola aplikacji & Aplikacja jest middleware pomiędzy bazą danych a brokerem. \\ \hline 
 			
-			\nr & Baza danych & Aplikacja akumuluje dane w influxdb. \\ \hline 
+			\stepnfr & Baza danych & Aplikacja akumuluje dane w influxdb. \\ \hline 
 			
-			\nr & Narzędzie do obserwacji bazy danych & Grafana obserwuje bazę danych influxdb. \\ \hline 
+			\stepnfr & Narzędzie do obserwacji bazy danych & Grafana obserwuje bazę danych influxdb. \\ \hline 
 			
-			\nr & Subskrypcje aplikacji & Aplikacja subskrybuje się na wszystkie tematy brokera \\ \hline 
+			\stepnfr & Subskrypcje aplikacji & Aplikacja subskrybuje się na wszystkie tematy brokera \\ \hline 
 			
-			\nr & Protokół komunikacyjny & Aplikacja łączy się z brokerem za pomocą TCP \setcounter{counter}{0}\\  \hline 
+			\stepnfr & Protokół komunikacyjny & Aplikacja łączy się z brokerem za pomocą TCP \setcounter{counter}{0}\\  \hline 
 		\end{tabular}
 		
-		\caption{Wymagania niefunkcjonalne do aplikacji.} 
 	\end{table}
 	
 	
 	\newpage
 	\section{Projekt systemu}
 	
-	\subsection{Ogólny zarys systemu telemetrycznego} 
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=1\linewidth]{projekt/comp_complex}
+		\caption{Ogólny diagram komponentów systemu telemetrycznego.}
+	\end{figure}
+	
+	
+	\emphasize{System telemetryczny składa się z trzech elementów: płytki obwodu drukowanego z czujnikami, z których program, wgrany w miktoprocesor ESP32-S3, odczytuje dane i zatem publikuje w odpowiednich tematach; broker, który sortuje dane pomiędzy konsumentami; oraz aplikacji klienta, która akumuluje dane w bazie danych oraz wyświetla je na wykresie. 
+		
+	Mikroprocesor odczytuje dane z czujników, znajdujących się na magistrali $\text{I}^2\text{C}$, oraz na pinach ADC, i wysyła je przez Wi-Fi brokerowi. Broker pozwala węzłowi zalogować się (lub zarejestrować się) i rozsyła wiadomość węzłom zasubskrybowanym na ten temat.
+	
+	Aplikacja subskrybuje się na wszystkie tematy i wyświetla wyniki pomiarów na osobnych wykresach. Otrzymane dane przechowywane są w bazie danych, zoptymalizowanej do przechowywania szeregów czasowych.} 
 	
 	\subsection{Broker} 
 	Broker -- program, który odpowiada za dystrybucję wiadomości w systemie telemetrycznym. Dystrybucja polega na przypisaniu każdego węzła do jednego lub wielu tematów i przekazywaniu wiadomości od producentów publikujących je w swoich tematach do konsumentów, którzy wcześniej te tematy zasubskrybowali. 
@@ -386,35 +401,16 @@
 		\begin{itemize}
 			\item QoS~0 (co najwyżej raz) -- transmisja bez potwierdzenia odbioru. Nadawca wysyła wiadomość jednokrotnie i nie oczekuje odpowiedzi, co zapewnia najmniejsze narzuty komunikacyjne, lecz nie gwarantuje dostarczenia komunikatu w przypadku zakłóceń sieciowych.
 			
-			\item {QoS~1 ({co najmniej raz})} -- transmisja z jednokrotnym potwierdzeniem odbioru. Po wysłaniu wiadomości nadawca oczekuje na pakiet potwierdzający \texttt{PUBACK} od odbiorcy. Jeśli nie nadejdzie on w zdefiniowanym czasie oczekiwania, nadawca ponawia transmisję wiadomości, co może skutkować jej duplikacją po stronie odbiorcy.
+			\item {QoS~1 ({co najmniej raz})} -- transmisja z jednokrotnym potwierdzeniem odbioru. Po wysłaniu wiadomości nadawca oczekuje na pakiet potwierdzający \texttt{PUBACK} od odbiorcy. Jeśli nie nadejdzie on w zdefiniowanym czasie oczekiwania, nadawca ponawia transmisję wiadomości, co może skutkować jej duplikacją po stronie odbiorcy. Diagram sekwencji na rysunku \ref{qos1} pokazuje mechanizm potwierdzenia. 
 			
-			\item {QoS~2 ({dokładnie raz})} -- najwyższy poziom niezawodności, realizowany za pomocą dwuetapowej (czterokierunkowej) procedury uzgadniania. Po otrzymaniu wiadomości odbiorca odsyła pakiet \code{PUBREC} ({Publish Received}), na co nadawca odpowiada pakietem \code{PUBREL} ({Publish Release}). Wymianę kończy pakiet \code{PUBCOMP} ({Publish Complete}) wysyłany przez odbiorcę, co gwarantuje jednokrotne dostarczenie komunikatu bez duplikatów.
+			\item {QoS~2 ({dokładnie raz})} -- najwyższy poziom niezawodności, realizowany za pomocą dwuetapowej (czterokierunkowej) procedury uzgadniania. Po otrzymaniu wiadomości odbiorca odsyła pakiet \code{PUBREC} ({Publish Received}), na co nadawca odpowiada pakietem \code{PUBREL} ({Publish Release}). Wymianę kończy pakiet \code{PUBCOMP} ({Publish Complete}) wysyłany przez odbiorcę, co gwarantuje jednokrotne dostarczenie komunikatu bez duplikatów. Na diagramie sekwencjina rysunku  \ref{qos2} zaprezentowano zasadę potwierdzenia odbioru pakietu. 
 		\end{itemize}
 		
 		\item {{LiveMonitor}} -- moduł odpowiedzialny za ciągłe monitorowanie aktywności połączenia sieciowego z wykorzystaniem pakietów podtrzymujących \code{KeepAlive}. Węzeł cyklicznie przesyła pakiety tego typu do brokera, co pozwala na bieżącą weryfikację dostępności klienta oraz ocenę opóźnień komunikacyjnych. W przypadku nieodebrania pakietu w zdefiniowanym oknie czasowym połączenie transportowe zostaje zamknięte przez brokera przy jednoczesnym zachowaniu możliwości wznowienia sesji bez konieczności logowania. 
 	\end{itemize}
 	
 	
-		\begin{figure}[H]
-		\centering
-		\begin{subfigure}[t]{0.49\linewidth}
-			\includegraphics[width=\linewidth]{intro/qosack}
-			\caption{Potwierdzenie dotarło w określonym czasie.}
-		\end{subfigure}
-		\hfill
-		\begin{subfigure}[t]{0.49\linewidth}
-			\includegraphics[width=\linewidth]{intro/qosack_retry}
-			\caption{Potwierdzenie nie dotarło w określonym czasie.}
-		\end{subfigure}
-		\caption{Mechanizm potwierdzenia odebrania waidomości w ramach QoS1. Jeśli potwierdzenie odebrania nie dotarło do nadawcy w określonym czasie, to nadawca wysyła pakiet ponownie.}
-	\end{figure}
-	
-	\begin{figure}[H]
-		\centering
-		\includegraphics[width=0.5\linewidth]{intro/qoscomp}
-		\caption{Sekwencja potwierdzenia odebrania wiadomości w ramach QoS2. Wieloetapowa wymiana pakietami sprawia, że.}
-	\end{figure}
-	
+
 	
 	
 	% TODO: opisać nagłówek 
@@ -436,6 +432,7 @@
 	
 	\begin{table}[H]
 		\centering
+		\caption{Wyjaśnienie wartości pól nagłówków wiadomości przesyłanych w ramach handshake.}
 		\begin{tabular}{|l|p{10cm}|} 
 			\hline 
 			\textbf{Nazwa pola} & \textbf{Wyjaśnienie} \\ \hline \hline
@@ -457,7 +454,7 @@
 			\code{Acc Creat} & Informuje węzeł, czy udało się utworzyć  konto \\ \hline 
 			\code{Secret Passed} & Informuje węzeł, czy przesłany sekret jest poprawny \\ \hline 
 		\end{tabular}
-		\caption{Wyjaśnienie wartości pól nagłówków wiadomości przesyłanych w ramach handshake.}
+
 	\end{table}
 	
 	
@@ -476,6 +473,7 @@
 	
 	\begin{table}[H]
 		\centering
+		\caption{Wyjaśnienie wartości pól nagłówka wiadomości przesłanych w ramach sesji.}
 		\begin{tabular}{|l|p{10cm}|}
 			\hline 
 			\textbf{Nazwa pola} & \textbf{Wyjaśnienie} \\ \hline \hline
@@ -483,7 +481,7 @@
 			\code{Session Id Hi} & Starsze 8 bitów identyfikatora sesji \\ \hline 
 			\code{TimeStamp} & Stempel czasowy (8 bajtów) \\ \hline 
 		\end{tabular}
-		\caption{Wyjaśnienie wartości pól nagłówka wiadomości przesłanych w ramach sesji.}
+
 	\end{table}
 	
 	
@@ -616,6 +614,38 @@
 	
 	\newpage
 	\section*{Rysunki}
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=1\linewidth]{grafana-scr}
+		\caption{Zrzut ekranu z aplikacji użytkownika. Aplikacja zasubskrybowała się na dwa tematy ("Humidity" i "Temperature") i dwanaście godzin wyświetla wyniki pomiarów temperatury oraz wilgotności.}
+	\end{figure}
+	
+	\begin{figure}[H]
+		\centering
+		\begin{subfigure}[t]{0.49\linewidth}
+			\includegraphics[width=\linewidth]{intro/qosack}
+			\caption{Potwierdzenie dotarło w określonym czasie.}
+		\end{subfigure}
+		\hfill
+		\begin{subfigure}[t]{0.49\linewidth}
+			\includegraphics[width=\linewidth]{intro/qosack_retry}
+			\caption{Potwierdzenie nie dotarło w określonym czasie.}
+		\end{subfigure}
+		\caption{Mechanizm potwierdzenia odebrania waidomości w ramach QoS1. Jeśli potwierdzenie odebrania nie dotarło do nadawcy w określonym czasie, to nadawca wysyła pakiet ponownie.}
+		\label{qos1}
+	\end{figure}
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.5\linewidth]{intro/qoscomp}
+		\caption{Sekwencja potwierdzenia odebrania wiadomości w ramach QoS2. Przy wieloetapowej wymianie pakiet (z danymi)  wysyła się jednokrotnie.}
+		\label{qos2}
+	\end{figure}
+	
+	
+	
+	
 	
 	
 	\newpage

@@ -32,10 +32,6 @@ void MessageRouter::handleRead(std::shared_ptr<IStateContext> node) {
 		std::unordered_map<std::string, NodeSet>::iterator nodesOnTopic 
 				= topicsToConnections.find(dh.topic);
 
-		currMsgTopic = nodesOnTopic->first;
-
-		addRouterHeader(packet, currMsgTopic);
-
 		if(nodesOnTopic == topicsToConnections.end()) {
 			NodeSet newSet;
 			newSet.push_back(node);
@@ -43,6 +39,10 @@ void MessageRouter::handleRead(std::shared_ptr<IStateContext> node) {
 			auto result = topicsToConnections.emplace(dh.topic, std::move(newSet));
 			nodesOnTopic = result.first;
 		}
+
+		currMsgTopic = nodesOnTopic->first;
+
+		addRouterHeader(packet, currMsgTopic);
 
 		const auto& nodes = nodesOnTopic->second;
 
