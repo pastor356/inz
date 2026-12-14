@@ -549,9 +549,42 @@
 	
 	\section{Implementacja protokołu oraz brokera}
 	
+	W ramach implementacji wprowadzono ograniczoną funkcjonalność systemu. % TODO:  opisać ograniczoność
 	
 	
 	\subsection{Warstwa transportowa} 
+	Warstwę transportową tworzą dwa interfejsy: \code{ISocket} oraz \code{IConnection}. Interfejs \code{ISocket} reprezentuje lokalne gniazdo sieciowe aplikacji (brokera lub klienta) i służy do akceptowania połączeń przychodzących (metoda \code{accept()}) oraz inicjowania połączeń ze zdalnymi węzłami w sieci (metoda \code{connect()}). Wywołanie każdej z tych metod zwraca obiekt implementujący interfejs \code{IConnection}. 
+
+	Interfejs \code{ISocket} jest realizowany przez klasy \code{TcpSocket} i \code{UdpSocket}, odpowiadające odpowiednio gniazdom protokołów TCP oraz UDP. Po klasie \code{TcpSocket} dziedziczy klasa \code{TlsSocket}, umożliwiająca tworzenie szyfrowanych kanałów komunikacyjnych z wykorzystaniem protokołu TLS (ang. \textit{Transport Layer Security}). Analogicznie po klasie \code{UdpSocket} dziedziczy klasa \code{DtlsSocket}, zapewniająca szyfrowaną komunikację w oparciu o protokół DTLS (ang. \textit{Datagram Transport Layer Security}), bazujący na UDP. 
+
+	Do obsługi różnych wariantów gniazd wykorzystano wzorzec projektowy Strategia, co pozwala na łatwe rozszerzenie systemu o kolejne protokoły poprzez dodanie nowych klas implementujących interfejs \code{ISocket}. Strukturę interfejsu \code{ISocket} zilustrowano na rysunku \ref{isocket-self}, natomiast hierarchię klas go realizujących przedstawiono na rysunku \ref{isocket}.
+	
+	Metoda \code{connect()} inicjuje nawiązanie połączenia ze zdalnym węzłem, natomiast metoda \code{accept()} odpowiada za przyjęcie połączenia przychodzącego. Obie te metody zwracają inteligentny wskaźnik (\code{std::unique_ptr}) na obiekt implementujący interfejs \code{IConnection}. Metoda \code{listen()} przełącza gniazdo sieciowe brokera w tryb nasłuchiwania, co umożliwia odbieranie na nim żądań połączeń. Z kolei metoda \code{bind()} powiązuje gniazdo z konkretnym adresem sieciowym oraz numerem portu, zapobiegając przydzieleniu przez system operacyjny losowego portu efemerycznego.
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=1\linewidth]{impl/isocket-self}
+		\caption{Relacja pomiędzy interfejsami \code{ISocket} oraz \code{IConnection}. Metody \code{connect()} oraz \code{accept()} tworzą obiekt typu \code{IConnection}.}
+		\label{isocket-self}
+	\end{figure}
+	
+	
+	
+	Interfejs \code{IConnection} przedstawia gotowe do wymiany wiadomościami połączenie. Do wysłania pakietu służy metoda \code{send()}, do odebrania pakietu -- metoda \code{recv()}. Wspowmiane metody zostały przeciążone: jedna wersja przyjmuje \code{std::string} jako argument (używany w kodzie jako uniwersalny bufor), druga wersja przyjmuje strukturę \code{Packet}:
+	\begin{lstlisting}[caption={Struktura \code{Packet}, która wprowadza segmentację wiadomości na nagłówek (ang. header) i ciało (ang. payload).}]
+struct Packet {
+	std::vector<uint8_t> header;
+	std::string payload;
+};
+\end{lstlisting}
+	
+	Po interfejsie \code{IConnection} dziedziczą klasy \code{TcpConnection} oraz \code{UdpConnection}, które przedstawiają połączenia w protokołach TCP oraz UDP odpowiednio. Dostępne również połaczenia szyfrowane, które przedstawiane są przez klasy \code{TlsCallee}, \code{TlsCaller}, \code{DtlsCallee} oraz \code{DtlsCaller}. Do każdej klasy zagregowany jest obiekt klasy \code{SslRAII}, który wykorzystuje wzorzec projektowy RAII (ang. Resource Aquisition Is Initialization), który przechowuje zmienne środowiskowe, wersję i typ protokołu oraz dane sesji. Sama struktura \code{SSL} jest ukryta przed użytkownikiem w celu zabezpieczenia przed inżynierią wsteczną implementacji protokołu. Diagram klas, realizujących interfejs \code{IConnection} przedstawiony został na rysunku \ref{iconnection}.
+	
+	
+	
+	
+	
+	
 	
 	
 	\subsection{Warstwa Connection Monitor}
@@ -643,6 +676,20 @@
 		\label{qos2}
 	\end{figure}
 	
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.9\linewidth]{impl/isocket}
+		\caption{Zbiór klas, realizujących interfejs \code{ISocket}.}
+		\label{isocket}
+	\end{figure}
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=1\linewidth]{impl/iconnection}
+		\caption{Zbiór klas, realizujących interfejs \code{IConnection}.}
+		\label{iconnection}
+	\end{figure}
 	
 	\newpage
 

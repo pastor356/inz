@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999995 (TeX Live 2023) (preloaded format=xelatex 2026.12.14)  14 DEC 2026 14:15
+This is XeTeX, Version 3.141592653-2.6-0.999995 (TeX Live 2023) (preloaded format=xelatex 2026.12.14)  14 DEC 2026 17:38
 entering extended mode
  \write18 enabled.
  %&-line parsing enabled.
@@ -1302,7 +1302,10 @@ File: ./img//projekt/comp_app.png Graphic file (type bmp)
 <./img//projekt/comp_app.png>
 File: ./img//projekt/pcb.png Graphic file (type bmp)
 <./img//projekt/pcb.png>
- [16]
+ [16] [17]
+File: ./img//impl/isocket-self.png Graphic file (type bmp)
+<./img//impl/isocket-self.png>
+ [18]
 Missing character: There is no К (U+041A) in font [lmroman12-regular]:mapping=t
 ex-text;!
 Missing character: There is no а (U+0430) in font [lmroman12-regular]:mapping=t
@@ -1655,7 +1658,6 @@ Missing character: There is no и (U+0438) in font [lmroman12-regular]:mapping=t
 ex-text;!
 Missing character: There is no л (U+043B) in font [lmroman12-regular]:mapping=t
 ex-text;!
-[17]
 Missing character: There is no Н (U+041D) in font [lmroman12-regular]:mapping=t
 ex-text;!
 Missing character: There is no а (U+0430) in font [lmroman12-regular]:mapping=t
@@ -2930,6 +2932,7 @@ Missing character: There is no о (U+043E) in font [lmroman12-regular]:mapping=t
 ex-text;!
 Missing character: There is no в (U+0432) in font [lmroman12-regular]:mapping=t
 ex-text;!
+[19]
 Missing character: There is no Р (U+0420) in font [lmroman12-regular]:mapping=t
 ex-text;!
 Missing character: There is no а (U+0430) in font [lmroman12-regular]:mapping=t
@@ -4810,7 +4813,6 @@ Missing character: There is no о (U+043E) in font [lmroman12-regular]:mapping=t
 ex-text;!
 Missing character: There is no й (U+0439) in font [lmroman12-regular]:mapping=t
 ex-text;!
-[18]
 Missing character: There is no П (U+041F) in font [lmroman12-regular]:mapping=t
 ex-text;!
 Missing character: There is no а (U+0430) in font [lmroman12-regular]:mapping=t
@@ -6445,17 +6447,22 @@ Missing character: There is no с (U+0441) in font [lmroman12-regular]:mapping=t
 ex-text;!
 Missing character: There is no с (U+0441) in font [lmroman12-regular]:mapping=t
 ex-text;!
-[19]
+[20]
 File: ./img//grafana-scr.png Graphic file (type bmp)
 <./img//grafana-scr.png>
 File: ./img//intro/qosack.png Graphic file (type bmp)
 <./img//intro/qosack.png>
 File: ./img//intro/qosack_retry.png Graphic file (type bmp)
 <./img//intro/qosack_retry.png>
- [20]
+ [21]
 File: ./img//intro/qoscomp.png Graphic file (type bmp)
 <./img//intro/qoscomp.png>
- [21]
+File: ./img//impl/isocket.png Graphic file (type bmp)
+<./img//impl/isocket.png>
+ [22]
+File: ./img//impl/iconnection.png Graphic file (type bmp)
+<./img//impl/iconnection.png>
+ [23]
 The property list \polyglossia@langsetup contains the pairs (without outer
 braces):
 >  {latex/script}  =>  {latin}
@@ -6545,7 +6552,7 @@ The property list \__xpg_alias contains the pairs (without outer braces):
 >  {newzealand/target}  =>  {english}
 >  {newzealand/variant}  =>  {newzealand}
 >  {newzealand/options}  =>  {variant=newzealand}.
- [22] (./inz.aux
+ [24] (./inz.aux
 LaTeX Info: Redefining \rmfamily on input line 4.
 LaTeX Info: Redefining \sffamily on input line 4.
 LaTeX Info: Redefining \ttfamily on input line 4.
@@ -6555,12 +6562,12 @@ LaTeX Warning: There were undefined references.
 
  ) 
 Here is how much of TeX's memory you used:
- 33717 strings out of 477909
- 855285 string characters out of 5839781
+ 33980 strings out of 477909
+ 859675 string characters out of 5839781
  1862018 words of memory out of 6000000
- 53253 multiletter control sequences out of 15000+600000
- 515969 words of font info for 78 fonts, out of 8000000 for 9000
+ 53502 multiletter control sequences out of 15000+600000
+ 516463 words of font info for 85 fonts, out of 8000000 for 9000
  702 hyphenation exceptions out of 8191
- 104i,11n,134p,1000b,563s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 104i,11n,134p,1000b,1243s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on inz.pdf (23 pages).
+Output written on inz.pdf (25 pages).

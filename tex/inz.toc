@@ -17,13 +17,13 @@
 \contentsline {subsubsection}{\numberline {3.1.5}Warstwa dystrybucji danych}{15}{}%
 \contentsline {subsection}{\numberline {3.2}Aplikacja klienta}{16}{}%
 \contentsline {subsection}{\numberline {3.3}Płytka obwodu drukowanego}{17}{}%
-\contentsline {section}{\numberline {4}Implementacja protokołu oraz brokera}{18}{}%
-\contentsline {subsection}{\numberline {4.1}Warstwa transportowa}{18}{}%
-\contentsline {subsection}{\numberline {4.2}Warstwa Connection Monitor}{18}{}%
-\contentsline {subsection}{\numberline {4.3}Warstwa sesji}{18}{}%
-\contentsline {subsection}{\numberline {4.4}Przedstawienie węzła w systemie}{18}{}%
-\contentsline {subsection}{\numberline {4.5}Warstwa dystrybucji danych}{18}{}%
-\contentsline {section}{\numberline {5}Zewnętrzna aplikacja konsumenta}{18}{}%
-\contentsline {section}{\numberline {6}Pomiary i testy systemu}{18}{}%
-\contentsline {subsection}{\numberline {6.1}Testy jednostkowe}{18}{}%
-\contentsline {subsection}{\numberline {6.2}Test wydajnościowy}{18}{}%
+\contentsline {section}{\numberline {4}Implementacja protokołu oraz brokera}{17}{}%
+\contentsline {subsection}{\numberline {4.1}Warstwa transportowa}{17}{}%
+\contentsline {subsection}{\numberline {4.2}Warstwa Connection Monitor}{19}{}%
+\contentsline {subsection}{\numberline {4.3}Warstwa sesji}{19}{}%
+\contentsline {subsection}{\numberline {4.4}Przedstawienie węzła w systemie}{19}{}%
+\contentsline {subsection}{\numberline {4.5}Warstwa dystrybucji danych}{19}{}%
+\contentsline {section}{\numberline {5}Zewnętrzna aplikacja konsumenta}{19}{}%
+\contentsline {section}{\numberline {6}Pomiary i testy systemu}{19}{}%
+\contentsline {subsection}{\numberline {6.1}Testy jednostkowe}{19}{}%
+\contentsline {subsection}{\numberline {6.2}Test wydajnościowy}{19}{}%
