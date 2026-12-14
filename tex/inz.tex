@@ -90,7 +90,7 @@
 	
 	W klasycznej architekturze klient-serwer bezpośrednia wymiana wiadomości pomiędzy producentem a konsumentem wymagałaby od odbiorcy znajomości szczegółów technicznych nadawcy, takich jak:
 	\begin{enumerate}
-		\item adres sieciowy (IP) węzła produkującego,
+		\item adres sieciowy (ang. Internet Protocol, IP) węzła produkującego,
 		\item numer portu, na którym nasłuchuje usługa,
 		\item protokół warstwy transportowej i aplikacyjnej,
 		\item struktura oraz format serializacji przesyłanych danych.
@@ -555,9 +555,9 @@
 	\subsection{Warstwa transportowa} 
 	Warstwę transportową tworzą dwa interfejsy: \code{ISocket} oraz \code{IConnection}. Interfejs \code{ISocket} reprezentuje lokalne gniazdo sieciowe aplikacji (brokera lub klienta) i służy do akceptowania połączeń przychodzących (metoda \code{accept()}) oraz inicjowania połączeń ze zdalnymi węzłami w sieci (metoda \code{connect()}). Wywołanie każdej z tych metod zwraca obiekt implementujący interfejs \code{IConnection}. 
 
-	Interfejs \code{ISocket} jest realizowany przez klasy \code{TcpSocket} i \code{UdpSocket}, odpowiadające odpowiednio gniazdom protokołów TCP oraz UDP. Po klasie \code{TcpSocket} dziedziczy klasa \code{TlsSocket}, umożliwiająca tworzenie szyfrowanych kanałów komunikacyjnych z wykorzystaniem protokołu TLS (ang. \textit{Transport Layer Security}). Analogicznie po klasie \code{UdpSocket} dziedziczy klasa \code{DtlsSocket}, zapewniająca szyfrowaną komunikację w oparciu o protokół DTLS (ang. \textit{Datagram Transport Layer Security}), bazujący na UDP. 
+	Interfejs \code{ISocket} jest realizowany przez klasy \code{TcpSocket} i \code{UdpSocket}, odpowiadające odpowiednio gniazdom protokołów TCP oraz UDP. Po klasie \code{TcpSocket} dziedziczy klasa \code{TlsSocket}, umożliwiająca tworzenie szyfrowanych kanałów komunikacyjnych z wykorzystaniem protokołu TLS (ang. {Transport Layer Security}). Analogicznie po klasie \code{UdpSocket} dziedziczy klasa \code{DtlsSocket}, zapewniająca szyfrowaną komunikację w oparciu o protokół DTLS (ang. {Datagram Transport Layer Security}), bazujący na UDP. 
 
-	Do obsługi różnych wariantów gniazd wykorzystano wzorzec projektowy Strategia, co pozwala na łatwe rozszerzenie systemu o kolejne protokoły poprzez dodanie nowych klas implementujących interfejs \code{ISocket}. Strukturę interfejsu \code{ISocket} zilustrowano na rysunku \ref{isocket-self}, natomiast hierarchię klas go realizujących przedstawiono na rysunku \ref{isocket}.
+	Do obsługi różnych wariantów gniazd wykorzystano wzorzec projektowy Strategia~\cite{gang}, co pozwala na łatwe rozszerzenie systemu o kolejne protokoły poprzez dodanie nowych klas implementujących interfejs \code{ISocket}. Strukturę interfejsu \code{ISocket} zilustrowano na rysunku \ref{isocket-self}, natomiast hierarchię klas go realizujących przedstawiono na rysunku \ref{isocket}.
 	
 	Metoda \code{connect()} inicjuje nawiązanie połączenia ze zdalnym węzłem, natomiast metoda \code{accept()} odpowiada za przyjęcie połączenia przychodzącego. Obie te metody zwracają inteligentny wskaźnik (\code{std::unique_ptr}) na obiekt implementujący interfejs \code{IConnection}. Metoda \code{listen()} przełącza gniazdo sieciowe brokera w tryb nasłuchiwania, co umożliwia odbieranie na nim żądań połączeń. Z kolei metoda \code{bind()} powiązuje gniazdo z konkretnym adresem sieciowym oraz numerem portu, zapobiegając przydzieleniu przez system operacyjny losowego portu efemerycznego.
 	
@@ -571,19 +571,115 @@
 	
 	
 	Interfejs \code{IConnection} przedstawia gotowe do wymiany wiadomościami połączenie. Do wysłania pakietu służy metoda \code{send()}, do odebrania pakietu -- metoda \code{recv()}. Wspowmiane metody zostały przeciążone: jedna wersja przyjmuje \code{std::string} jako argument (używany w kodzie jako uniwersalny bufor), druga wersja przyjmuje strukturę \code{Packet}:
-	\begin{lstlisting}[caption={Struktura \code{Packet}, która wprowadza segmentację wiadomości na nagłówek (ang. header) i ciało (ang. payload).}]
+	\begin{lstlisting}[caption={Struktura \code{Packet}, która wprowadza segmentację wiadomości na nagłówek (ang. header) i ładunek (ang. payload).}]
 struct Packet {
 	std::vector<uint8_t> header;
 	std::string payload;
 };
 \end{lstlisting}
 	
-	Po interfejsie \code{IConnection} dziedziczą klasy \code{TcpConnection} oraz \code{UdpConnection}, które przedstawiają połączenia w protokołach TCP oraz UDP odpowiednio. Dostępne również połaczenia szyfrowane, które przedstawiane są przez klasy \code{TlsCallee}, \code{TlsCaller}, \code{DtlsCallee} oraz \code{DtlsCaller}. Do każdej klasy zagregowany jest obiekt klasy \code{SslRAII}, który wykorzystuje wzorzec projektowy RAII (ang. Resource Aquisition Is Initialization), który przechowuje zmienne środowiskowe, wersję i typ protokołu oraz dane sesji. Sama struktura \code{SSL} jest ukryta przed użytkownikiem w celu zabezpieczenia przed inżynierią wsteczną implementacji protokołu. Diagram klas, realizujących interfejs \code{IConnection} przedstawiony został na rysunku \ref{iconnection}.
+	Interfejs \code{IConnection} jest implementowany przez klasy \code{TcpConnection} oraz \code{UdpConnection}, odpowiadające odpowiednio połączeniom w protokołach TCP i UDP. Dostępne są również warianty szyfrowane, realizowane przez klasy \code{TlsCallee}, \code{TlsCaller}, \code{DtlsCallee} oraz \code{DtlsCaller}. Każda z nich zawiera obiekt klasy \code{SslRAII} (wykorzystującej idiom RAII, ang. {Resource Acquisition Is Initialization}), który zarządza kontekstem środowiskowym, wersją i typem protokołu oraz danymi sesji. Sama struktura \code{SSL} została zhermetyzowana i ukryta przed użytkownikiem w celu odseparowania interfejsu od zależności bibliotecznych oraz zabezpieczenia stanu sesji przed niekontrolowaną modyfikacją. Diagram klas realizujących interfejs \code{IConnection} przedstawiono na rysunku \ref{iconnection}.
+	
+	Mimo że protokół UDP jest bezpołączeniowy, w architekturze systemu przewidziano klasę \code{UdpConnection}. Wykorzystuje ona mechanizm tzw. połączonych gniazd UDP (ang. {connected UDP sockets})~\cite{unp}, w którym wywołanie funkcji systemowej \code{connect()} nie nawiązuje sesji w sieci, lecz trwale przypisuje adres zdalnego węzła (adres IP oraz numer portu) do deskryptora gniazda w jądrze systemu. Dzięki temu metoda \code{UdpSocket::accept()} może emulować akceptację połączenia: najpierw odbiera pierwszy datagram za pomocą funkcji \code{recvfrom()} w celu odczytania adresu nadawcy, następnie tworzy nowy deskryptor za pomocą \code{socket()} i powiązuje go z odczytanym adresem za pośrednictwem funkcji \code{connect()}.
 	
 	
+	Metoda \code{TcpConnection::send()} realizuje wysyłanie wiadomości poprzez wywołanie funkcji systemowej \code{sendmsg()}. Zastosowanie tablicy struktur \code{iovec}~\cite{apue} pozwala wykorzystać mechanizm wektorowego wejścia/wyjścia (ang. {scatter-gather I/O}), dzięki czemu nagłówek protokołu (rys.~\ref{trans_header}) oraz właściwy ładunek danych są łączone i przesyłane w ramach jednego wywołania systemowego, bez konieczności ich wcześniejszego kopiowania do wspólnego, ciągłego bufora w pamięci. Metodę \code{TcpConnection::send()} pokazano na listingu \ref{tcp_send}:
+	
+	\begin{lstlisting}[caption={Metoda \code{TcpConnection::send()}, która wykorzystuję mechanizm wektorowego wejścia/wyjścia. Elementy nagłówka dodawane są do kolejnych komórek wektora.},label=tcp_send]
+IConnection::Status TcpConnection::send(Packet& packet, int flag) const {
+	struct msghdr message;
+	struct iovec pack[4]; // vector to be sent
+	
+	std::memset(&message, 0, sizeof(message));
+	size_t headerSize = packet.header.size();
+	size_t payloadSize = packet.payload.size();
+	
+	pack[0].iov_base = &headerSize;
+	pack[0].iov_len = sizeof(headerSize);
+	
+	pack[1].iov_base = packet.header.data();
+	pack[1].iov_len = packet.header.size();
+	
+	pack[2].iov_base = &payloadSize;
+	pack[2].iov_len = sizeof(payloadSize);
+	
+	pack[3].iov_base = packet.payload.data();
+	pack[3].iov_len = packet.payload.size();
+	
+	message.msg_iov = pack;
+	message.msg_iovlen = 4;
+	
+	ssize_t nsend = ::sendmsg(connectionFd, &message, flag);
+	
+	if(nsend < 0) {
+		if(errno == EAGAIN) return(IConnection::Status::AGAIN);
+		logError << std::string{"send(Packet&) failed: "} + strerror(errno);
+		return(IConnection::Status::ERROR);
+	} else if(nsend == 0) {
+		return(IConnection::Status::HUP);
+	}
+	
+	return(IConnection::Status::SUCCESS);
+}
+\end{lstlisting}
 	
 	
+	Odebranie wiadomości, wysłanej za pomocą \code{TcpConnection::send()} odbywa się za pomocą metod \code{TcpConnection::recvHeade()} oraz \code{TcpConnection::recvPayload()}. 
 	
+	\begin{lstlisting}[caption={Odebranie wiadomości za pomocą metody \code{TcpConnection::recv()}},label=tcp_revc]
+IConnection::Status TcpConnection::recv(Packet& packet, int flag) const {
+	auto status = recvHeader(packet.header, flag);
+
+	if(status != IConnection::Status::SUCCESS) {
+		logWarn << std::string{"recv(Packet&) failed: "} + strerror(errno);
+		return(status);
+	}
+	
+	status = recvPayload(packet.payload, true, flag);
+	
+	if(status != IConnection::Status::SUCCESS) {
+		if(errno == EAGAIN) return(IConnection::Status::AGAIN);
+		
+		logError << std::string{"recvPayload(Packet&) failed: "} + strerror(errno);
+		return(status);
+	}
+	
+	return(status);
+}
+\end{lstlisting}
+	
+	Każda ze wspomnianych metod na początku wywołuje funkcję \code{recv()}, odczytując pierwsze \code{sizeof(size_t)} określających rozmiar nagłówka (w przypadku \code{recvHeader()}) lub rozmiar ładunku wiadomości (w przypadku \code{recvPayload()}). W kolejnym kroku, znając już oczekiwaną długość danych, metody te ponownie wywołują \code{recv()}, aby odebrać dokładnie tylu bajtów, ile zajmuje właściwy nagłówek lub ładunek. Implementację metody \code{recvHeader()} przedstawiono na listingu~\ref{recvheader}.
+	
+	\begin{lstlisting}[caption={Metoda \code{recvHeader()}. Najpierw odbiera długość nagłówka (64-bitowa liczba), zatem sam nagłówek.},label=recvheader]
+IConnection::Status TcpConnection::recvHeader(std::vector<uint8_t>& header, int flag) const {
+	std::string tmp;
+	size_t headerSize;
+	tmp.resize(sizeof(headerSize));
+	// receive size of header:
+	auto status = this->recv(tmp, sizeof(headerSize), flag); 
+	
+	if(status != IConnection::Status::SUCCESS)
+		return(status);
+	
+	// evaluate size of header:
+	std::memcpy(&headerSize, tmp.data(), sizeof(headerSize));
+	tmp.clear();
+	
+	// receive header:
+	status = this->recv(tmp, headerSize, flag);
+	
+	if(status == IConnection::Status::SUCCESS) {
+		header.resize(tmp.size());
+		std::memcpy(header.data(), tmp.data(), tmp.size()); 
+		
+	} else {
+		logError << std::string{"recvHeader(std::vector<uint8_t>&) failed: "} 
+			+ strerror(errno);
+	}
+	
+	return(status);
+}
+\end{lstlisting}
 	
 	
 	
@@ -612,20 +708,7 @@ struct Packet {
 	\section*{Podsumowanie}
 	
 	\begin{itemize}
-		\item Каждый день (особенно в век развития ИИ) в мире пишеться миллион строк кода, который, вопреки ожиданиям, не решает новых проблем. Код, который нужно удерживать копится. Удерживание кода стоит времени, денег и сил. 
-		
-		Например, существует несколько сотен дистрибутивов Линукса. Почти каждый дистрибутив пытается выделится за счет мнимых качеств, при этом в своей сути являясь той же операционной системой, нацеленной на тех же пользователей, что и условно называемые первичные  дистрибутивы (Debian, Fedora, Arch). Поддерживание малопопулярных дистрибутивов имеет смысл только тогда, когда они имеют целевую аудиторию, которая имеет конкретные, технически оправданные причины для использования малопопулярного дистрибутива. 
-		
-		Если бы силы и время, потраченные на поддержку рудиментарных дистрибутивов были вложены в развитие первичных дистрибутивов, то произошло бы следующее: 
-		\begin{itemize}
-			\item Тысячи программистов не писали бы параллельно код, решающий одну и ту же задачу тысячью разных способов;
-			
-			\item Развитие основных дистрибутивов значительно ускорилось бы. 
-		\end{itemize}
-		
-		
-		Проводя аналогию с моей работой -- я написал протокол для обслуживания сенсорных сетей с нуля, то есть мне пришлось иметь дело с имплементацией и отладкой, в частности, транспортного слоя, что не было оправдано в случае с моей работой. Я потратил много времени и сил на то, что было уже многократно написано кем-то кроме меня (причем, по моему предположению, написано намного лучше). Я мог бы взять готовое решение и потратить время на проектирование и разработку логики связанной с моей непосредственной работой, а именно логика обслуживания сенсорных систем, то есть пройти по ёще непротоптанной (по крайней мере не так сильно) тропе. 
-		
+
 		
 		\item Не совсем удачным архитектурным решением было перенести ответственность за определение роли узла на класс \code{MonitoredNode} (который представляет готовое для работы сетевое подключение). Такое решение ведет к ситуации, когда одно сетевое подключение может быть \textit{только} потребителем или \textit{только} издателем на нескольких темах одновременно. Хранить роль узла должен класс \code{MessageRouter}. Тогда один объект \code{MonitoredNode} может быть потребителем в одной теме и издателем в другой.
 		
@@ -727,9 +810,14 @@ struct Packet {
 		
 		
 		\bibitem{chemIndustryIoT} 
-		Hao Li, Mailing Jiang
+		Hao Li, Mailing Jiang,
 		\textit{Research on Real time Monitoring System for Chemical Production Based on Industrial Internet of Things}, Procedia Computer Science, 2026
 		
+		
+		\bibitem{IoTinV2I}
+		Purshotam S Yadav,
+		\textit{Enhancing Real-Time Data Communication and Security in Connected			Vehicles Using MQTT Protocol},
+		Journal of Artificial Intelligence \& Cloud Computing, 2022
 	\end{thebibliography}
 	
 	

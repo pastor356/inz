@@ -13,17 +13,17 @@
 \contentsline {subsubsection}{\numberline {3.1.1}Warstwa transportowa}{12}{}%
 \contentsline {subsubsection}{\numberline {3.1.2}Warstwa Connection Monitor}{12}{}%
 \contentsline {subsubsection}{\numberline {3.1.3}Warstwa sesji}{13}{}%
-\contentsline {subsubsection}{\numberline {3.1.4}Przedstawienie węzła w systemie}{15}{}%
-\contentsline {subsubsection}{\numberline {3.1.5}Warstwa dystrybucji danych}{15}{}%
-\contentsline {subsection}{\numberline {3.2}Aplikacja klienta}{16}{}%
-\contentsline {subsection}{\numberline {3.3}Płytka obwodu drukowanego}{17}{}%
-\contentsline {section}{\numberline {4}Implementacja protokołu oraz brokera}{17}{}%
-\contentsline {subsection}{\numberline {4.1}Warstwa transportowa}{17}{}%
-\contentsline {subsection}{\numberline {4.2}Warstwa Connection Monitor}{19}{}%
-\contentsline {subsection}{\numberline {4.3}Warstwa sesji}{19}{}%
-\contentsline {subsection}{\numberline {4.4}Przedstawienie węzła w systemie}{19}{}%
-\contentsline {subsection}{\numberline {4.5}Warstwa dystrybucji danych}{19}{}%
-\contentsline {section}{\numberline {5}Zewnętrzna aplikacja konsumenta}{19}{}%
-\contentsline {section}{\numberline {6}Pomiary i testy systemu}{19}{}%
-\contentsline {subsection}{\numberline {6.1}Testy jednostkowe}{19}{}%
-\contentsline {subsection}{\numberline {6.2}Test wydajnościowy}{19}{}%
+\contentsline {subsubsection}{\numberline {3.1.4}Przedstawienie węzła w systemie}{16}{}%
+\contentsline {subsubsection}{\numberline {3.1.5}Warstwa dystrybucji danych}{16}{}%
+\contentsline {subsection}{\numberline {3.2}Aplikacja klienta}{17}{}%
+\contentsline {subsection}{\numberline {3.3}Płytka obwodu drukowanego}{18}{}%
+\contentsline {section}{\numberline {4}Implementacja protokołu oraz brokera}{18}{}%
+\contentsline {subsection}{\numberline {4.1}Warstwa transportowa}{18}{}%
+\contentsline {subsection}{\numberline {4.2}Warstwa Connection Monitor}{23}{}%
+\contentsline {subsection}{\numberline {4.3}Warstwa sesji}{23}{}%
+\contentsline {subsection}{\numberline {4.4}Przedstawienie węzła w systemie}{23}{}%
+\contentsline {subsection}{\numberline {4.5}Warstwa dystrybucji danych}{23}{}%
+\contentsline {section}{\numberline {5}Zewnętrzna aplikacja konsumenta}{23}{}%
+\contentsline {section}{\numberline {6}Pomiary i testy systemu}{23}{}%
+\contentsline {subsection}{\numberline {6.1}Testy jednostkowe}{23}{}%
+\contentsline {subsection}{\numberline {6.2}Test wydajnościowy}{23}{}%
