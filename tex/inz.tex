@@ -505,7 +505,7 @@
 	
 	
 	
-	\subsection{Aplikacja} 
+	\subsection{Aplikacja klienta} 
 	
 	\begin{figure}[H]
 		\centering
@@ -516,7 +516,7 @@
 	
 	
 	
-	Aplikacja subskrybuje się na każdy temat i zapisuje dane otrzymane od brokera w bazie danych. Blok Active Queue odpowiada za rozdzielenie zlecenia zapisu danych do bazy od jego faktycznego wykonania \cite{posa} \cite{conc}, dzięki czemu operacja ta nie blokuje głównego procesu aplikacji klienta. 
+	Aplikacja klienta subskrybuje się na każdy temat i zapisuje dane otrzymane od brokera w bazie danych. Blok Active Queue odpowiada za rozdzielenie zlecenia zapisu danych do bazy od jego faktycznego wykonania \cite{posa} \cite{conc}, dzięki czemu operacja ta nie blokuje głównego procesu aplikacji klienta. 
 
 	Jako bazę danych w aplikacji klienta zastosowano system InfluxDB, ponieważ jest on zoptymalizowany pod kątem przechowywania szeregów czasowych. W bazie danych każdemu tematowi odpowiada para kolumn -- stempel czasowy oraz wartość, którą aplikacja zapisuje do bazy danych. Do wizualizacji danych na wykresach wykorzystano narzędzie open-source Grafana, które cyklicznie odpytuje bazę danych w poszukiwaniu nowych rekordów i w przypadku ich pojawienia się aktualizuje wykres. Przy pojawieniu się nowego tematu aplikacja odrazu subskrybuje się i dodaje nowy wykres na pulpit.
 	
@@ -524,7 +524,7 @@
 	
 	
 	
-	\subsection{Płytka PCB z czujnikami}
+	\subsection{Płytka obwodu drukowanego}
 	
 	\begin{figure}[H]
 		\centering
