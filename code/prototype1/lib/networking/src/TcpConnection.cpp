@@ -224,7 +224,7 @@ IConnection::Status TcpConnection::recvHeader(std::vector<uint8_t>& header, int 
 	std::memcpy(&headerSize, tmp.data(), sizeof(headerSize));
 	tmp.clear();
 
-	status = this->recv(tmp, headerSize, 0);
+	status = this->recv(tmp, headerSize, flag);
 
 	if(status == IConnection::Status::SUCCESS) {
 		header.resize(tmp.size());
@@ -260,7 +260,7 @@ IConnection::Status TcpConnection::recvPayload(std::string& payload, bool expect
 		return(IConnection::Status::SUCCESS);
 	}
 
-	if(expected) status = this->recv(payload, payloadSize, 0);
+	if(expected) status = this->recv(payload, payloadSize, flag);
 
 	if(status != IConnection::Status::SUCCESS) {
 		logError << std::string{"recvPayload(std::string&) failed: "} + strerror(errno);
