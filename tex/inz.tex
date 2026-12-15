@@ -69,95 +69,133 @@
 	
 	\tableofcontents
 	\newpage
+	\section*{Spis skrótów i oznaczeń} 
+
+
+	\begin{tabular}{@{}p{2.5cm}p{12.8cm}@{}}
+		\textbf{ADC} & \textit{Analog-ot-Digital Converter} -- przetwornik analogowo-cyfrowy \\ 
+		\textbf{API} & \textit{Application Programming Interface} -- interfejs programowania aplikacji \\[4pt]
+		\textbf{DTLS} & \textit{Datagram Transport Layer Security} -- protokół kryptograficzny zapewniający poufność i integralność komunikacji datagramowej (UDP) \\[4pt]
+		\textbf{EV} & \textit{Electric Vehicle} -- pojazd elektryczny \\[4pt]
+		\textbf{I\textsuperscript{2}C} & \textit{Inter-Integrated Circuit} -- szeregowa magistrala komunikacji międzyukładowej \\[4pt]
+		\textbf{IoT} & \textit{Internet of Things} -- Internet Rzeczy \\[4pt]
+		\textbf{NFR} & \textit{Non-Functional Requirements} -- wymagania niefunkcjonalne \\[4pt]
+		\textbf{PROFINET} & \textit{Process Field Network} -- przemysłowa sieć obiektowa oparta na standardzie Ethernet \\[4pt]
+		\textbf{Pub/Sub} & \textit{Publish--Subscribe} -- wzorzec architektoniczny publikacja--subskrypcja \\[4pt]
+		\textbf{RAII} & \textit{Resource Acquisition Is Initialization} -- idiom zarządzania zasobami w języku C++ wiążący czas życia zasobu z czasem życia obiektu \\[4pt]
+		\textbf{TCP} & \textit{Transmission Control Protocol} -- połączeniowy protokół warstwy transportowej zapewniający niezawodną transmisję strumieniową \\[4pt]
+		\textbf{TLS} & \textit{Transport Layer Security} -- protokół kryptograficzny zapewniający poufność i integralność komunikacji sieciowej \\[4pt]
+		\textbf{UDP} & \textit{User Datagram Protocol} -- bezpołączeniowy protokół warstwy transportowej oparty na przesyłaniu datagramów \\[4pt]
+		\textbf{V2H} & \textit{Vehicle-to-Home} -- technologia dwukierunkowego przesyłu energii między pojazdem elektrycznym a instalacją domową \\[4pt]
+	
+	\end{tabular}
+	\newpage
+	\section*{Wstęp} 
+	
+	
+	\newpage
 	\section{Motywacja i cele pracy}
 	Współczesne pojazdy elektryczne wyposażone są w rozbudowane układy sensoryczne monitorujące zarówno otoczenie i bezpieczeństwo jazdy:
 	lidary, radary, kamery, 
-	\emphasize{przeciwblokujący układ hamulcowy (ang. Anti-lock Braking System, ABS) i system elektronicznej stabilizacji jazdy (ang. electronic stability program, ESP)}, 
-	jak i kluczowe parametry napędu, takie jak natężenie prądu uzwojeń czy prędkość obrotowa silnika. Pozyskiwane dane telemetryczne są niezbędne nie tylko w bieżącej eksploatacji, lecz także na~etapie projektowania i diagnostyki — pozwalają na~dobór nastaw regulatorów, analizę procesów starzeniowych oraz ocenę zachowania podzespołów w skrajnych warunkach bez konieczności stosowania kosztownych badań inwazyjnych.
+	przeciwblokujący układ hamulcowy (ang. \textit{anti-lock braking system}, ABS) i system elektronicznej stabilizacji jazdy (ang. \textit{electronic stability program}, ESP); 
+	jak i kluczowe parametry napędu, takie jak natężenie prądu uzwojeń czy prędkość obrotowa silnika. Pozyskiwane dane telemetryczne są~niezbędne nie tylko w bieżącej eksploatacji, lecz także na~etapie projektowania i diagnostyki — pozwalają na~dobór nastaw regulatorów, analizę procesów starzeniowych oraz ocenę zachowania podzespołów w skrajnych warunkach, bez konieczności stosowania kosztownych badań inwazyjnych.
 
-	Same wyniki pomiarów pozostają jednak bezużyteczne bez mechanizmu ich dystrybucji do odbiorców końcowych, co wymusza przekształcenie autonomicznych układów pomiarowych w sieć sensoryczną. Jej centralnym elementem staje się broker pośredniczący w wymianie danych między węzłami-producentami a konsumentami. Węzły te komunikują się zazwyczaj bezprzewodowo zgodnie z normą ISO/IEC 7498-1.
+	Same wyniki pomiarów pozostają jednak bezużyteczne bez mechanizmu ich dystrybucji do odbiorców końcowych, co wymusza przekształcenie autonomicznych układów pomiarowych w sieć sensoryczną. Jej centralnym elementem staje się broker pośredniczący w wymianie danych między węzłami-producentami a konsumentami. Węzły sieci komunikują się zazwyczaj bezprzewodowo zgodnie z normą ISO/IEC 7498-1.
 	
-	\emphasize{Motywacją do podjęcia tematu jest brak protokołów komunikacyjnych, które byłyby jednocześnie bezpieczne, wydajne oraz łatwe we wdrożeniu. Celem pracy jest wykazanie praktycznego zastosowania zaprojektowanego protokołu oraz uruchomienie platformy telemetrycznej do dystrybucji danych w systemie pojazd–dom (ang. Vehicle-to-Home, V2H). W ramach pracy przewidziano również przeprowadzenie testów aplikacji brokera z wykorzystaniem węzłów wirtualnych, które posłużą do jego obciążenia i weryfikacji poprawności działania protokołu.}
+	Motywacją do podjęcia tematu jest brak protokołów komunikacyjnych, które byłyby jednocześnie bezpieczne, wydajne oraz łatwe do wdrożenia. Celem pracy jest wykazanie praktycznego zastosowania zaprojektowanego protokołu oraz uruchomienie platformy telemetrycznej dystrybucji danych w systemie pojazd–dom (ang. \textit{Vehicle-to-Home}, V2H). W ramach pracy przewidziano również przeprowadzenie testów wydajnościowych aplikacji brokera z wykorzystaniem węzłów wirtualnych, które posłużą do jego obciążenia i weryfikacji poprawności działania protokołu. 
+	
+	Rysunek~\ref{gemini} ilustruje przykładowy system V2H, w którym dane telemetryczne z pojazdu elektrycznego trafiają przez platformę pośredniczącą (brokera) do aplikacji klienckich, wspierając dwukierunkowe zarządzanie energią pomiędzy pojazdem, instalacją domową a siecią elektroenergetyczną. 
 	
 	
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.7\linewidth]{intro/gemini_img}
+		\caption{Schemat ideowy platformy telemetrycznej}
+		\label{gemini}
+	\end{figure}
+	
+	\newpage
 	\section{Część teoretyczna (nazwać inaczej)}
 	
 	\subsection{Architektura publikacja-subskrypcja}
 	
-	Architektura publikacja-subskrypcja (ang. publish--subscribe) to wzorzec komunikacyjny znajdujący szerokie zastosowanie w systemach Internetu Rzeczy (ang. Internet of Things,~IoT) oraz sieciach rozproszonych. \emphasize{W sieci rozproszonej węzłem się nazywa aplikacja, który nawiązuje komunikację z brokerem i publikuje dane lub subskrybuje się na obsługiwane przez broker tematy}. W modelu tym wyróżnia się dwie główne role węzłów: wydawcę (producenta), który generuje i wysyła dane, oraz subskrybenta (konsumenta), który odbiera interesujące go informacje. Centralnym pojęciem tej architektury jest kanał logiczny określany jako temat. Producent publikuje komunikaty w ramach konkretnego tematu, natomiast konsument subskrybuje się na wybrany temat, dzięki czemu automatycznie otrzymuje wszystkie przypisane do niego wiadomości.
+	Architektura publikacja-subskrypcja (ang. \textit{publish-subscribe architecture}) to wzorzec komunikacyjny znajdujący szerokie zastosowanie w systemach Internetu Rzeczy (ang. \textit{internet of things},~IoT) oraz sieciach rozproszonych. W sieci rozproszonej węzłem nazywa  się aplikację, która nawiązuje komunikację z brokerem i publikuje dane lub subskrybuje się na obsługiwane przez broker tematy. W modelu tym wyróżnia się dwie główne role węzłów: nadawcę (producenta), który generuje i wysyła dane, oraz subskrybenta (konsumenta), który odbiera interesujące go informacje. Centralnym pojęciem tej architektury jest kanał logiczny określany jako temat. Producent publikuje komunikaty w ramach konkretnego tematu, natomiast konsument subskrybuje się na wybrany temat, dzięki czemu automatycznie otrzymuje wszystkie przypisane do niego wiadomości.
 	
-
 	
-	W klasycznej architekturze klient-serwer bezpośrednia wymiana wiadomości pomiędzy producentem a konsumentem wymagałaby od odbiorcy znajomości szczegółów technicznych nadawcy, takich jak:
+	W klasycznej architekturze klient-serwer bezpośrednia wymiana wiadomości między producentem a konsumentem wymagałaby od odbiorcy znajomości szczegółów technicznych nadawcy, takich jak:
 	\begin{enumerate}
-		\item adres sieciowy (ang. Internet Protocol, IP) węzła produkującego,
+		\item adres sieciowy (ang. \textit{internet protocol}, IP) węzła produkującego,
 		\item numer portu, na którym nasłuchuje usługa,
 		\item protokół warstwy transportowej i aplikacyjnej,
 		\item struktura oraz format serializacji przesyłanych danych.
 	\end{enumerate}
 
 	
+
+	
+	W takim podejściu każdy węzeł sensoryczny musiałby pełnić funkcję serwera, samodzielnie obsługując połączenia przychodzące od wszystkich zainteresowanych konsumentów. Prowadzi to do silnego sprzężenia (ang. \textit{tight coupling}) komponentów, nadmiernego obciążenia zasobów obliczeniowych oraz sieciowych czujników, a także istotnie utrudnia skalowanie systemu. Przykład dystrybucji danych w architekturze klient-serwer przedstawiony został na rysunku \ref{cli_serv_arch}.
+	
 	\begin{figure}[H]
 		\centering
 		\includegraphics[width=0.6\linewidth]{intro/cli-serv-arch}
-		\caption{Dystrybucja danych w architekturze klient-serwer. Klient powinien znać adresy sieciowe serwerów, które publikują mierzone wielkości.}
+		\caption{Dystrybucja danych w architekturze klient-serwer. Klient powinien znać adresy sieciowe serwerów, które publikują mierzone wielkości}
+		\label{cli_serv_arch}
 	\end{figure}
 	
-	W takim podejściu każdy węzeł sensoryczny musiałby pełnić funkcję serwera, samodzielnie obsługując połączenia przychodzące od wszystkich zainteresowanych konsumentów. Prowadzi to do silnego sprzężenia (ang. tight coupling) komponentów, nadmiernego obciążenia zasobów obliczeniowych oraz sieciowych czujników, a także istotnie utrudnia skalowanie systemu.
-	
-	Zastosowanie architektury publikacja-subskrypcja eliminuje te ograniczenia poprzez wprowadzenie pośrednika -- brokera wiadomości. Konsument nie musi znać adresu IP, portu ani parametrów sieciowych węzła produkującego, a jedynie adres samego brokera. Zapewnia to luźne sprzężenie, umożliwiając niezależną rozbudowę sieci sensorycznej oraz dynamiczne dołączanie kolejnych odbiorców danych telemetrycznych.
+	Zastosowanie architektury publikacja-subskrypcja eliminuje te ograniczenia przez wprowadzenie pośrednika -- brokera wiadomości. Konsument nie musi znać adresu IP, portu ani parametrów sieciowych węzła produkującego, a jedynie adres samego brokera. Zapewnia to~luźne sprzężenie, umożliwiając niezależną rozbudowę sieci sensorycznej oraz dynamiczne dołączanie kolejnych odbiorców danych telemetrycznych. Na rysunku \ref{pub_sub_arch} przedstawiono przykład dystrybucji danych w sieci sensorycznej o architekturze publikacja-subskrypcja. 
 	
 	\begin{figure}[H]
 		\centering
 		\includegraphics[width=0.6\linewidth]{intro/pub-sub-arch}
-		\caption{Dystrybucja danych w architekturze publikacja-subskrypcja. Klient zna adres sieciowy brokera i nazwę tematu, na którym będą pojawiać się wyniki pomiarów.}
+		\caption{Dystrybucja danych w architekturze publikacja-subskrypcja. Klient zna adres sieciowy brokera i nazwę tematu, na którym będą pojawiać się wyniki pomiarów}
+		\label{pub_sub_arch}
 	\end{figure}
 	
 	
 	
 	W elektromobilności prowadzone są liczne eksperymenty dotyczące danej architektury\cite{mqttV2I}, ale na dzień dzisiejszy nie znaleziono jednolitego rozwiązania, który dałoby się rozwinąć do skali przemysłowej\cite{vehIoT}. 
 	
-	\subsection{Przegląd protokołów komunikacyjnych w IoT w zastosowanu do elektromobilności}
+	\subsection{Przegląd protokołów komunikacyjnych w IoT do zastosowań w elektromobilności}
 	
-	Protokoły komunikacyjne w stosowane w sieciach IoT można klasyfikować według następujących kryteriów:
+	Protokoły komunikacyjne stosowane w sieciach IoT można sklasyfikować według następujących kryteriów:
 	
 	\begin{itemize}
 		\item niezawodności; 
-		\item opóźnień czasowych;  
+		\item wydajności czasowych;  
 		\item złożoności wdrożenia;
-		\item architekrury.  
+		\item architektury.  
 	\end{itemize}
-	Zwiększanie poziomu niezawodności — realizowane poprzez mechanizmy potwierdzania odbioru, retransmisji oraz kontroli błędów — wiąże się zazwyczaj ze wzrostem opóźnień czasowych wynikających z dodatkowego przetwarzania wiadomości. Wraz z wymaganiami dotyczącymi niezawodności i bezpieczeństwa rośnie również złożoność wdrożenia (przykładem są rozbudowane protokoły przemysłowe, takie jak OPC UA, Profinet czy DDS). Przyjęta architektura komunikacji (np. model klient–serwer lub publikacja/subskrypcja) wyznacza docelowy obszar zastosowania danego protokołu.
+	Zwiększanie poziomu niezawodności, realizowane przez mechanizmy potwierdzania odbioru, retransmisji oraz kontroli błędów, wiąże się zazwyczaj ze wzrostem opóźnień czasowych wynikającym z przetwarzania dodatkowych wiadomości. Wymagania dotyczącyme niezawodności i bezpieczeństwa skutkują również wzrostem złożoności wdrożenia (przykładem są rozbudowane protokoły przemysłowe, takie jak zunifikowana architektura OPC (ang. \textit{OPC unified architecture}, OPC UA), przemysłowa sieć obiektowa PROFINET (ang. \textit{\textbf{pro}cess \textbf{fi}eld \textbf{net}work}), czy usług dystrybucji danych (ang. \textit{data disribution service,} DDS). Przyjęta architektura komunikacji (np. model klient–serwer lub publikacja/subskrypcja) wyznacza docelowy obszar zastosowania danego protokołu.
 	
 
-	Protokół MQTT (ang. Message~Queuing~Telemetry~Transport) jest protokołem zorientowanym na połączenie, wykorzystującym protokół TCP (ang. Transmission Control Protocol) w warstwie transportowej~\cite{protocolOverviewV2I}. Protokół przewiduje trzy poziomy jakości usług  (ang. Quality of Service, QoS). \emphasize{Drugi i trzeci poziomy QoS wykorzystują mechanizm potwierdzenia dostawy wiadomości, co sprawia, że nadawca wiadomości ma pewność, że odbiorca dostał wiadomość.}
+	Protokół MQTT (ang. \textit{message~queuing~telemetry~transport}) jest protokołem zorientowanym na połączenie, wykorzystującym protokół kontroli transmisji (ang. \textit{transmission control protocol}, TCP) w warstwie transportowej~\cite{protocolOverviewV2I}. Protokół przewiduje trzy poziomy jakości usług  (ang. \textit{quality of service}, QoS). Drugi i trzeci poziom QoS wykorzystują mechanizm potwierdzenia odbioru wiadomości, co sprawia, że nadawca wiadomości ma pewność, że transmisja przebiegła poprawnie.
 	
 	
 
 	
-	MQTT wykorzystuje protokół TCP w warstwie transportowej, co sprawia, że w warunkach \emphasize{pokojowych} % review
-	(przy stałym połączeniu do sieci) jest popularnym~\cite{protocolOverviewV2I} protokołem komunikacyjnym w systemach z obszaru IoT. 
+	Zastosowanie protokołu TCP w warstwie transportowej sprawia, że protokół MQTT w warunkach stałego połączenia z siecią jest popularnym~\cite{protocolOverviewV2I} protokołem komunikacyjnym w systemach z obszaru IoT. 
 	
-	W warunkach dużej mobilności pojazdu bezprzewodowe łącze TCP ulega częstemu zerwaniu, a ponowne ustanowienie transmisji wymaga każdorazowego przeprowadzenia trójstopniowej procedury nawiązywania połączenia (ang. three-way handshake). Przy znacznej częstotliwości rozłączeń konieczność ciągłej renegocjacji sesji generuje istotny narzut sieciowy i czasowy, co negatywnie wpływa na płynność oraz ciągłość przekazu danych.
+	W warunkach dużej mobilności pojazdu bezprzewodowe łącze TCP ulega częstemu zerwaniu, a ponowne ustanowienie transmisji wymaga każdorazowego przeprowadzenia trójstopniowej procedury nawiązywania połączenia (ang. \textit{three-way handshake}). Przy znacznej częstotliwości rozłączeń konieczność ciągłej renegocjacji sesji generuje istotny narzut sieciowy i czasowy, co~negatywnie wpływa na płynność oraz ciągłość transmisji danych.
 	
-	\emphasize{W podstawowej wersji broker MQTT przesyła} pakiety w postaci jawnej, % review
-	co stwarza ryzyko naruszenia poufności danych w wypadku transmisjiz wykorzystaniem niezabezpieczonego kanału komunikacyjnego. W celu spełnienia wymogów ochrony danych osobowych i telemetrycznych konieczne staje się wdrożenie protokołu MQTTS z wykorzystaniem TLS (ang. Transport Layer Security), lub autorskiego szyfrowania ramek danych przed ich publikacją.
-	
+	W podstawowej wersji broker MQTT przesyła pakiety w postaci jawnej,
+	co stwarza ryzyko naruszenia poufności danych w wypadku transmisji z wykorzystaniem niezabezpieczonego kanału komunikacyjnego. W celu spełnienia wymogów ochrony danych osobowych i telemetrycznych konieczne staje się wdrożenie protokołu MQTTS z wykorzystaniem TLS (ang. \textit{transport layer security}), lub indywidualnego schematu szyfrowania ramek danych przed ich publikacją.
 	
 	
 	
-	CoAP (ang. Constrained Application Protocol) jest protokołem bazującym na UDP (ang. User Datagram Protocol), znajdującym szerokie zastosowanie w systemach wbudowanych i zeroenergetycznych. Wykorzystuje architekturę klient-serwer. Pod względem niezawodności protokół wspiera opcjonalne potwierdzanie otrzymanych wiadomości. 
+	
+	CoAP (ang. \textit{constrained application protocol}) jest protokołem bazującym na protokół pakietów użytkownika (ang. \textit{user datagram protocol}, UDP), znajdującym szerokie zastosowanie w systemach wbudowanych i zeroenergetycznych. Wykorzystuje architekturę klient-serwer. Pod względem niezawodności protokół wspiera opcjonalne potwierdzanie otrzymanych wiadomości. 
 	
 	% TODO: diagram sekwencji potwierdzenia
 	
-	Charakteryzuje się \emphasize{najmniejszym rozmiarem nagłówka} spośród protokołów komunikacyjnych oraz najniższych czasów odpowiedzi~\cite{protocolOverviewV2I} dla małych (poniżej 10 kB) pakietów danych. 
+	Charakteryzuje się najmniejszym rozmiarem nagłówka	 spośród protokołów komunikacyjnych oraz najktórszym czasem odpowiedzi~\cite{protocolOverviewV2I} dla małych  pakietów danych (o rozmiarze poniżej 10 kB). 
 	
 	Głównym ograniczeniem protokołu CoAP w rozbudowanych platformach telemetrycznych V2H jest jego architektura klient–serwer, która wymusza bezpośrednią znajomość adresów punktów końcowych i nie zapewnia pełnej separacji producentów oraz konsumentów danych, charakterystycznej dla systemów z centralnym brokerem wiadomości.
 	
 	
-	QUIC (ang. \textit{Quick UDP Internet Connections}) to protokół warstwy transportowej ogólnego przeznaczenia, opracowany w 2012 roku, łączący mechanizmy niezawodności znane z protokołu TCP (gwarancja dostarczenia danych, kontrola przeciążeń, retransmisja utraconych pakietów) z szybkością oraz niskim narzutem obliczeniowym bezpołączeniowego protokołu UDP~\cite{protocolOverviewV2I}. Protokół ten wypełnia lukę pomiędzy klasycznym TCP a UDP, stanowiąc rozwiązanie dla aplikacji wymagających jednocześnie niezawodnej transmisji, niskich opóźnień oraz wbudowanego szyfrowania (TLS 1.3)~\cite{protocolOverviewV2I}.
+	Szybkie połączenie UDP (ang. \textit{quick UDP internet connections}, QUIC) to protokół warstwy transportowej ogólnego przeznaczenia, opracowany w 2012 roku, łączący mechanizmy niezawodności znane z protokołu TCP (gwarancja dostarczenia danych, kontrola przeciążeń, retransmisja utraconych pakietów) z szybkością oraz małym narzutem obliczeniowym bezpołączeniowego protokołu UDP~\cite{protocolOverviewV2I}. Protokół ten wypełnia lukę między klasycznym TCP a UDP, stanowiąc rozwiązanie dla aplikacji wymagających jednocześnie niezawodnej transmisji, niskich opóźnień oraz wbudowanego szyfrowania komunikacji (TLS 1.3)~\cite{protocolOverviewV2I}.
 	
-	Kluczowymi cechami QUIC z perspektywy komunikacji między pojazdami są multipleksowanie strumieni (eliminujące problem blokowania nagłówka linii, ang. head-of-line blocking) oraz mechanizm migracji połączeń (ang. connection migration)~\cite{protocolOverviewV2I}. Pozwala on na utrzymanie ciągłości sesji przy zmianie adresu IP lub interfejsu sieciowego (np. podczas przełączania pojazdu między domową siecią Wi-Fi a siecią komórkową), bez konieczności ponownego przeprowadzania kosztownej procedury nawiązywania połączenia.
+	Kluczowymi cechami QUIC, z perspektywy komunikacji między pojazdami, są: multipleksowanie strumieni, eliminujące problem blokowania nagłówka linii, (ang. \textit{head-of-line blocking}) oraz mechanizm migracji połączeń (ang. \textit{connection migration})~\cite{protocolOverviewV2I}. Pozwala on na utrzymanie ciągłości sesji przy zmianie adresu IP lub interfejsu sieciowego, np. podczas przełączania pojazdu między domową siecią Wi-Fi a siecią komórkową, bez konieczności ponownego przeprowadzania kosztownej procedury nawiązywania połączenia.
 	
 	
 	
@@ -165,19 +203,19 @@
 	
 	\subsection{Idea projektowanego systemu telemetrycznego}
 	
-	System Vehicle-to-Home (V2H) zakłada integrację pojazdu elektrycznego z infrastrukturą Internetu Rzeczy (IoT) inteligentnego domu w celu dwukierunkowej wymiany energii -- w takim układzie samochód pełni rolę mobilnego magazynu energii \cite{energyMenegmentForEVOwners} -- oraz ciągłego przesyłania danych telemetrycznych dotyczących stanu baterii, warunków środowiskowych czy dynamiki pojazdu \cite{IoTinV2I}. Pozwala to na inteligentne zarządzanie domowym bilansem energetycznym, np. zasilanie budynku w godzinach szczytu lub podczas awarii sieci elektroenergetycznej \cite{energyMenegmentForEVOwners}, a także na bieżące monitorowanie bezpieczeństwa i warunków eksploatacji akumulatora \cite{chemIndustryIoT}.
+	System Vehicle-to-Home (V2H) zakłada integrację pojazdu elektrycznego z infrastrukturą Internetu Rzeczy (IoT) inteligentnego domu w celu dwukierunkowej wymiany energii (w takim układzie samochód pełni rolę mobilnego magazynu energii \cite{energyMenegmentForEVOwners}) oraz ciągłego przesyłania danych telemetrycznych dotyczących stanu baterii, warunków środowiskowych czy dynamiki pojazdu \cite{IoTinV2I}. Pozwala to na inteligentne zarządzanie domowym bilansem energetycznym, np.~zasilanie budynku w okresach szczytowego zapotrzebowania na moc lub podczas awarii sieci elektroenergetycznej \cite{energyMenegmentForEVOwners}, a także na bieżące monitorowanie bezpieczeństwa i warunków eksploatacji akumulatora \cite{chemIndustryIoT}.
 	
-	W inteligentnym domu zazwyczaj przetwarzane są dane z wielu czujników, które monitorują, np. temperaturę i ciśnienie w konkretnym pomieszczeniu. Na podstawie tych danych system generuje odpowiedne sygnały sterujące (np. ustalającę temperaturę na grzejniku termostatycznym). 
+	W inteligentnym domu zazwyczaj przetwarzane są dane z wielu czujników, które monitorują parametry, np. temperaturę i ciśnienie, w konkretnym pomieszczeniu. Na podstawie tych danych system generuje odpowiedne sygnały sterujące, np.~ustalającę temperaturę na grzejniku termostatycznym. 
 	
-	Samochód elektryczny, jako nośnik czujników, również mógłby stać się częścią inteligentnego domu, udostępniając dane o Stanie naładowania baterii \emphasize{(ang. State of Charge, SoC)}, temperaturze baterii oraz zużyciu części mechanicznych (np. bieżnika opon); ułatwiałoby to między innymi diagnostykę elementów energoelektronicznych. Dodatkowo pozwalałoby planowanie serwisowanię samochodu oraz dłuższe podróże. 
+	Samochód elektryczny, jako nośnik czujników, również mógłby stać się częścią inteligentnego domu, udostępniając dane o stanie naładowania baterii (ang. \textit{state of charge}, SoC), temperaturze baterii oraz zużyciu części mechanicznych, np. bieżnika opon; ułatwiałoby to między innymi diagnostykę elementów energoelektronicznych. Dodatkowo pozwalałoby to na planowanie serwisowania samochodu oraz dłuższe podróże. 
 	
 	Głównymi elementami platformy telemetrycznej są:
 	\begin{itemize}
-		\item \emphasize{źródło danych} -- czujniki znajdujące się w samochodzie;
+		\item źródło danych -- czujniki znajdujące się w samochodzie;
 		
-		\item broker -- program służący do dystrybucji danych pomiędzy tematami oraz przekazywania wiadomości do konsumentów. Odpowiada za uwierzytelnienie węzłów, utrzymywanie sesji, wznowienie połączenia;
+		\item broker -- program służący do dystrybucji danych w obrębie tematów oraz przekazywania wiadomości do konsumentów. Odpowiada za uwierzytelnianie węzłów, utrzymywanie sesji, wznawianie połączenia;
 		
-		\item odbiorca danych -- otrzymuje dane brokera, zapisuje je w bazie danych wizualizuje w postaci szeregów czasowych. 
+		\item odbiorca danych -- otrzymuje dane od brokera, zapisuje je w bazie danych i  wizualizuje w postaci szeregów czasowych. 
 	\end{itemize}
 	
 	
@@ -188,37 +226,37 @@
 	
 	\subsubsection{Źródło danych} 
 
-	Źródłem danych jest płytka obwodu drukowanego (ang. rinted Circuit Board, PCB) z trzema czujnikami cyfrowymi, dwoma czujnikami analogowymi oraz modułem komunikacyjnym w postaci układu ESP32-S3. 
+	Źródłem danych jest płytka obwodu drukowanego (ang. \textit{printed circuit board}, PCB) z trzema czujnikami cyfrowymi, dwoma czujnikami analogowymi oraz modułem komunikacyjnym w postaci układu ESP32-S3. 
 
-	Mikrokontroler ESP32-S3 odczytuje dane z magistrali $\text{I}^2\text{C}$ (ang. Inter-Integrated Circuit) oraz za pomocą przetwornika ADC (ang. Analog-to-Digital Converter), a następnie publikuje je w określonych tematach. Cała układ zasilany jest ze złącza USB-C \emphasize{(ang. Universal Serial Bus)} lub złącza zaciskowego.
+	Mikrokontroler ESP32-S3 odczytuje dane z magistrali międzyukładowej (ang. \textit{inter-integrated circuit}, $\text{I}^2\text{C}$) oraz za pomocą przetwornika analogowo-cyfrowego (ang. \textit{Analog-to-Digital Converter}, ADC), a następnie publikuje je w określonych tematach. Cały układ zasilany jest ze złącza uniwersalnej szeregowej magistrali typu C (ang. \textit{universal serial bus}, USB-C) lub złącza zaciskowego.
 	
 	
-\subsubsection{Broker i protokół komunikacyjny} 
+\subsubsection{Broker i protokół komunikacyjny} \label{protocol}
 
-	Broker jest integralną częścią platformy. Przechowuje informacje o tym, które węzły są~zasubskrybowane na dane tematy. Gdy otrzymuje wiadomość, wyszukuje temat, do którego jest ona przypisana, i przesyła ją do wszystkich węzłów, które wcześniej ten temat zasubskrybowały. 
-	Odpowiada również za rejestrację i logowanie węzłów. Podczas procedury nawiązywania połączenia oczekuje od węzła loginu, hasła oraz sekretu. \emphasize{Login i hasło służą do uwierzytelniania użytkownika w systemie, podczas gdy sekret jest hasłem ustalającym prawa węzła w ramach konkretnego tematu.}
-	Wprowadza gradację uprawnień do tematów. Oznacza to, że nie każdy węzeł może zasubskrybować się na konkretny temat lub publikować w nim dane. Przewidziano 3 poziomy uprawnień:
+	Broker jest integralną częścią platformy. Przechowuje informacje o tym, które węzły są~zasubskrybowane na dane tematy. Gdy otrzymuje wiadomość, wyszukuje temat, do którego jest~ona przypisana, i przesyła ją do wszystkich węzłów, które wcześniej ten temat zasubskrybowały. 
+	Odpowiada również za rejestrację i uwierzytelnianie węzłów. Podczas procedury nawiązywania połączenia oczekuje od węzła loginu, hasła oraz sekretu. Login i hasło służą do uwierzytelniania użytkownika w systemie, podczas gdy sekret jest hasłem ustalającym prawa węzła w ramach konkretnego tematu.
+	Autoryzacja wprowadza gradację uprawnień do tematów, co oznacza, że nie każdy węzeł może zasubskrybować się na dowolny temat lub publikować w nim dane. Przewidziano trzy poziomy uprawnień:
 \begin{enumerate}
 	\item poziom użytkownika -- najniższy poziom; 
 	
 	\item poziom administratora -- upoważniony do subskrypcji tematów wymagających poziomu użytkownika oraz poziomu administratora;
 	
-	\item poziom systemowy -- najwyższy poziom; uprawia do odczytu i publikacji w dowolnych tematach;
+	\item poziom systemowy -- najwyższy poziom; uprawnia do odczytu i publikacji w dowolnych tematach;
 \end{enumerate}
 
-	Poziom uprawnień węzła wyznaczany jest na etapie procedury \emphasize{nawiązywania połączenia (handshake)}. W celu uzyskania określonych uprawnień węzeł powinien przesłać odpowiedni sekret -- jest to swego rodzaju hasło przypisane do danego poziomu dostępu.
+	Poziom uprawnień węzła wyznaczany jest na etapie procedury nawiązywania połączenia (handshake). W celu uzyskania określonych uprawnień węzeł powinien przesłać odpowiedni sekret, staniwiący statyczne hasło, przypisane do danego poziomu dostępu.
 	
 	\subsubsection{Odbiorca danych -- zewnętrzna aplikacja}
 	
-	Aplikacja znajduje się na komputerze użytkownika i pełni role konsumenta danych. Aplikacja powinna zasubskrybować się na wszystkie tematy. Przy otrzymaniu wiadomości z wynikiem pomiaru, aplikacja dodaje wartość próbki do bazy danych, po czym wyświetla ją na wykresie.
+	Aplikacja znajduje się na komputerze użytkownika i pełni role konsumenta danych. Po nawiązaniu połączenia z brokerem program powinien zasubskrybować się na wszystkie tematy. Po otrzymaniu wiadomości z wynikiem pomiaru, aplikacja dodaje wartość próbki do bazy danych, po czym wyświetla ją na wykresie.	
 	 
 	
-	\subsection{Wymagania projektowe do systemu telemetrycznego V2H}
+	\subsection{Wymagania projektowe wobec systemu telemetrycznego V2H}
 
-	\emphasize{System składa się z trzech głównych modułów: brokera, aplikacji klienta oraz węzła produkującego dane. Każdemu modułowi stawia się wymagania funkcjonalne -- które opisują funkcjonalne możliwości modułu, oraz niefunkcjonalne, które stanowią ograniczenia implementacyjne. 
-	Wymagania do modułów zebrano z uwzględnieniem wad i zalet istniejących narzędzi i protokołów, służących do dystrybucji danych w sieciach IoT oraz możliwości ich zastosowania w sieciach V2H.
+	System składa się z trzech głównych podsystemów: brokera, aplikacji klienta oraz węzła produkującego dane. Każdemu z nich stawia się wymagania funkcjonalne, które opisują funkcjonalne możliwości podsystemu, oraz niefunkcjonalne, stanowiące ograniczenia implementacyjne. 
+	Analizę wymagań przeprowadzono z uwzględnieniem wad i zalet istniejących narzędzi i protokołów, służących do dystrybucji danych w sieciach IoT oraz możliwości ich zastosowania w sieciach V2H.
 	
-	System opisany poniższymi wymaganiami definiuje system telemetryczny, który wykorzystuje zaprojektowany protokół komunikacyjny, który jest jednocześnie bezpieczny i bardziej funkcjonalny w porównianiu do istniejących protokołów. Weryfikacja wymagań została przeprowadzona za pomocą testów jednostkowych oraz integracyjnych.} 
+	System opisany wymaganiami, zebranymi w tabelach \ref{fr_broker}-\ref{nfr_node}, definiuje system telemetryczny, który wykorzystuje zaprojektowany protokół komunikacyjny, który jest jednocześnie bezpieczny i bardziej funkcjonalny w porównianiu do istniejących protokołów. Weryfikacja wymagań funkcjonalnych została przeprowadzona za pomocą testów jednostkowych oraz integracyjnych. Wymagania niefunkcjonalne zweryfikowano za pomocą testów za pomocą testów obciążeniowych brokera oraz pomiarów czasu obróbki pakietów. 
 	
 \setcounter{counter}{0}
 \newcounter{fr}
@@ -232,7 +270,8 @@
 
 	\begin{table}[H]
 		\centering
-		\caption{Wymagania funkcjonalne brokera.}
+		\caption{Wymagania funkcjonalne brokera}
+		\label{fr_broker}
 		\begin{tabular}{|l|p{6cm}|p{10cm}|}
 			\hline 
 			\textbf{№} & \textbf{Nazwa wymagania} & \textbf{Opis wymagania} \\ \hline \hline 
@@ -264,15 +303,16 @@
 			\stepfr & Failover broker & Jeśli aplikacja brokera przestaje działać, broker failover przejmuje obsługę węzłów \\ \hline
 		
 			\stepfr & Mechanizm discovery & Broker pozwala węzłowi po połączeniu zrobić zapytanie o dostępne tematy \setcounter{counter}{0} \\ \hline 
+			
+			\stepfr & Logowanie &  Broker wspiera logowanie zdarzeń (np. do pliku lub syslog) z konfigurowalnym poziomem szczegółowości. \\ \hline 
 		\end{tabular}
 	\end{table} 
-	
-	Wymagania niefunkcjonalne -- zbiór wymagań, który określa ograniczenia implementacji projektowanego systemu. 
+
 	
 	\begin{table}[H]
 		\centering
-		\caption{Wymagania niefunkcjonalne brokera.}
-		\begin{tabular}{|l|c|p{10cm}|} 
+		\caption{Wymagania niefunkcjonalne brokera}
+		\begin{tabular}{|l|c|p{9cm}|} 
 			\hline 
 			\textbf{№} & \textbf{Nazwa wymagania} & \textbf{Opis wymagania} \\ \hline \hline 
 			
@@ -290,9 +330,11 @@
 			
 			\stepnfr & Maksymalna długość wiadomości & Maksymalna długość wiadomości, którą może przyjąć/wysłać broker wynosi 1MB. \\ \hline 
 			
-			\stepnfr & Logowanie &  Broker wspiera logowanie zdarzeń (np. do pliku lub syslog) z konfigurowalnym poziomem szczegółowości. \\ \hline 
 			
 			\stepnfr & Szyfrowanie & Broker wspiera TLS 1.2 dla szyfrowania komunikacji. \setcounter{counter}{0}\\ \hline 
+			
+			
+			\stepnfr & Logowanie &  Dostępne są trzy poziomy logowania: \code{INFO}, \code{WARNING}, \code{ERROR} . \\ \hline 
 		\end{tabular}
 	\end{table}
 	
@@ -300,7 +342,7 @@
 	
 	\begin{table}[H]
 		\centering
-		\caption{Wymagania funkcjonalne do aplikacji.}
+		\caption{Wymagania funkcjonalne do aplikacji}
 		\begin{tabular}{|l|c|p{10cm}|}
 			\hline 
 			\textbf{№} & \textbf{Nazwa wymagania} & \textbf{Opis wymagania} \\ \hline \hline 
@@ -328,12 +370,12 @@
 	
 	\begin{table}[H]
 		\centering
-		\caption{Wymagania niefunkcjonalne do aplikacji.} 
+		\caption{Wymagania niefunkcjonalne do aplikacji} 
 		\begin{tabular}{|l|c|p{9cm}|}
 			\hline 
 			\textbf{№} & \textbf{Nazwa wymagania} & \textbf{Opis wymagania} \\ \hline \hline 
 			
-			\stepnfr & Rola aplikacji & Aplikacja jest middleware pomiędzy bazą danych a brokerem. \\ \hline 
+			\stepnfr & Rola aplikacji & Aplikacja jest middleware między bazą danych a brokerem. \\ \hline 
 			
 			\stepnfr & Baza danych & Aplikacja akumuluje dane w influxdb. \\ \hline 
 			
@@ -347,83 +389,153 @@
 	\end{table}
 	
 	
+	\begin{table}[H]
+		\centering
+		\caption{Wymagania funkcjonalne węzła}
+		\label{fr_node}
+		\begin{tabular}{|l|c|p{9cm}|}
+			\hline 
+			\textbf{№} & \textbf{Nazwa wymagania} & \textbf{Opis wymagania} \\ \hline \hline 
+
+		\end{tabular}
+	\end{table}
+	
+	\begin{table}[H]
+		\centering
+		\caption{Wymagania niefunkcjonalne węzła}
+		\label{nfr_node}
+		\begin{tabular}{|l|c|p{9cm}|}
+			\hline 
+			\textbf{№} & \textbf{Nazwa wymagania} & \textbf{Opis wymagania} \\ \hline \hline 
+
+		\end{tabular}
+	\end{table}
+	
+	
+	
 	\newpage
 	\section{Projekt systemu}
+	
+	
+
+	
+	System telemetryczny składa się z trzech elementów: płytki obwodu drukowanego z czujnikami, z których program, uruchomiony na miktoprocesor ESP32-S3, odczytuje dane i publikuje w odpowiednich tematach; brokera, który przesyła dane do konsumentów; oraz aplikacji klienta, która akumuluje dane w bazie danych oraz wizualizuje dane. 
+		
+	Mikroprocesor odczytuje dane z czujników, podłączonych do magistrali $\text{I}^2\text{C}$, i wysyła za pośrednictwem sieci do brokera. Broker rejestruje i uwierzytelnia węzły i rozsyła wiadomość węzłom zasubskrybowanym na ten temat.
+	
+	Aplikacja klienta subskrybuje się na wszystkie dostępne tematy i wizualizuje wyniki pomiarów. Zebrane dane przechowywane są w bazie danych, w postaci szeregów czasowych. Na rys. \ref{comp_complex} przedstawniony ogólny diagram komponentów systemu telemetrycznego.
 	
 	
 	\begin{figure}[H]
 		\centering
 		\includegraphics[width=1\linewidth]{projekt/comp_complex}
-		\caption{Ogólny diagram komponentów systemu telemetrycznego.}
+		\caption{Ogólny diagram komponentów systemu telemetrycznego}
+		\label{comp_complex}
 	\end{figure}
 	
-	
-	\emphasize{System telemetryczny składa się z trzech elementów: płytki obwodu drukowanego z czujnikami, z których program, wgrany w miktoprocesor ESP32-S3, odczytuje dane i zatem publikuje w odpowiednich tematach; broker, który sortuje dane pomiędzy konsumentami; oraz aplikacji klienta, która akumuluje dane w bazie danych oraz wyświetla je na wykresie. 
-		
-	Mikroprocesor odczytuje dane z czujników, znajdujących się na magistrali $\text{I}^2\text{C}$, oraz na pinach ADC, i wysyła je przez Wi-Fi brokerowi. Broker pozwala węzłowi zalogować się (lub zarejestrować się) i rozsyła wiadomość węzłom zasubskrybowanym na ten temat.
-	
-	Aplikacja subskrybuje się na wszystkie tematy i wyświetla wyniki pomiarów na osobnych wykresach. Otrzymane dane przechowywane są w bazie danych, zoptymalizowanej do przechowywania szeregów czasowych.} 
-	
 	\subsection{Broker} 
-	Broker -- program, który odpowiada za dystrybucję wiadomości w systemie telemetrycznym. Dystrybucja polega na przypisaniu każdego węzła do jednego lub wielu tematów i przekazywaniu wiadomości od producentów publikujących je w swoich tematach do konsumentów, którzy wcześniej te tematy zasubskrybowali. 
+	Broker to program, który odpowiada za dystrybucję wiadomości w systemie telemetrycznym. Dystrybucja polega na przypisaniu każdego węzła do określonej puli tematów i przekazywaniu wiadomości od producentów publikujących je w ramach swoich tematów do konsumentów, którzy wcześniej te tematy zasubskrybowali. 
 	
-	Broker przechowuje dane sieciowe (adres IP, port) o każdym węźle, który zgłosił się do niego jako producent i/lub konsument danych. Dane dostępowe (login, hasło, sekret -- patrz rozdz. 2.4.2, uprawnienia węzła oraz zbiór tematów) przechowuje w lokalnej bazie danych.
+	Broker przechowuje dane sieciowe (adres IP, port) każdego węzła, który zarejestrował się jako producent i/lub konsument danych. Dane dostępowe (login, hasło, sekret -- patrz rozdz. \ref{protocol}, uprawnienia węzła oraz zbiór tematów) przechowuje w lokalnej bazie danych.
 		
-	Oprócz danych dostępowych broker przechowuje dane sesji. Sesja -- abstrakcja procesu wymiany wiadomości pomiędzy węzłem a brokerem, która ułatwia komunikację. Po niepożądanym przerwaniu połączenia węzeł może ponownie połączyć się z brokerem bez konieczności ponownego logowania, które zwykle jest relatywnie długie z powodu konieczności wykonania zapytań do bazy danych.
+	Oprócz danych dostępowych broker przechowuje dane sesji, rozumianej jako abstrakcja procesu wymiany wiadomości między węzłem a brokerem, ułatwiającej komunikację. Po niepożądanym przerwaniu połączenia węzeł może ponownie połączyć się z brokerem bez konieczności powtórnego uwierzytelniania, które zwykle jest relatywnie długie z powodu konieczności wykonania zapytań do bazy danych.
 
-	Broker składa się z 5-ciu głównych komponentów, które są pokazane na diagramie komponentów:
+	Broker składa się z pięciu głównych komponentów, które są przedstawione na diagramie komponentów:
 	
 	\begin{figure}[H]
 		\centering
 		\includegraphics[width=1\linewidth]{comp_boker.png}
-		\caption{Diagram komponentów brokera.}
+		\caption{Diagram komponentów brokera}
 		\label{comp_broker}
 	\end{figure}
 	
 	\subsubsection{Warstwa transportowa} 
-	Warstwa transportowa odpowiada za optymalizację odbioru i nadawania wiadomości. Optymalizacja polega na wprowadzeniu podziału wiadomości na nagłówek i ciało wiadomości (ramkowanie wiadomości). Nagłówek przechowuje informacje sterujące, niezbędne do funkcjonowania protokołu. Ciało wiadomości przechowuje dane, które użytkownik (lub broker) chce wysłać. 
+	Warstwa transportowa odpowiada za optymalizację odbioru i nadawania wiadomości, która polega na wprowadzeniu podziału wiadomości na nagłówek i ciało (ramkowanie wiadomości). Nagłówek przechowuje informacje sterujące, niezbędne do funkcjonowania protokołu. Ciało wiadomości przechowuje dane, które mają zostać wysłane. 
 	
 	W celu przekazania odbiorcy informacji o rozmiarze poszczególnych części wiadomości warstwa transportowa dodaje do nagłówka dwie liczby 64-bitowe: pierwsza oznacza rozmiar nagłówka, druga -- rozmiar ciała wiadomości. Format nagłówka wprowadzanego do wiadomości przez warstwę transportową został przedstawiony na rysunku~\ref{trans_header}.
 	
 	\begin{figure}[H]
 		\centering 
 		\includegraphics[width=0.6\linewidth] {projekt/trans_header}
-		\caption{Format nagłówka warstwy transportowej.}
+		\caption{Format nagłówka warstwy transportowej}
 		\label{trans_header}
 	\end{figure} 
 	
-	\subsubsection{Warstwa Connection Monitor}
+	\subsubsection{Nadzorowanie połączenia} \label{connmonitor}
 	
-	Warstwa Connection Monitor służy do poprawy i monitorowania szeroko pojmowanej jakości połączenia sieciowego. Warstwa składa się z dwóch części: 
+	Warstwa nadzorowania połączenia służy do poprawy i monitorowania szeroko pojmowanej jakości połączenia sieciowego. Warstwa składa się z dwóch części: 
 	\begin{itemize}
-		\item Mechanizm jakości usługi QoS definiuje gwarancje dostarczenia wiadomości pomiędzy nadawcą a odbiorcą poprzez wprowadzenie odpowiednich pakietów potwierdzających. W protokole wyróżnia się trzy poziomy QoS~\cite{mqttspec}:
+		\item mechanizm jakości usługi QoS definiuje gwarancje dostarczenia wiadomości między nadawcą a odbiorcą przez wprowadzenie odpowiednich pakietów potwierdzających. W protokole wyróżnia się trzy poziomy QoS~\cite{mqttspec}:
 		\begin{itemize}
 			\item QoS~0 (co najwyżej raz) -- transmisja bez potwierdzenia odbioru. Nadawca wysyła wiadomość jednokrotnie i nie oczekuje odpowiedzi, co zapewnia najmniejsze narzuty komunikacyjne, lecz nie gwarantuje dostarczenia komunikatu w przypadku zakłóceń sieciowych.
 			
-			\item {QoS~1 ({co najmniej raz})} -- transmisja z jednokrotnym potwierdzeniem odbioru. Po wysłaniu wiadomości nadawca oczekuje na pakiet potwierdzający \texttt{PUBACK} od odbiorcy. Jeśli nie nadejdzie on w zdefiniowanym czasie oczekiwania, nadawca ponawia transmisję wiadomości, co może skutkować jej duplikacją po stronie odbiorcy. Diagram sekwencji na rysunku \ref{qos1} pokazuje mechanizm potwierdzenia. 
+			\item {QoS~1 ({co najmniej raz})} -- transmisja z jednokrotnym potwierdzeniem odbioru. Po wysłaniu wiadomości nadawca oczekuje na pakiet potwierdzający (\texttt{PUBACK}) od~odbiorcy. Jeśli nie nadejdzie on w zdefiniowanym czasie oczekiwania, nadawca ponawia transmisję wiadomości, co może skutkować jej duplikacją po stronie odbiorcy. Diagram sekwencji na rysunku \ref{qos1} przedstawia mechanizm potwierdzenia. 
 			
-			\item {QoS~2 ({dokładnie raz})} -- najwyższy poziom niezawodności, realizowany za pomocą dwuetapowej (czterokierunkowej) procedury uzgadniania. Po otrzymaniu wiadomości odbiorca odsyła pakiet \code{PUBREC} ({Publish Received}), na co nadawca odpowiada pakietem \code{PUBREL} ({Publish Release}). Wymianę kończy pakiet \code{PUBCOMP} ({Publish Complete}) wysyłany przez odbiorcę, co gwarantuje jednokrotne dostarczenie komunikatu bez duplikatów. Na diagramie sekwencjina rysunku  \ref{qos2} zaprezentowano zasadę potwierdzenia odbioru pakietu. 
+			\item {QoS~2 ({dokładnie raz})} -- najwyższy poziom niezawodności, realizowany za pomocą dwuetapowej (czterokierunkowej) procedury uzgadniania. Po otrzymaniu wiadomości odbiorca odsyła pakiet \code{PUBREC} ({Publish Received}), na co nadawca odpowiada pakietem \code{PUBREL} ({Publish Release}). Wymianę kończy pakiet \code{PUBCOMP} ({Publish Complete}) wysyłany przez odbiorcę, co gwarantuje jednokrotne dostarczenie komunikatu bez duplikatów. Na diagramie sekwencji rysunku  (rys. \ref{qos2}) zaprezentowano zasadę potwierdzenia odbioru pakietu. 
 		\end{itemize}
+		Format nagłówka, który wprowadza do wiadomości mechanizm QoS przedstawiony na rysunku \ref{qosheader}. Wyjaśnienie pól nagłówka zamieszczono w tabeli \ref{qosheader_table}.
 		
-		\item {{LiveMonitor}} -- moduł odpowiedzialny za ciągłe monitorowanie aktywności połączenia sieciowego z wykorzystaniem pakietów podtrzymujących \code{KeepAlive}. Węzeł cyklicznie przesyła pakiety tego typu do brokera, co pozwala na bieżącą weryfikację dostępności klienta oraz ocenę opóźnień komunikacyjnych. W przypadku nieodebrania pakietu w zdefiniowanym oknie czasowym połączenie transportowe zostaje zamknięte przez brokera przy jednoczesnym zachowaniu możliwości wznowienia sesji bez konieczności logowania. 
+		
+		\item {{LiveMonitor}} -- moduł odpowiedzialny za ciągłe monitorowanie aktywności połączenia sieciowego z wykorzystaniem pakietów podtrzymujących \code{KeepAlive}. Węzeł cyklicznie przesyła pakiety tego typu do brokera, co pozwala na bieżącą weryfikację dostępności klienta oraz ocenę opóźnień komunikacyjnych. W przypadku nieodebrania pakietu w zdefiniowanym oknie czasowym połączenie transportowe zostaje zamknięte przez brokera przy jednoczesnym zachowaniu możliwości wznowienia sesji bez konieczności uwierzytelniania. 
 	\end{itemize}
 	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.5\linewidth]{projekt/qos_header}
+		\caption{Format nagłówka, wprowadzanego przez mechanizm QoS}
+		\label{qosheader}
+	\end{figure}
 	
-
+	\begin{table}[H]
+		\centering
+		\caption{Wyjaśnienie pól nagłówka, wprowadzanego przez mechanizm QoS}
+		\label{qosheader_table}
+		\begin{tabular}{|l|p{10cm}|}
+			\hline 
+			\textbf{Nazwa pola} & \textbf{Wyjaśnienie} \\ \hline \hline
+			\code{MsgType} & Dyskryminator wiadomości \\ \hline 
+			\code{Packet Id Lo} & Młodsze 8 bitów identyfikatora wiadomości \\ \hline 
+			\code{Packet Id Hi} & Starsze 8 bitów identyfikatora wiadomości \\ \hline 
+		\end{tabular}
+	\end{table}
 	
+	\begin{figure}[H]
+		\centering
+		\begin{subfigure}[t]{0.49\linewidth}
+			\includegraphics[width=\linewidth]{intro/qosack}
+			\caption{Potwierdzenie dotarło w określonym czasie}
+		\end{subfigure}
+		\hfill
+		\begin{subfigure}[t]{0.49\linewidth}
+			\includegraphics[width=\linewidth]{intro/qosack_retry}
+			\caption{Potwierdzenie nie dotarło w określonym czasie}
+		\end{subfigure}
+		\caption{Mechanizm potwierdzenia odebrania waidomości w ramach QoS1. Jeśli potwierdzenie odebrania nie dotarło do nadawcy w określonym czasie, to nadawca wysyła pakiet ponownie}
+		\label{qos1}
+	\end{figure}
 	
-	% TODO: opisać nagłówek 
+		
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.5\linewidth]{intro/qoscomp}
+		\caption{Sekwencja potwierdzenia odebrania wiadomości w ramach QoS2. Przy wieloetapowej wymianie pakiet (z danymi)  wysyła się jednokrotnie}
+		\label{qos2}
+	\end{figure}
+	 
 	
 	\subsubsection{Warstwa sesji}
 	
-	Warstwa sesji odpowiada za uwierzytelnianie węzłów oraz zarządzanie stanem ich sesji. Podczas procedury logowania węzeł przesyła do brokera nazwę żądanego tematu, swoje poświadczenia (login i hasło) oraz sekret określający poziom uprawnień dostępu do tego tematu. Broker weryfikuje otrzymane dane: w przypadku pozytywnej autoryzacji przypisuje węzeł do wskazanego tematu i nadaje mu prawo do publikacji lub subskrypcji danych; w przeciwnym razie odsyła komunikat o błędzie uwierzytelniania i zamyka połączenie.
+	Warstwa sesji odpowiada za uwierzytelnianie węzłów oraz zarządzanie stanem ich sesji. Podczas procedury uwierzytelniania węzeł przesyła do brokera nazwę żądanego tematu, swoje poświadczenia (login i hasło) oraz sekret określający poziom uprawnień dostępu do tego tematu. Format nagłówków wiadomości z zapytaniem na subskrypcję oraz potwierdzenia zaprezentowany został na rysunku \ref{handshake_header}. Broker weryfikuje otrzymane dane: w przypadku pozytywnej autoryzacji przypisuje węzeł do wskazanego tematu i nadaje mu prawo do publikacji lub subskrypcji danych; w przeciwnym razie odsyła komunikat o błędzie uwierzytelniania i zamyka połączenie.
 	
-	Przy ponownym nawiązywaniu połączenia węzeł przesyła zamiast pełnych danych dostępowych unikalny identyfikator sesji przydzielony przez broker bezpośrednio po pierwszym zalogowaniu. Jeżeli wznowienie połączenia nastąpi przed upływem czasu życia sesji, broker przywraca kontekst połączenia na podstawie danych zapisanych w pamięci podręcznej, pomijając ponowne odpytywanie bazy danych.
+	Przy ponownym nawiązywaniu połączenia węzeł przesyła zamiast pełnych danych dostępowych unikalny identyfikator sesji przydzielony przez broker bezpośrednio po pierwszym zalogowaniu. Jeżeli wznowienie połączenia nastąpi przed upływem czasu życia sesji, broker przywraca kontekst połączenia na podstawie danych zapisanych w pamięci podręcznej, pomijając ponowne odpytywanie bazy danych. Diagram sekwencji (rys. \ref{reconnect}) przedstawia procedurę wznowienia sesji. 
+	
+	W ramach regularnej wymiany pakietami węzeł do nagłówka dodaje identyfikator sesji, który broker weryfikuje przy każdym odebraniu wiadomości, oraz stempel czasowy, który służy od oceny opóźnienia transmisji pakietu przez połączenie sieciowe. Format nagłówka, wprowadzanego przez sesję przedstawiono na rysunku \ref{session_header}. Wyjaśnienie pól tego nagłówka umieszczone zostało w tabeli \ref{session_header_table}.
+	
 	
 	\begin{figure}[H]
 		\centering
 		\includegraphics[width=0.9\linewidth]{projekt/handshake_header.png}
-		\caption{Format nagłówków wiadomości (zapytanie o subskrypcję oraz potwierdzenia) podczas handshake.}
+		\caption{Format nagłówków wiadomości (zapytanie o subskrypcję oraz potwierdzenia) podczas handshake}
 		\label{handshake_header}
 	\end{figure}
 	
@@ -436,28 +548,33 @@
 			\hline 
 			\textbf{Nazwa pola} & \textbf{Wyjaśnienie} \\ \hline \hline
 			\multicolumn{2}{|c|}{Zapytanie o subskrypcję} \\ \hline 
-			\code{MsgType} & Liczba magiczna, dzięki której przy deserializiacji możemy odróżnić rodzaj wiadomości. \\ \hline
-			\code{Role} & Rola węzła: konsument, producent lub konsument i producent jednocześnie. \\ \hline
-			\code{QoS} & Poziom Quality of Service: 0, 1 lub 2. \\ \hline
+			\code{MsgType} & Dyskryminator wiadomości \\ \hline
+			\code{Role} & Rola węzła: \code{01} -- konsument, \code{10} -- producent lub \code{11} -- konsument i producent jednocześnie \\ \hline
+			\code{QoS} & Poziom Quality of Service: 0, 1 lub 2 \\ \hline
 			\code{Creat} & Bit informujący, że węzeł żąda utworzenia nowy temat. \\ \hline
 			\code{New usr} & Bit informujący, że węzeł żąda utworzenia nowe konto. \\ \hline
-			\code{Rights} & Poziom uprawnień. \\ \hline
-			\code{Login length} & Długość loginu (1 bajt). \\ \hline
-			\code{Password length} & Długość hasła (1 bajt). \\ \hline
-			\code{Secret length} & Długość sekretu (1 bajt). \\ \hline
-			\code{Topicname length} & Długość tematu (1 bajt). \\ \hline
+			\code{Rights} & Poziom uprawnień: \code{01} -- poziom użytkownika, \code{10} -- poziom administratora, \code{11} -- poziom systemowy \\ \hline
+			\code{Login length} & Długość loginu (1 bajt) \\ \hline
+			\code{Password length} & Długość hasła (1 bajt) \\ \hline
+			\code{Secret length} & Długość sekretu (1 bajt) \\ \hline
+			\code{Topicname length} & Długość tematu (1 bajt) \\ \hline
 			
 			\multicolumn{2}{|c|}{Potwierdzenie} \\ \hline 
-			\code{Auth} & Informuje węzeł, czy uwierzytelnianie zakończyło się powodzeniem. \\ \hline 
+			\code{Auth} & Informuje węzeł, czy uwierzytelnianie zakończyło się powodzeniem \\ \hline 
 			\code{Created} & Informuje węzeł, czy udało się utworzyć temat \\ \hline 
 			\code{Acc Creat} & Informuje węzeł, czy udało się utworzyć  konto \\ \hline 
 			\code{Secret Passed} & Informuje węzeł, czy przesłany sekret jest poprawny \\ \hline 
 		\end{tabular}
-
 	\end{table}
 	
 	
 	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.55\linewidth]{projekt/reconnect}
+		\caption{Format zapytania o wznowienie sesji, wysyłanego przez węzła do brokera}
+		\label{reconnect}
+	\end{figure}
 	
 	% TODO: opisać nagłówek 
 	
@@ -466,13 +583,14 @@
 	\begin{figure}[H]
 		\centering
 		\includegraphics[width=0.4\linewidth]{projekt/session_header}
-		\caption{Format nagłówka wiadomości przesyłenej w ramach sesji.}
+		\caption{Format nagłówka wiadomości przesyłenej w ramach sesji}
 		\label{session_header}
 	\end{figure}
 	
 	\begin{table}[H]
 		\centering
-		\caption{Wyjaśnienie wartości pól nagłówka wiadomości przesłanych w ramach sesji.}
+		\caption{Wyjaśnienie wartości pól nagłówka wiadomości przesłanych w ramach sesji}
+		\label{session_header_table}
 		\begin{tabular}{|l|p{10cm}|}
 			\hline 
 			\textbf{Nazwa pola} & \textbf{Wyjaśnienie} \\ \hline \hline
@@ -485,107 +603,132 @@
 	
 	
 	\subsubsection{Przedstawienie węzła w systemie}
-	Węzeł stanowi komponent integrujący interfejs komunikacyjny z pełną infrastrukturą obsługi połączenia, obejmującą podmoduły zarządzania sesją oraz kontroli jakości usługi (QoS). Na schemacie architektury brokera (rys.~\ref{comp_broker}) został on oznaczony jako Monitored Node. Jego głównym zadaniem jest wysyłanie oraz odbieranie komunikatów pochodzących z warstwy aplikacji użytkownika.
+	Węzeł stanowi komponent integrujący interfejs komunikacyjny z pełną infrastrukturą obsługi połączenia, obejmującą podmoduły zarządzania sesją oraz kontroli jakości usługi (QoS). Na schemacie architektury brokera (rys.~\ref{comp_broker}) został on oznaczony jako "Przedstawienie węzła". Jego głównym zadaniem jest wysyłanie oraz odbieranie komunikatów pochodzących z warstwy aplikacji użytkownika.
 	
 	\subsubsection{Warstwa dystrybucji danych}
 	
-	Warstwa dystrybucji utrzymuje rejestr aktywnych tematów oraz odwzorowuje każdy temat na zbiór węzłów zarejestrowanych w nim jako producenci lub konsumenci. Po odebraniu komunikatu warstwa identyfikuje tematy powiązane z węzłem nadawczym i rozsyła wiadomość do wszystkich konsumentów subskrybujących dany temat. Na schemacie architektury brokera (rys.~\ref{comp_broker}) moduł ten został oznaczony jako Message routing.
+	Warstwa dystrybucji utrzymuje rejestr aktywnych tematów oraz odwzorowuje każdy temat na zbiór węzłów zarejestrowanych w nim jako producenci lub konsumenci. Po odebraniu komunikatu warstwa identyfikuje tematy powiązane z węzłem nadawczym i rozsyła wiadomość do wszystkich konsumentów subskrybujących dany temat. Na schemacie architektury brokera (rys.~\ref{comp_broker}) moduł ten został oznaczony jako "Moduł dystrybucji". Format nagłówka, który dodaje węzeł do wiadomości i który sprawdza podsystem dystrybucji przedstawiony został na rysunku \ref{router_header}. Wyjaśnienie pól nagłówka zaprezentowane jest w tabeli \ref{router_header_table}.
 
 	Wykrywanie gotowości gniazd sieciowych do odczytu realizowane jest przez moduł Demultiplexer. Sygnalizuje on pojawienie się nowych danych wejściowych na poszczególnych połączeniach, co umożliwia równoległą obsługę dziesiątek tysięcy jednoczesnych sesji klienckich przy niskim narzucie zasobów.
 	
-	% TODO: opisać nagłówek 
+	% TODO: opisać nagłówek f
 	
 	\begin{figure}[H]
 		\centering
 		\includegraphics[width=0.5\linewidth]{projekt/router_header}
-		\caption{Nagłówek warstwy dystrybucji.} 
+		\caption{Nagłówek warstwy dystrybucji}
+		\label{router_header}
 	\end{figure}
 	
-	
-	
-	
+	\begin{table}[H]
+		\centering
+		\caption{Wyjaśnienie pól nagłówka, wprowadzanego przez podsystem dystrybucji danych}
+		\label{router_header_table}
+		\begin{tabular}{|l|p{10cm}|}
+			\hline 
+			\textbf{Nazwa pola} & \textbf{Wyjaśnienie} \\ \hline \hline
+			\code{MsgType} & Dyskryminator wiadomości \\ \hline 
+			\code{Topic Length} & Długość tematu, na który węzeł publikuje dane \\ \hline 
+			\code{Topic Name} & Temat, na który węzeł publikuje wiadomość \\ \hline 
+			\code{Payload} & Dane, które publikuje węzeł \\ \hline 
+		\end{tabular}
+	\end{table}
 	
 	\subsection{Aplikacja klienta} 
+	
+	Aplikacja klienta subskrybuje się na każdy temat i zapisuje dane otrzymane od brokera w bazie danych. Blok ActiveQueue odpowiada za rozdzielenie zlecenia zapisu danych do bazy od jego faktycznego wykonania \cite{posa} \cite{conc}, dzięki czemu operacja ta nie blokuje głównego procesu aplikacji klienta. 
+
+	Jako bazę danyc zastosowano system InfluxDB, ponieważ jest on zoptymalizowany pod~kątem przechowywania szeregów czasowych. W bazie danych każdemu tematowi odpowiada para kolumn -- stempel czasowy oraz wartość, którą aplikacja zapisuje do~bazy danych. Do~wizualizacji danych na wykresach wykorzystano narzędzie o otwartym kodzie źródłowym Grafana, które cyklicznie odpytuje bazę danych w poszukiwaniu nowych rekordów i w przypadku ich pojawienia się aktualizuje wykres. Utworzenie nowego tematu wiadomości skutkuje automatyczną subskrypcją aplikacji oraz wygenerowaniem nowego wykresu. 
+	
 	
 	\begin{figure}[H]
 		\centering
 		\includegraphics[width=0.7\linewidth]{projekt/comp_app}
-		\caption{Diagram komponentów aplikacji.} 
+		\caption{Diagram komponentów aplikacji} 
 		\label{comp_app}
 	\end{figure}
 	
 	
 	
-	Aplikacja klienta subskrybuje się na każdy temat i zapisuje dane otrzymane od brokera w bazie danych. Blok Active Queue odpowiada za rozdzielenie zlecenia zapisu danych do bazy od jego faktycznego wykonania \cite{posa} \cite{conc}, dzięki czemu operacja ta nie blokuje głównego procesu aplikacji klienta. 
-
-	Jako bazę danych w aplikacji klienta zastosowano system InfluxDB, ponieważ jest on zoptymalizowany pod kątem przechowywania szeregów czasowych. W bazie danych każdemu tematowi odpowiada para kolumn -- stempel czasowy oraz wartość, którą aplikacja zapisuje do bazy danych. Do wizualizacji danych na wykresach wykorzystano narzędzie open-source Grafana, które cyklicznie odpytuje bazę danych w poszukiwaniu nowych rekordów i w przypadku ich pojawienia się aktualizuje wykres. Przy pojawieniu się nowego tematu aplikacja odrazu subskrybuje się i dodaje nowy wykres na pulpit.
-	
-	
-	
-	
-	
 	\subsection{Płytka obwodu drukowanego}
+	
+	Płytka pełni rolę producenta danych w systemie telemetrycznym. Projekt płytki przedstawiony został na rysunku \ref{pcb}. Na płytce znajdują się trzy czujniki cyfrowe:
+	\begin{enumerate}
+		\item akcelerometr \code{LIS2DW12}: publikuje trzy wartości odpowiadające składowym przyspieszenia w osiach X, Y i Z;
+	
+		\item czujnik temperatury i wilgotności \code{AHT20}: publikuje dwie wartości -- temperaturę oraz wilgotność względną;
+	
+		\item czujnik orientacji bezwzględnej \code{BNO055}: publikuje wartości opisujące położenie kątowe w przestrzeni (kąty Eulera: przechył, pochylenie i odchylenie -- roll, pitch, yaw);
+	\end{enumerate}
+	
+	\noindent Ponadto na płytce umieszczono analogowy czujnik tlenku węgla (CO), a jedno złącze przeznaczone na czujnik analogowy pozostaje wolne (do potencjalnej rozbudowy systemu). 
+
+	Moduł komunikacyjny oparty na mikrokontrolerze ESP32-S3 cyklicznie odpytuje poszczególne czujniki i publikuje odczytane pomiary w odpowiednich tematach.
 	
 	\begin{figure}[H]
 		\centering
 		\includegraphics[width=0.5\linewidth]{projekt/pcb}
-		\caption{Projekt płytki PCB z czujnikami oraz modułem komunikacyjnym.}
+		\caption{Projekt płytki PCB z czujnikami oraz modułem komunikacyjnym}
 		\label{pcb}
 	\end{figure}
 	
-	Płytka pełni rolę producenta danych w systemie telemetrycznym. Na płytce znajdują się trzy czujniki cyfrowe:
-	\begin{enumerate}
-		\item Akcelerometr \code{LIS2DW12}: publikuje trzy wartości odpowiadające składowym przyspieszenia w osiach X, Y i Z. 
-	
-		\item Czujnik temperatury i wilgotności \code{AHT20}: publikuje dwie wartości -- temperaturę oraz wilgotność względną. 
-	
-		\item Czujnik orientacji bezwzględnej \code{BNO055}: publikuje wartości opisujące położenie kątowe w przestrzeni (kąty Eulera: przechył, pochylenie i odchylenie -- roll, pitch, yaw).
-	\end{enumerate}
-	
-	\noindent Ponadto na płytce umieszczono analogowy czujnik tlenku węgla (CO), a jedno złącze przeznaczone na czujnik analogowy pozostaje wolne (jako rezerwa pod rozbudowę). 
-
-	Moduł komunikacyjny oparty na mikrokontrolerze ESP32-S3 cyklicznie odpytuje poszczególne czujniki i publikuje odczytane pomiary w odpowiednich tematach.
-	
-	
+	\newpage
 	\section{Implementacja protokołu oraz brokera}
 	
 	W ramach implementacji wprowadzono ograniczoną funkcjonalność systemu. % TODO:  opisać ograniczoność
 	
 	
 	\subsection{Warstwa transportowa} 
-	Warstwę transportową tworzą dwa interfejsy: \code{ISocket} oraz \code{IConnection}. Interfejs \code{ISocket} reprezentuje lokalne gniazdo sieciowe aplikacji (brokera lub klienta) i służy do akceptowania połączeń przychodzących (metoda \code{accept()}) oraz inicjowania połączeń ze zdalnymi węzłami w sieci (metoda \code{connect()}). Wywołanie każdej z tych metod zwraca obiekt implementujący interfejs \code{IConnection}. 
+	Na warstwę transportową składają się dwa interfejsy: \code{ISocket} oraz \code{IConnection}. Interfejs \code{ISocket} reprezentuje lokalne gniazdo sieciowe aplikacji (brokera lub klienta) i służy do akceptowania połączeń przychodzących (metoda \code{accept()}) oraz inicjowania połączeń ze zdalnymi węzłami w sieci (metoda \code{connect()}). Wywołanie każdej z tych metod zwraca obiekt implementujący interfejs \code{IConnection}. 
 
-	Interfejs \code{ISocket} jest realizowany przez klasy \code{TcpSocket} i \code{UdpSocket}, odpowiadające odpowiednio gniazdom protokołów TCP oraz UDP. Po klasie \code{TcpSocket} dziedziczy klasa \code{TlsSocket}, umożliwiająca tworzenie szyfrowanych kanałów komunikacyjnych z wykorzystaniem protokołu TLS (ang. {Transport Layer Security}). Analogicznie po klasie \code{UdpSocket} dziedziczy klasa \code{DtlsSocket}, zapewniająca szyfrowaną komunikację w oparciu o protokół DTLS (ang. {Datagram Transport Layer Security}), bazujący na UDP. 
+	Interfejs \code{ISocket} jest realizowany przez klasy \code{TcpSocket} i \code{UdpSocket}, odpowiadające odpowiednio gniazdom protokołów TCP oraz UDP. Po klasie \code{TcpSocket} dziedziczy klasa \code{TlsSocket}, umożliwiająca tworzenie szyfrowanych kanałów komunikacyjnych z wykorzystaniem protokołu TLS. Analogicznie po klasie \code{UdpSocket} dziedziczy klasa \code{DtlsSocket}, zapewniająca szyfrowaną komunikację w oparciu o protokół DTLS (ang. \textit{{Datagram Transport Layer Security}}), bazujący na UDP. 
 
-	Do obsługi różnych wariantów gniazd wykorzystano wzorzec projektowy Strategia~\cite{gang}, co pozwala na łatwe rozszerzenie systemu o kolejne protokoły poprzez dodanie nowych klas implementujących interfejs \code{ISocket}. Strukturę interfejsu \code{ISocket} zilustrowano na rysunku \ref{isocket-self}, natomiast hierarchię klas go realizujących przedstawiono na rysunku \ref{isocket}.
+	Do obsługi różnych wariantów gniazd wykorzystano wzorzec projektowy Strategia~\cite{gang}, co~gwarantuje liniową skalowalność systemu podczas rozszerzana go o kolejne protokoły. Jest to~realizowane przez dodanie nowych klas realizujących interfejs \code{ISocket}. Relację między interfejsami \code{IConnection} oraz \code{ISocket} zilustrowano na rysunku \ref{isocket-self}, natomiast hierarchię klas go realizujących przedstawiono na rysunku \ref{isocket}.
 	
-	Metoda \code{connect()} inicjuje nawiązanie połączenia ze zdalnym węzłem, natomiast metoda \code{accept()} odpowiada za przyjęcie połączenia przychodzącego. Obie te metody zwracają inteligentny wskaźnik (\code{std::unique_ptr}) na obiekt implementujący interfejs \code{IConnection}. Metoda \code{listen()} przełącza gniazdo sieciowe brokera w tryb nasłuchiwania, co umożliwia odbieranie na nim żądań połączeń. Z kolei metoda \code{bind()} powiązuje gniazdo z konkretnym adresem sieciowym oraz numerem portu, zapobiegając przydzieleniu przez system operacyjny losowego portu efemerycznego.
+
+	Metoda \code{connect()} inicjuje nawiązanie połączenia ze zdalnym węzłem, natomiast metoda \code{accept()} odpowiada za przyjęcie połączenia przychodzącego. Obie te metody zwracają  wskaźnik (\code{std::unique_ptr}) na obiekt implementujący interfejs \code{IConnection}. Metoda \code{listen()} przełącza gniazdo sieciowe brokera w tryb nasłuchiwania, co umożliwia odbieranie na nim połączeń przychodzących. Z kolei metoda \code{bind()} wiąże gniazdo sieciowe z konkretnym adresem oraz numerem portu, zapobiegając przydzieleniu przez system operacyjny losowego portu efemerycznego.
 	
 	\begin{figure}[H]
 		\centering
 		\includegraphics[width=1\linewidth]{impl/isocket-self}
-		\caption{Relacja pomiędzy interfejsami \code{ISocket} oraz \code{IConnection}. Metody \code{connect()} oraz \code{accept()} tworzą obiekt typu \code{IConnection}.}
+		\caption{Relacja między interfejsami \code{ISocket} oraz \code{IConnection}. Metody \code{connect()} oraz \code{accept()} tworzą obiekt typu \code{IConnection}}
 		\label{isocket-self}
+	\end{figure}
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.9\linewidth]{impl/isocket}
+		\caption{Zbiór klas, realizujących interfejs \code{ISocket}}
+		\label{isocket}
 	\end{figure}
 	
 	
 	
-	Interfejs \code{IConnection} przedstawia gotowe do wymiany wiadomościami połączenie. Do wysłania pakietu służy metoda \code{send()}, do odebrania pakietu -- metoda \code{recv()}. Wspowmiane metody zostały przeciążone: jedna wersja przyjmuje \code{std::string} jako argument (używany w kodzie jako uniwersalny bufor), druga wersja przyjmuje strukturę \code{Packet}:
-	\begin{lstlisting}[caption={Struktura \code{Packet}, która wprowadza segmentację wiadomości na nagłówek (ang. header) i ładunek (ang. payload).}]
+	Interfejs \code{IConnection} przedstawia gotowe do wymiany wiadomościami połączenie. Do~wysłania pakietu służy metoda \code{send()}, do odebrania pakietu -- metoda \code{recv()}. Obie metody zostały przeciążone: jedna wersja przyjmując argument typu \code{std::string} (używany w kodzie jako uniwersalny bufor), a druga wersja strukturę \code{Packet}, przedstawioną na listingu \ref{packet}.
+	\begin{lstlisting}[caption={Struktura \code{Packet}, która wprowadza segmentację wiadomości na nagłówek (ang. \textit{header}) i ładunek (ang. \textit{payload})},label=packet]
 struct Packet {
 	std::vector<uint8_t> header;
 	std::string payload;
 };
 \end{lstlisting}
 	
-	Interfejs \code{IConnection} jest implementowany przez klasy \code{TcpConnection} oraz \code{UdpConnection}, odpowiadające odpowiednio połączeniom w protokołach TCP i UDP. Dostępne są również warianty szyfrowane, realizowane przez klasy \code{TlsCallee}, \code{TlsCaller}, \code{DtlsCallee} oraz \code{DtlsCaller}. Każda z nich zawiera obiekt klasy \code{SslRAII} (wykorzystującej idiom RAII, ang. {Resource Acquisition Is Initialization}), który zarządza kontekstem środowiskowym, wersją i typem protokołu oraz danymi sesji. Sama struktura \code{SSL} została zhermetyzowana i ukryta przed użytkownikiem w celu odseparowania interfejsu od zależności bibliotecznych oraz zabezpieczenia stanu sesji przed niekontrolowaną modyfikacją. Diagram klas realizujących interfejs \code{IConnection} przedstawiono na rysunku \ref{iconnection}.
+	Interfejs \code{IConnection} jest realizowany przez klasy \code{TcpConnection} oraz \code{UdpConnection}, odpowiadające połączeniom ramach protokołów TCP i UDP. Dostępne są~również warianty szyfrowane, realizowane przez klasy \code{TlsCallee}, \code{TlsCaller}, \code{DtlsCallee} oraz \code{DtlsCaller}. Każda z nich zawiera obiekt klasy \code{SslRAII} (wykorzystującej wzorzec projektowy RAII, ang. {\textit{Resource Acquisition Is Initialization}}), który zarządza kontekstem środowiskowym, wersją i typem protokołu oraz danymi sesji. Sama struktura \code{SSL} została zhermetyzowana i ukryta przed użytkownikiem w celu odseparowania interfejsu od zależności bibliotecznych oraz zabezpieczenia stanu sesji przed niekontrolowaną modyfikacją. Diagram klas realizujących interfejs \code{IConnection} przedstawiono na rysunku \ref{iconnection}.
 	
-	Mimo że protokół UDP jest bezpołączeniowy, w architekturze systemu przewidziano klasę \code{UdpConnection}. Wykorzystuje ona mechanizm tzw. połączonych gniazd UDP (ang. {connected UDP sockets})~\cite{unp}, w którym wywołanie funkcji systemowej \code{connect()} nie nawiązuje sesji w sieci, lecz trwale przypisuje adres zdalnego węzła (adres IP oraz numer portu) do deskryptora gniazda w jądrze systemu. Dzięki temu metoda \code{UdpSocket::accept()} może emulować akceptację połączenia: najpierw odbiera pierwszy datagram za pomocą funkcji \code{recvfrom()} w celu odczytania adresu nadawcy, następnie tworzy nowy deskryptor za pomocą \code{socket()} i powiązuje go z odczytanym adresem za pośrednictwem funkcji \code{connect()}.
+		
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=1\linewidth]{impl/iconnection}
+		\caption{Zbiór klas, realizujących interfejs \code{IConnection}}
+		\label{iconnection}
+	\end{figure}
 	
 	
-	Metoda \code{TcpConnection::send()} realizuje wysyłanie wiadomości poprzez wywołanie funkcji systemowej \code{sendmsg()}. Zastosowanie tablicy struktur \code{iovec}~\cite{apue} pozwala wykorzystać mechanizm wektorowego wejścia/wyjścia (ang. {scatter-gather I/O}), dzięki czemu nagłówek protokołu (rys.~\ref{trans_header}) oraz właściwy ładunek danych są łączone i przesyłane w ramach jednego wywołania systemowego, bez konieczności ich wcześniejszego kopiowania do wspólnego, ciągłego bufora w pamięci. Metodę \code{TcpConnection::send()} pokazano na listingu \ref{tcp_send}:
+	Mimo że protokół UDP jest bezpołączeniowy, w architekturze systemu przewidziano klasę \code{UdpConnection}. Wykorzystuje ona mechanizm tzw. połączonych gniazd UDP (ang. \textit{connected UDP sockets})~\cite{unp}, w którym wywołanie funkcji systemowej \code{connect()} nie nawiązuje sesji w sieci, lecz trwale przypisuje adres zdalnego węzła (adres IP oraz numer portu) do deskryptora gniazda w jądrze systemu. Dzięki temu metoda \code{UdpSocket::accept()} może emulować akceptację połączenia przez odbiór pierwszego datagramu za pomocą funkcji \code{recvfrom()} w celu odczytania adresu nadawcy, a następnie tworzy nowy deskryptor za pomocą funkcji \code{socket()} i powiązuje go z odczytanym adresem za pośrednictwem funkcji \code{connect()}.
 	
-	\begin{lstlisting}[caption={Metoda \code{TcpConnection::send()}, która wykorzystuję mechanizm wektorowego wejścia/wyjścia. Elementy nagłówka dodawane są do kolejnych komórek wektora.},label=tcp_send]
+	
+	Metoda \code{TcpConnection::send()} opdowiada za wysyłanie wiadomości przez wywołanie funkcji systemowej \code{sendmsg()}. Zastosowanie tablicy struktur \code{iovec}~\cite{apue} pozwala wykorzystać mechanizm wektorowego wejścia/wyjścia (ang. \textit{scatter-gather I/O}), dzięki czemu nagłówek protokołu (rys.~\ref{trans_header}) oraz właściwa zawartość wiadomości są łączone i przesyłane w ramach jednego wywołania systemowego, bez konieczności ich wcześniejszego kopiowania do wspólnego, ciągłego bufora w pamięci. Metodę \code{TcpConnection::send()} zaprezentowano na listingu \ref{tcp_send}:
+	
+	\begin{lstlisting}[caption={Metoda \code{TcpConnection::send()}, która wykorzystuję mechanizm wektorowego wejścia/wyjścia. Elementy nagłówka dodawane są do kolejnych komórek wektora},label=tcp_send]
 IConnection::Status TcpConnection::send(Packet& packet, int flag) const {
 	struct msghdr message;
 	struct iovec pack[4]; // vector to be sent
@@ -640,7 +783,8 @@ IConnection::Status TcpConnection::recv(Packet& packet, int flag) const {
 	if(status != IConnection::Status::SUCCESS) {
 		if(errno == EAGAIN) return(IConnection::Status::AGAIN);
 		
-		logError << std::string{"recvPayload(Packet&) failed: "} + strerror(errno);
+		logError << std::string{"recvPayload(Packet&) failed: "}
+			 + strerror(errno);
 		return(status);
 	}
 	
@@ -650,7 +794,7 @@ IConnection::Status TcpConnection::recv(Packet& packet, int flag) const {
 	
 	Każda ze wspomnianych metod na początku wywołuje funkcję \code{recv()}, odczytując pierwsze \code{sizeof(size_t)} określających rozmiar nagłówka (w przypadku \code{recvHeader()}) lub rozmiar ładunku wiadomości (w przypadku \code{recvPayload()}). W kolejnym kroku, znając już oczekiwaną długość danych, metody te ponownie wywołują \code{recv()}, aby odebrać dokładnie tylu bajtów, ile zajmuje właściwy nagłówek lub ładunek. Implementację metody \code{recvHeader()} przedstawiono na listingu~\ref{recvheader}.
 	
-	\begin{lstlisting}[caption={Metoda \code{recvHeader()}. Najpierw odbiera długość nagłówka (64-bitowa liczba), zatem sam nagłówek.},label=recvheader]
+	\begin{lstlisting}[caption={Metoda \code{recvHeader()}. Najpierw odbiera długość nagłówka (64-bitowa liczba), zatem sam nagłówek},label=recvheader]
 IConnection::Status TcpConnection::recvHeader(std::vector<uint8_t>& header, int flag) const {
 	std::string tmp;
 	size_t headerSize;
@@ -685,6 +829,8 @@ IConnection::Status TcpConnection::recvHeader(std::vector<uint8_t>& header, int 
 	
 	\subsection{Warstwa Connection Monitor}
 	
+	Warstwa nadzorowania połączenia wykorzystuje wzorzec projektowy Dekorator~\cite{gang}, który pozwala na bieżąco dodawać nowe obowiązki do istniejącej klasy. W projekcie brokera Dekorator odpowiada za QoS (patrz rozd. \ref{connmonitor}). W tym przypadku klasy \code{Qos1}, \code{Qos2} dekorują interfejs \code{IConnection}. 
+	
 	
 	\subsection{Warstwa sesji} 
 	
@@ -694,10 +840,10 @@ IConnection::Status TcpConnection::recvHeader(std::vector<uint8_t>& header, int 
 	
 	\subsection{Warstwa dystrybucji danych} 
 	
-	
+	\newpage
 	\section{Zewnętrzna aplikacja konsumenta} 
 	
-	
+	\newpage
 	\section{Pomiary i testy systemu}
 	
 	\subsection{Testy jednostkowe}
@@ -705,6 +851,7 @@ IConnection::Status TcpConnection::recvHeader(std::vector<uint8_t>& header, int 
 	
 	\subsection{Test wydajnościowy}
 	
+	\newpage
 	\section*{Podsumowanie}
 	
 	\begin{itemize}
@@ -733,47 +880,15 @@ IConnection::Status TcpConnection::recvHeader(std::vector<uint8_t>& header, int 
 	\begin{figure}[H]
 		\centering
 		\includegraphics[width=1\linewidth]{grafana-scr}
-		\caption{Zrzut ekranu z aplikacji użytkownika. Aplikacja zasubskrybowała się na dwa tematy ("Humidity" i "Temperature") i dwanaście godzin wyświetla wyniki pomiarów temperatury oraz wilgotności.}
+		\caption{Zrzut ekranu z aplikacji użytkownika. Aplikacja zasubskrybowała się na dwa tematy ("Humidity" i "Temperature") i dwanaście godzin wyświetla wyniki pomiarów temperatury oraz wilgotności}
 		\label{grafana-scr} 
 	\end{figure}
 	
-	\begin{figure}[H]
-		\centering
-		\begin{subfigure}[t]{0.49\linewidth}
-			\includegraphics[width=\linewidth]{intro/qosack}
-			\caption{Potwierdzenie dotarło w określonym czasie.}
-		\end{subfigure}
-		\hfill
-		\begin{subfigure}[t]{0.49\linewidth}
-			\includegraphics[width=\linewidth]{intro/qosack_retry}
-			\caption{Potwierdzenie nie dotarło w określonym czasie.}
-		\end{subfigure}
-		\caption{Mechanizm potwierdzenia odebrania waidomości w ramach QoS1. Jeśli potwierdzenie odebrania nie dotarło do nadawcy w określonym czasie, to nadawca wysyła pakiet ponownie.}
-		\label{qos1}
-	\end{figure}
+
+
 	
-	\begin{figure}[H]
-		\centering
-		\includegraphics[width=0.5\linewidth]{intro/qoscomp}
-		\caption{Sekwencja potwierdzenia odebrania wiadomości w ramach QoS2. Przy wieloetapowej wymianie pakiet (z danymi)  wysyła się jednokrotnie.}
-		\label{qos2}
-	\end{figure}
-	
-	
-	\begin{figure}[H]
-		\centering
-		\includegraphics[width=0.9\linewidth]{impl/isocket}
-		\caption{Zbiór klas, realizujących interfejs \code{ISocket}.}
-		\label{isocket}
-	\end{figure}
-	
-	\begin{figure}[H]
-		\centering
-		\includegraphics[width=1\linewidth]{impl/iconnection}
-		\caption{Zbiór klas, realizujących interfejs \code{IConnection}.}
-		\label{iconnection}
-	\end{figure}
-	
+
+
 	\newpage
 
 	\begin{thebibliography}{99}
