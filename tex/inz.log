@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999995 (TeX Live 2023) (preloaded format=xelatex 2026.12.14)  15 DEC 2026 18:30
+This is XeTeX, Version 3.141592653-2.6-0.999995 (TeX Live 2023) (preloaded format=xelatex 2026.12.14)  16 DEC 2026 19:31
 entering extended mode
  \write18 enabled.
  %&-line parsing enabled.
@@ -1032,6 +1032,9 @@ Package fontspec Info: Font family 'IBMPlexMonoLight(1)' created for font 'IBM
 (/usr/share/texlive/texmf-dist/tex/latex/listings/lstlang1.sty
 File: lstlang1.sty 2023/02/27 1.9 listings language file
 )
+(/usr/share/texlive/texmf-dist/tex/latex/listings/lstlang1.sty
+File: lstlang1.sty 2023/02/27 1.9 listings language file
+)
 (/usr/share/texlive/texmf-dist/tex/latex/listings/lstmisc.sty
 File: lstmisc.sty 2023/02/27 1.9 (Carsten Heinz)
 ))
@@ -1253,7 +1256,7 @@ File: ./img//intro/cli-serv-arch.png Graphic file (type bmp)
 File: ./img//intro/pub-sub-arch.png Graphic file (type bmp)
 <./img//intro/pub-sub-arch.png>
 
-Overfull \hbox (17.4932pt too wide) in paragraph at lines 159--159
+Overfull \hbox (17.4932pt too wide) in paragraph at lines 158--158
 []\TU/lmr/bx/n/14.4 Przegląd protokołów komunikacyjnych w IoT do zastosowań w e
 lek-
  []
@@ -1262,12 +1265,12 @@ lek-
 \c@fr=\count353
 \c@nfr=\count354
 
-Overfull \hbox (35.62723pt too wide) in paragraph at lines 275--309
+Overfull \hbox (35.62723pt too wide) in paragraph at lines 274--308
  [][] 
  []
 
 [11]
-Underfull \hbox (badness 2057) in paragraph at lines 331--331
+Underfull \hbox (badness 2057) in paragraph at lines 330--330
 []\TU/lmr/m/n/12 Maksymalna długość wiadomości, którą może
  []
 
@@ -1276,64 +1279,133 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
 
-Overfull \hbox (17.93398pt too wide) in paragraph at lines 315--339
+Overfull \hbox (17.93398pt too wide) in paragraph at lines 314--338
  [][] 
  []
 
 [12]
-Overfull \hbox (36.26999pt too wide) in paragraph at lines 374--388
+Overfull \hbox (36.26999pt too wide) in paragraph at lines 373--387
  [][] 
  []
 
-[13] [14]
+[13]
+Overfull \hbox (7.88998pt too wide) in paragraph at lines 395--413
+ [][] 
+ []
+
+[14] [15] [16]
 File: ./img//projekt/comp_complex.png Graphic file (type bmp)
 <./img//projekt/comp_complex.png>
 File: ./img//comp_boker.png Graphic file (type bmp)
 <./img//comp_boker.png>
- [15]
+ [17]
 File: ./img//projekt/trans_header.png Graphic file (type bmp)
 <./img//projekt/trans_header.png>
- [16]
+ [18]
 File: ./img//projekt/qos_header.png Graphic file (type bmp)
 <./img//projekt/qos_header.png>
- [17]
+ [19]
 File: ./img//intro/qosack.png Graphic file (type bmp)
 <./img//intro/qosack.png>
 File: ./img//intro/qosack_retry.png Graphic file (type bmp)
 <./img//intro/qosack_retry.png>
 File: ./img//intro/qoscomp.png Graphic file (type bmp)
 <./img//intro/qoscomp.png>
- [18]
+ [20]
 File: ./img//projekt/handshake_header.png Graphic file (type bmp)
 <./img//projekt/handshake_header.png>
- [19]
+ [21]
 File: ./img//projekt/reconnect.png Graphic file (type bmp)
 <./img//projekt/reconnect.png>
- [20]
+ [22]
 File: ./img//projekt/session_header.png Graphic file (type bmp)
 <./img//projekt/session_header.png>
- [21]
+ [23]
 File: ./img//projekt/router_header.png Graphic file (type bmp)
 <./img//projekt/router_header.png>
- [22]
+ [24]
 File: ./img//projekt/comp_app.png Graphic file (type bmp)
 <./img//projekt/comp_app.png>
+ [25]
 File: ./img//projekt/pcb.png Graphic file (type bmp)
 <./img//projekt/pcb.png>
- [23] [24]
-Overfull \hbox (1.78452pt too wide) in paragraph at lines 686--687
+ [26]
+Overfull \hbox (1.78452pt too wide) in paragraph at lines 719--720
 []\TU/lmr/m/n/12 Do obsługi różnych wariantów gniazd wykorzystano wzorzec proje
 ktowy Strategia [[]], co gwa-
  []
 
 File: ./img//impl/isocket-self.png Graphic file (type bmp)
 <./img//impl/isocket-self.png>
+[27]
 File: ./img//impl/isocket.png Graphic file (type bmp)
 <./img//impl/isocket.png>
-[25]
+ [28]
 File: ./img//impl/iconnection.png Graphic file (type bmp)
 <./img//impl/iconnection.png>
- [26] [27] [28] [29] [30] [31] [32]
+ [29] [30] [31]
+File: ./img//impl/iconn_decorator.png Graphic file (type bmp)
+<./img//impl/iconn_decorator.png>
+File: ./img//impl/decorator.png Graphic file (type bmp)
+<./img//impl/decorator.png>
+ [32]
+Overfull \hbox (36.88177pt too wide) in paragraph at lines 882--883
+\TU/lmr/m/n/12 stawiająca stan aktywnej wiadomości, przedstawiona na listingu 4
+.5[], natomiast metoda \TU/IBMPlexMonoLight(0)/m/n/10.95 Qos1::send()\TU/lmr/m/
+n/12 ,
+ []
+
+[33]
+
+LaTeX Warning: Reference `timerqueue' on page 34 undefined on input line 920.
+
+[34] [35]
+
+LaTeX Warning: Reference `nodereg' on page 36 undefined on input line 998.
+
+
+Overfull \hbox (13.69519pt too wide) in paragraph at lines 1000--1001
+\TU/lmr/m/n/12 nie lub wysłanie pakietu zakończy się błędem, automat przechodzi
+ w stan []. 
+ []
+
+File: ./img//impl/sessionfsm.png Graphic file (type bmp)
+<./img//impl/sessionfsm.png>
+[36]
+File: ./img//impl/sessiondec.png Graphic file (type bmp)
+<./img//impl/sessiondec.png>
+File: ./img//impl/session.png Graphic file (type bmp)
+<./img//impl/session.png>
+
+Overfull \hbox (24.18631pt too wide) in paragraph at lines 1022--1023
+ [][][][] 
+ []
+
+[37] [38]
+File: ./img//impl/db.png Graphic file (type bmp)
+<./img//impl/db.png>
+ [39]
+File: ./img//impl/monitorednode.png Graphic file (type bmp)
+<./img//impl/monitorednode.png>
+ [40] [41]
+Overfull \hbox (31.86513pt too wide) in paragraph at lines 1144--1145
+[]\TU/lmr/m/n/12 Za przekazywanie wiadomości od producentów do konsumentów odpo
+wiada klasa [],
+ []
+
+[42]
+Overfull \hbox (44.57164pt too wide) in paragraph at lines 1166--1167
+\TU/lmr/m/n/12 nagłówek pod kątem typu wiadomości. W przypadku otrzymania pakie
+tu danych ([])
+ []
+
+
+Overfull \hbox (25.5489pt too wide) in paragraph at lines 1166--1167
+\TU/lmr/m/n/12 wartość []. Jeśli temat wskazany w nagłówku jeszcze nie istnieje
+ w mapie [],
+ []
+
+[43] [44] [45] [46]
 Missing character: There is no Н (U+041D) in font [lmroman12-regular]:mapping=t
 ex-text;!
 Missing character: There is no е (U+0435) in font [lmroman12-regular]:mapping=t
@@ -3698,10 +3770,10 @@ Missing character: There is no с (U+0441) in font [lmroman12-regular]:mapping=t
 ex-text;!
 Missing character: There is no с (U+0441) in font [lmroman12-regular]:mapping=t
 ex-text;!
-[33]
+[47]
 File: ./img//grafana-scr.png Graphic file (type bmp)
 <./img//grafana-scr.png>
- [34]
+ [48]
 The property list \polyglossia@langsetup contains the pairs (without outer
 braces):
 >  {latex/script}  =>  {latin}
@@ -3791,18 +3863,22 @@ The property list \__xpg_alias contains the pairs (without outer braces):
 >  {newzealand/target}  =>  {english}
 >  {newzealand/variant}  =>  {newzealand}
 >  {newzealand/options}  =>  {variant=newzealand}.
- [35] (./inz.aux
+ [49] (./inz.aux
 LaTeX Info: Redefining \rmfamily on input line 4.
 LaTeX Info: Redefining \sffamily on input line 4.
 LaTeX Info: Redefining \ttfamily on input line 4.
-) ) 
+)
+
+LaTeX Warning: There were undefined references.
+
+ ) 
 Here is how much of TeX's memory you used:
- 34166 strings out of 477909
- 863066 string characters out of 5839781
- 1947018 words of memory out of 6000000
- 53679 multiletter control sequences out of 15000+600000
+ 34641 strings out of 477909
+ 871128 string characters out of 5839781
+ 1974018 words of memory out of 6000000
+ 54145 multiletter control sequences out of 15000+600000
  516479 words of font info for 87 fonts, out of 8000000 for 9000
  702 hyphenation exceptions out of 8191
- 104i,12n,134p,1000b,1606s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 104i,12n,134p,1146b,1606s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on inz.pdf (36 pages).
+Output written on inz.pdf (50 pages).

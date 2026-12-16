@@ -4,7 +4,7 @@
 \newcommand{\nr}{\stepcounter{counter}\arabic{counter}}
 
 
-\usepackage{subcaption}
+
 \newcommand{\emphasize}[1]{\color{blue}{#1}\normalcolor}
 
 \begin{document}
@@ -79,7 +79,6 @@
 		\textbf{EV} & \textit{Electric Vehicle} -- pojazd elektryczny \\[4pt]
 		\textbf{I\textsuperscript{2}C} & \textit{Inter-Integrated Circuit} -- szeregowa magistrala komunikacji międzyukładowej \\[4pt]
 		\textbf{IoT} & \textit{Internet of Things} -- Internet Rzeczy \\[4pt]
-		\textbf{NFR} & \textit{Non-Functional Requirements} -- wymagania niefunkcjonalne \\[4pt]
 		\textbf{PROFINET} & \textit{Process Field Network} -- przemysłowa sieć obiektowa oparta na standardzie Ethernet \\[4pt]
 		\textbf{Pub/Sub} & \textit{Publish--Subscribe} -- wzorzec architektoniczny publikacja--subskrypcja \\[4pt]
 		\textbf{RAII} & \textit{Resource Acquisition Is Initialization} -- idiom zarządzania zasobami w języku C++ wiążący czas życia zasobu z czasem życia obiektu \\[4pt]
@@ -104,7 +103,7 @@
 	
 	Motywacją do podjęcia tematu jest brak protokołów komunikacyjnych, które byłyby jednocześnie bezpieczne, wydajne oraz łatwe do wdrożenia. Celem pracy jest wykazanie praktycznego zastosowania zaprojektowanego protokołu oraz uruchomienie platformy telemetrycznej dystrybucji danych w systemie pojazd–dom (ang. \textit{Vehicle-to-Home}, V2H). W ramach pracy przewidziano również przeprowadzenie testów wydajnościowych aplikacji brokera z wykorzystaniem węzłów wirtualnych, które posłużą do jego obciążenia i weryfikacji poprawności działania protokołu. 
 	
-	Rysunek~\ref{gemini} ilustruje przykładowy system V2H, w którym dane telemetryczne z pojazdu elektrycznego trafiają przez platformę pośredniczącą (brokera) do aplikacji klienckich, wspierając dwukierunkowe zarządzanie energią pomiędzy pojazdem, instalacją domową a siecią elektroenergetyczną. 
+	Rysunek~\ref{gemini} ilustruje przykładowy system V2H, w którym dane telemetryczne z pojazdu elektrycznego trafiają przez platformę pośredniczącą (brokera) do aplikacji klienckich, wspierając dwukierunkowe zarządzanie energią między pojazdem, instalacją domową a siecią elektroenergetyczną. 
 	
 	
 	
@@ -116,7 +115,7 @@
 	\end{figure}
 	
 	\newpage
-	\section{Część teoretyczna (nazwać inaczej)}
+	\section{Przegląd technologii IoT oraz analiza współczesnych rozwiązań}
 	
 	\subsection{Architektura publikacja-subskrypcja}
 	
@@ -156,7 +155,7 @@
 	
 	W elektromobilności prowadzone są liczne eksperymenty dotyczące danej architektury\cite{mqttV2I}, ale na dzień dzisiejszy nie znaleziono jednolitego rozwiązania, który dałoby się rozwinąć do skali przemysłowej\cite{vehIoT}. 
 	
-	\subsection{Przegląd protokołów komunikacyjnych w IoT do zastosowań w elektromobilności}
+	\subsection{Przegląd protokołów komunikacyjnych w IoT do zastosowań w elektromobilności} \label{overview}
 	
 	Protokoły komunikacyjne stosowane w sieciach IoT można sklasyfikować według następujących kryteriów:
 	
@@ -256,7 +255,7 @@
 	System składa się z trzech głównych podsystemów: brokera, aplikacji klienta oraz węzła produkującego dane. Każdemu z nich stawia się wymagania funkcjonalne, które opisują funkcjonalne możliwości podsystemu, oraz niefunkcjonalne, stanowiące ograniczenia implementacyjne. 
 	Analizę wymagań przeprowadzono z uwzględnieniem wad i zalet istniejących narzędzi i protokołów, służących do dystrybucji danych w sieciach IoT oraz możliwości ich zastosowania w sieciach V2H.
 	
-	System opisany wymaganiami, zebranymi w tabelach \ref{fr_broker}-\ref{nfr_node}, definiuje system telemetryczny, który wykorzystuje zaprojektowany protokół komunikacyjny, który jest jednocześnie bezpieczny i bardziej funkcjonalny w porównianiu do istniejących protokołów. Weryfikacja wymagań funkcjonalnych została przeprowadzona za pomocą testów jednostkowych oraz integracyjnych. Wymagania niefunkcjonalne zweryfikowano za pomocą testów za pomocą testów obciążeniowych brokera oraz pomiarów czasu obróbki pakietów. 
+	Zestaw wymagań zebranych w tabelach~\ref{fr_broker}-\ref{nfr_node} definiuje architekturę systemu telemetrycznego opartego na lekkim protokole komunikacyjnym typu publikacja-subskrypcja, zaprojektowanym z myślą o zapewnieniu poufności transmisji oraz dopasowaniu do specyfiki rozproszonych węzłów pomiarowych. Spełnienie wymagań funkcjonalnych potwierdzono za pomocą testów jednostkowych oraz integracyjnych, natomiast wymagania niefunkcjonalne zweryfikowano przez testy obciążeniowe brokera oraz pomiary czasu przetwarzania pakietów.
 	
 \setcounter{counter}{0}
 \newcounter{fr}
@@ -322,7 +321,7 @@
 			
 			\stepnfr & Protokół UDP & Broker wspiera protokół UDP. \\ \hline 
 			
-			\stepnfr & Protokół QUIC & Broker wspiera protokół QUIC. \\ \hline 
+			%\stepnfr & Protokół QUIC & Broker wspiera protokół QUIC. \\ \hline 
 			
 			\stepnfr & Czas obsługi wiadomości & Czas obsługi jednej wiadomości musi być krótszy od 100ms. \\ \hline 
 			
@@ -396,9 +395,24 @@
 		\begin{tabular}{|l|c|p{9cm}|}
 			\hline 
 			\textbf{№} & \textbf{Nazwa wymagania} & \textbf{Opis wymagania} \\ \hline \hline 
-
+\stepfr & Tryb producenta lub konsumenta & Węzeł może pełnić rolę producenta (wydawcy) lub konsumenta (subskrybenta) danych. \\ \hline
+\stepfr & Tryb hybrydowy & Węzeł może występować jednocześnie jako producent oraz konsument danych. \\ \hline
+\stepfr & Publikacja wiadomości & Węzeł pełniący rolę producenta przesyła do brokera wiadomości o zdefiniowanym formacie w ramach określonego tematu. \\ \hline
+\stepfr & Uzgadnianie połączenia & Węzeł obsługuje mechanizm uzgadniania parametrów połączenia (ang. \textit{handshake}). \\ \hline
+\stepfr & Subskrypcja tematu & W celu subskrypcji tematu węzeł wysyła do brokera komunikat sterujący o określonym formacie. \\ \hline
+\stepfr & Obsługa czujników analogowych & Węzeł zapewnia obsługę czujników analogowych. \\ \hline
+\stepfr & Obsługa czujników cyfrowych & Węzeł zapewnia obsługę czujników cyfrowych. \\ \hline
+\stepfr & Nadawanie typów wiadomości & W ramach publikacji węzeł może wysyłać wiadomości oznaczone dyskryminatorami: \texttt{DATA}, \texttt{WARNING} oraz \texttt{ERROR}. \\ \hline
+\stepfr & Tworzenie nieistniejącego tematu & Węzeł próbujący zasubskrybować nieistniejący temat może jawnie zainicjować jego utworzenie po stronie brokera. \\ \hline
+\stepfr & Rejestracja konta węzła & Przy pierwszym połączeniu z brokerem węzeł rejestruje swoje konto, przesyłając login oraz hasło. \\ \hline
+\stepfr & Subskrypcja wieloznaczna & Węzeł może zasubskrybować wszystkie dostępne tematy jednocześnie z wykorzystaniem symbolu wieloznacznego (ang. \textit{wildcard}). \\ \hline
+\stepfr & Potwierdzenie subskrypcji & Po wysłaniu żądania dołączenia do tematu węzeł oczekuje na komunikat potwierdzający od brokera. \\ \hline
+\stepfr & Walidacja poświadczeń & Węzeł wymusza, aby hasło składało się z co najmniej 8 znaków, a login nie zawierał znaków specjalnych. \\ \hline
+\stepfr & Kontrola uprawnień tematu & Węzeł nie może utworzyć tematu wymagającego wyższych uprawnień do publikacji lub subskrypcji niż te, które sam posiada. \\ \hline
 		\end{tabular}
 	\end{table}
+	
+	
 	
 	\begin{table}[H]
 		\centering
@@ -407,7 +421,11 @@
 		\begin{tabular}{|l|c|p{9cm}|}
 			\hline 
 			\textbf{№} & \textbf{Nazwa wymagania} & \textbf{Opis wymagania} \\ \hline \hline 
-
+\stepnfr & Obsługa stosu TCP/IP & Węzeł zapewnia komunikację sieciową w oparciu o standardowy stos protokołów TCP/IP \\ \hline
+\stepnfr & Obsługa stosu lwIP & Węzeł wspiera lekki stos sieciowy (ang. \textit{Lightweight IP}, lwIP) \\ \hline
+\stepnfr & Szyfrowanie transmisji & Węzeł obsługuje bezpieczną komunikację z brokerem z wykorzystaniem protokołu kryptograficznego TLS \\ \hline
+\stepnfr & Limit czujników analogowych & Architektura węzła umożliwia jednoczesną obsługę maksymalnie 2 czujników analogowych \\ \hline
+\stepnfr & Limit czujników cyfrowych & Architektura węzła umożliwia jednoczesną obsługę maksymalnie 255 czujników cyfrowych \\ \hline
 		\end{tabular}
 	\end{table}
 	
@@ -523,7 +541,7 @@
 	\end{figure}
 	 
 	
-	\subsubsection{Warstwa sesji}
+	\subsubsection{Warstwa sesji} \label{sessproj}
 	
 	Warstwa sesji odpowiada za uwierzytelnianie węzłów oraz zarządzanie stanem ich sesji. Podczas procedury uwierzytelniania węzeł przesyła do brokera nazwę żądanego tematu, swoje poświadczenia (login i hasło) oraz sekret określający poziom uprawnień dostępu do tego tematu. Format nagłówków wiadomości z zapytaniem na subskrypcję oraz potwierdzenia zaprezentowany został na rysunku \ref{handshake_header}. Broker weryfikuje otrzymane dane: w przypadku pozytywnej autoryzacji przypisuje węzeł do wskazanego tematu i nadaje mu prawo do publikacji lub subskrypcji danych; w przeciwnym razie odsyła komunikat o błędzie uwierzytelniania i zamyka połączenie.
 	
@@ -572,7 +590,7 @@
 	\begin{figure}[H]
 		\centering
 		\includegraphics[width=0.55\linewidth]{projekt/reconnect}
-		\caption{Format zapytania o wznowienie sesji, wysyłanego przez węzła do brokera}
+		\caption{Sekwencja zapytania o wznowienie sesji, wysyłanego przez węzła do brokera}
 		\label{reconnect}
 	\end{figure}
 	
@@ -605,7 +623,7 @@
 	\subsubsection{Przedstawienie węzła w systemie}
 	Węzeł stanowi komponent integrujący interfejs komunikacyjny z pełną infrastrukturą obsługi połączenia, obejmującą podmoduły zarządzania sesją oraz kontroli jakości usługi (QoS). Na schemacie architektury brokera (rys.~\ref{comp_broker}) został on oznaczony jako "Przedstawienie węzła". Jego głównym zadaniem jest wysyłanie oraz odbieranie komunikatów pochodzących z warstwy aplikacji użytkownika.
 	
-	\subsubsection{Warstwa dystrybucji danych}
+	\subsubsection{Warstwa dystrybucji danych} \label{distr}
 	
 	Warstwa dystrybucji utrzymuje rejestr aktywnych tematów oraz odwzorowuje każdy temat na zbiór węzłów zarejestrowanych w nim jako producenci lub konsumenci. Po odebraniu komunikatu warstwa identyfikuje tematy powiązane z węzłem nadawczym i rozsyła wiadomość do wszystkich konsumentów subskrybujących dany temat. Na schemacie architektury brokera (rys.~\ref{comp_broker}) moduł ten został oznaczony jako "Moduł dystrybucji". Format nagłówka, który dodaje węzeł do wiadomości i który sprawdza podsystem dystrybucji przedstawiony został na rysunku \ref{router_header}. Wyjaśnienie pól nagłówka zaprezentowane jest w tabeli \ref{router_header_table}.
 
@@ -652,30 +670,45 @@
 	
 	\subsection{Płytka obwodu drukowanego}
 	
-	Płytka pełni rolę producenta danych w systemie telemetrycznym. Projekt płytki przedstawiony został na rysunku \ref{pcb}. Na płytce znajdują się trzy czujniki cyfrowe:
-	\begin{enumerate}
-		\item akcelerometr \code{LIS2DW12}: publikuje trzy wartości odpowiadające składowym przyspieszenia w osiach X, Y i Z;
-	
-		\item czujnik temperatury i wilgotności \code{AHT20}: publikuje dwie wartości -- temperaturę oraz wilgotność względną;
-	
-		\item czujnik orientacji bezwzględnej \code{BNO055}: publikuje wartości opisujące położenie kątowe w przestrzeni (kąty Eulera: przechył, pochylenie i odchylenie -- roll, pitch, yaw);
-	\end{enumerate}
-	
-	\noindent Ponadto na płytce umieszczono analogowy czujnik tlenku węgla (CO), a jedno złącze przeznaczone na czujnik analogowy pozostaje wolne (do potencjalnej rozbudowy systemu). 
+Projektowana płytka drukowana (PCB) pełni w systemie telemetrycznym funkcję fizycznego węzła pomiarowego, występującego w architekturze publikacja--subskrypcja w roli producenta danych. Jej projekt schematyczny oraz rozmieszczenie komponentów przedstawiono na rysunku~\ref{pcb}. Jednostkę centralną modułu stanowi mikrokontroler \mbox{\code{ESP32-S3}}, odpowiadający za akwizycję danych z sensorów, ich wstępne przetwarzanie oraz komunikację bezprzewodową z brokerem.
 
-	Moduł komunikacyjny oparty na mikrokontrolerze ESP32-S3 cyklicznie odpytuje poszczególne czujniki i publikuje odczytane pomiary w odpowiednich tematach.
+Na płytce zintegrowano zestaw trzech czujników cyfrowych komunikujących się z mikrokontrolerem za pośrednictwem wspólnej magistrali szeregowej I\textsuperscript{2}C:
+\begin{itemize}
+	\item {akcelerometr \mbox{\code{LIS2DW12}}} -- dokonuje pomiaru przyspieszenia liniowego w trzech prostopadłych osiach ($X$, $Y$ oraz $Z$), umożliwiając detekcję ruchu, wibracji oraz zmian położenia obiektu;
 	
-	\begin{figure}[H]
-		\centering
-		\includegraphics[width=0.5\linewidth]{projekt/pcb}
-		\caption{Projekt płytki PCB z czujnikami oraz modułem komunikacyjnym}
-		\label{pcb}
-	\end{figure}
+	\item {czujnik temperatury i wilgotności \mbox{\code{AHT20}}} -- dostarcza skalibrowane pomiary temperatury otoczenia oraz wilgotności względnej powietrza;
+	
+	\item {czujnik orientacji bezwzględnej \mbox{\code{BNO055}}} -- wyposażony we wbudowany koprocesor fuzji danych (łączący odczyty z akcelerometru, żyroskopu i magnetometru), udostępnia gotowe parametry położenia kątowego w przestrzeni w postaci kątów Eulera (przechył, pochylenie oraz odchylenie -- ang. \emph{roll}, \emph{pitch}, \emph{yaw}).
+\end{itemize}
+
+\noindent Ponadto na płytce umieszczono analogowy czujnik tlenku węgla (CO), którego sygnał napięciowy jest próbkowany przez wewnętrzny przetwornik analogowo-cyfrowy (ADC) mikrokontrolera \mbox{\code{ESP32-S3}}. Dodatkowe, nieobsadzone złącze analogowe zostało wyprowadzone na krawędź płytki w celu umożliwienia przyszłej rozbudowy węzła o kolejny sensor bez konieczności ingerencji w projekt obwodu drukowanego.
+
+Oprogramowanie wbudowane mikrokontrolera realizuje cykliczną pętlę pomiarową. Po nawiązaniu połączenia z brokerem i przejściu procedury uwierzytelnienia węzeł okresowo odpytuje poszczególne czujniki, serializuje pobrane wartości do formatu wymaganego przez protokół komunikacyjny i publikuje je w przypisanych im tematach. Rozdzielenie strumieni pomiarowych na osobne tematy pozwala konsumentom subskrybować wyłącznie te parametry fizyczne, które są istotne z punktu widzenia ich zadań.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.5\linewidth]{projekt/pcb}
+	\caption{Projekt płytki PCB z czujnikami oraz modułem komunikacyjnym}
+	\label{pcb}
+\end{figure}
 	
 	\newpage
 	\section{Implementacja protokołu oraz brokera}
 	
-	W ramach implementacji wprowadzono ograniczoną funkcjonalność systemu. % TODO:  opisać ograniczoność
+	W ramach implementacji wprowadzono ograniczoną funkcjonalność systemu:
+	\begin{itemize}
+		\item w warstwie transportowej zaimplementowano tylko protokół TCP (rys. \ref{isocket}, \ref{iconnection}); 
+		
+		\item w warstwie nadzorowania połączenia zaimplementowano tylko QoS1 (rys. \ref{decorator});
+		
+		\item protokół nie wspiera subskrypcję odrazu na wszystkie tematy;
+		
+		\item rejestr sesji (klasa \code{NodeRegistry}) przechowuje wszystkie sesje, które były stworzone, ale nie usuwa je po określonym czasie;
+		
+	\end{itemize}
+	
+	
+	% TODO:  opisać ograniczoność
 	
 	
 	\subsection{Warstwa transportowa} 
@@ -683,7 +716,7 @@
 
 	Interfejs \code{ISocket} jest realizowany przez klasy \code{TcpSocket} i \code{UdpSocket}, odpowiadające odpowiednio gniazdom protokołów TCP oraz UDP. Po klasie \code{TcpSocket} dziedziczy klasa \code{TlsSocket}, umożliwiająca tworzenie szyfrowanych kanałów komunikacyjnych z wykorzystaniem protokołu TLS. Analogicznie po klasie \code{UdpSocket} dziedziczy klasa \code{DtlsSocket}, zapewniająca szyfrowaną komunikację w oparciu o protokół DTLS (ang. \textit{{Datagram Transport Layer Security}}), bazujący na UDP. 
 
-	Do obsługi różnych wariantów gniazd wykorzystano wzorzec projektowy Strategia~\cite{gang}, co~gwarantuje liniową skalowalność systemu podczas rozszerzana go o kolejne protokoły. Jest to~realizowane przez dodanie nowych klas realizujących interfejs \code{ISocket}. Relację między interfejsami \code{IConnection} oraz \code{ISocket} zilustrowano na rysunku \ref{isocket-self}, natomiast hierarchię klas go realizujących przedstawiono na rysunku \ref{isocket}.
+	Do obsługi różnych wariantów gniazd wykorzystano wzorzec projektowy Strategia~\cite{gang}, co~gwarantuje liniową skalowalność systemu podczas rozszerzana go o kolejne protokoły, np. o wspomniany w rozdziale \ref{overview} protokół QUIC. Jest to~realizowane przez dodanie nowych klas realizujących interfejs \code{ISocket}. Relację między interfejsami \code{IConnection} oraz \code{ISocket} zilustrowano na rysunku \ref{isocket-self}, natomiast hierarchię klas go realizujących przedstawiono na rysunku \ref{isocket}.
 	
 
 	Metoda \code{connect()} inicjuje nawiązanie połączenia ze zdalnym węzłem, natomiast metoda \code{accept()} odpowiada za przyjęcie połączenia przychodzącego. Obie te metody zwracają  wskaźnik (\code{std::unique_ptr}) na obiekt implementujący interfejs \code{IConnection}. Metoda \code{listen()} przełącza gniazdo sieciowe brokera w tryb nasłuchiwania, co umożliwia odbieranie na nim połączeń przychodzących. Z kolei metoda \code{bind()} wiąże gniazdo sieciowe z konkretnym adresem oraz numerem portu, zapobiegając przydzieleniu przez system operacyjny losowego portu efemerycznego.
@@ -827,21 +860,375 @@ IConnection::Status TcpConnection::recvHeader(std::vector<uint8_t>& header, int 
 	
 	
 	
-	\subsection{Warstwa Connection Monitor}
+	\subsection{Warstwa nadzorowania połączenia} \label{decimpl}
 	
-	Warstwa nadzorowania połączenia wykorzystuje wzorzec projektowy Dekorator~\cite{gang}, który pozwala na bieżąco dodawać nowe obowiązki do istniejącej klasy. W projekcie brokera Dekorator odpowiada za QoS (patrz rozd. \ref{connmonitor}). W tym przypadku klasy \code{Qos1}, \code{Qos2} dekorują interfejs \code{IConnection}. 
+	Warstwa nadzorowania połączenia wykorzystuje wzorzec projektowy Dekorator~\cite{gang}, który pozwala na bieżąco dodawać nowe obowiązki do istniejącej klasy. W projekcie brokera Dekorator odpowiada za QoS (patrz rozd. \ref{connmonitor}). W brokerze klasa \code{ConnectionDecorator} jednocześnie realizuje interfejs \code{IConnection} oraz zawierają obiekt tegoż typu. Relacja między klasami \code{ConnectionDecorator} i \code{IConnection} przedstawiona na rysunku \ref{iconn_dec}, natomiast klasy, dziedziczące po \code{ConnectionDecorator} zaprezentowane są na rysunku \ref{decorator}.
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\linewidth]{impl/iconn_decorator}
+		\caption{Relacja między klasą \code{ConnectionDecorator} oraz interfejsem \code{IConnection}}
+		\label{iconn_dec}
+	\end{figure}
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\linewidth]{impl/decorator}
+		\caption{Struktura dekoratora połączenia}
+		\label{decorator}
+	\end{figure}
+	
+
+	Mechanizm QoS1 wprowadza do nagłówka wiadomości dodatkowy identyfikator pakietu (rys.~\ref{qosheader}). W trybie tym dostarczenie każdego komunikatu wymaga odesłania przez odbiorcę pakietu potwierdzającego, w związku z czym klasa \code{Qos1} monitoruje stan wszystkich aktywnych wiadomości. Przez aktywną wiadomość rozumie się komunikat, który został już wysłany, lecz nadawca nie otrzymał jeszcze potwierdzenia jego odbioru i musi uwzględnić konieczność ewentualnej retransmisji. Takie niepotwierdzone pakiety są przechowywane w \emphasize{tablicy mieszającej} (ang. \textit{hash-table}) \code{pendingMessages} w postaci par klucz--wartość: \\\mbox{\code{[identyfikator pakietu]-[wiadomość]}}. Wewnętrzna struktura \code{PendingMessage}, przedstawiająca stan aktywnej wiadomości, przedstawiona na listingu \ref{baseqos}, natomiast metoda \code{Qos1::send()}, która służy do nadania wiadomości przedstawiona na listingu \ref{qossend}. 
+	\begin{lstlisting}[caption={Fragment deklaracji klasy \code{BaseQualityStrategy}},label=baseqos]
+class BaseQualityStrategy: public ConnectionDecorator {
+protected:
+	struct PendingMessage {
+		uint16_t packetId;
+		MsgType msgType;
+		std::chrono::steady_clock::time_point lastSent;
+		Packet packet;
+		QosState state;
+		int retries{0};
+		uint64_t timerId;
+	};
+	
+	
+	enum class QosState: uint8_t {
+		WAIT_PUBACK,
+		WAIT_PUBREC,
+		WAIT_PUBREL,
+		WAIT_PUBCOMP,
+		FINISHED
+	};
+	
+	enum class MsgType: uint8_t {
+		DATA = MSGTYPE_DATA,
+		PUBACK = MSGTYPE_PUBACK,
+		PUBREC = MSGTYPE_PUBREC,
+		PUBREL = MSGTYPE_PUBREL,
+		PUBCOMP = MSGTYPE_PUBCOMP
+	};
+	
+	// packetId to PendingMessage
+	mutable std::unordered_map<uint16_t, PendingMessage> pendingMessages;
+	mutable uint16_t currMsgId = 33;
+	...
+	\end{lstlisting}
+
+	
+	Na linijce №11 metoda \code{Qos1::send()} ustawia licznik na 3 sekundy, w ciągu których nadawca uczekuje potwierdzenia, po czym wysyła wiadomość ponownie. Ponowne wysłanie wiadomości odbywa się za pomocą metody \code{addTimer()} na obiekcie \code{timer} typu \code{TimerQueue} (listing \ref{timerqueue}), która przyjmuje wywołanie zwrotne (ang. \textit{callback}) jako drugi argument.
+	
+	
+	\begin{lstlisting}[caption={Metoda \code{Qos1::send()}},label=qossend]
+IConnection::Status Qos1::send(Packet& packet, int flag) const {
+	// add QOS header
+	packet.header.push_back(MSGTYPE_DATA);
+	packet.header.push_back(this->currMsgId & 0xff);
+	packet.header.push_back((this->currMsgId >> 0x8) & 0xff);
+	
+	uint16_t thisMsgId = currMsgId++;
+	
+	auto status = connection->send(packet, flag);
+	
+	auto timeoutDuration = std::chrono::seconds(3);
+	auto timeWaitForAck = std::chrono::steady_clock::now() + timeoutDuration;
+	
+	auto tid = timer->addTimer(timeWaitForAck, [this, thisMsgId] () {
+		this->retry(thisMsgId);
+	});
+	
+	PendingMessage pending{thisMsgId, MsgType::DATA, 
+		std::chrono::steady_clock::now(), packet,
+		QosState::WAIT_PUBACK, 0, tid};
+	
+	pendingMessages.insert(std::pair<uint16_t, PendingMessage>(thisMsgId, pending));
+	
+	return(status);
+}
+\end{lstlisting}
+	
+	Podczas odbioru komunikatu metoda \code{Qos1::recv()} weryfikuje jego typ. Jeśli odebrany pakiet jest potwierdzeniem, odpowiadająca mu aktywna wiadomość jest usuwana z kontenera \code{pendingMessages}; jeżeli natomiast jest to pakiet z danymi, metoda od razu odsyła nadawcy potwierdzenie odbioru. Implementację omawianej metody przedstawiono na listingu~\ref{qosrecv}.
+	
+	\begin{lstlisting}[caption={Metoda \code{Qos1::recv()}},label=qosrecv]
+IConnection::Status Qos1::recv(Packet& packet, int flag) const {
+	auto status = connection->recv(packet, flag);
+	
+	if(IConnection::Status::SUCCESS != status) return(status);
+	
+	auto pending = parseMsg(packet);
+	
+	if(!pending) return(IConnection::Status::ERROR);
+	
+	if(pending->msgType == MsgType::DATA) {
+		status = sendPubAck(pending->packetId);
+	} else if(pending->msgType == MsgType::PUBACK && 
+				pending->state == QosState::FINISHED) { // this Msg
+		
+		packet.header.clear(); // clear header (contains MSGTYPE_PUBACK)
+		
+		auto iter = pendingMessages.find(pending->packetId);
+		timer->cancelTimer(iter->second.timerId);
+		
+		// msg found in map
+		if(iter != pendingMessages.end() 
+			&& iter->second.state == QosState::WAIT_PUBACK) 
+		pendingMessages.erase(iter);
+		
+		return(this->recv(packet, flag | MSG_DONTWAIT));
+	}
+	
+	trimQosHeader(packet.header); 
+	
+	return(status);
+}
+\end{lstlisting}
 	
 	
 	\subsection{Warstwa sesji} 
 	
+	Warstwa sesji odpowiada za nawiązanie oraz utrzymanie transmisji (por. rozd.~\ref{sessproj}). Oznacza to, że każdy węzeł musi najpierw przejść przez etap uwierzytelnienia, zanim rozpocznie właściwą wymianę pakietów. W związku z tym w podsystemie sesji zastosowano wzorzec projektowy maszyny stanów~\cite{gang}, który pozwala na przejścia obiektu sesji przez kolejną sekwencję etapów: $\text{uwierzytelnienie} \rightarrow \text{sesja} \rightarrow \text{sesja zakończona}$.
+
+	Maszyna stanów sesji obejmuje pięć zdefiniowanych stanów (rys.~\ref{sessionfsm}):
+	\begin{itemize}
+		\item \mbox{\code{InitialState}} -- stan początkowy, w którym podejmowana jest decyzja, czy węzeł nawiązujący połączenie z brokerem powinien przejść do procedury uwierzytelnienia, czy do procesu wznowienia sesji.
+		
+		\item \mbox{\code{Handshaker}} -- stan obsługujący procedurę uwierzytelnienia. W celu weryfikacji poświadczeń wykonuje zapytanie do bazy danych o login oraz hasło węzła i porównuje je z danymi przesłanymi przez klienta. Jeśli dane są poprawne, automat przechodzi w stan \mbox{\code{Session}}.
+		
+		\item \mbox{\code{ReconnectState}} -- stan odpowiadający za wznowienie sesji. Odpytuje rejestr węzłów (klasa \mbox{\code{NodeRegistry}}, listing~\ref{nodereg}) w poszukiwaniu zapisanej struktury poświadczeń \mbox{\code{UserAuth}}. Jeśli odpowiadający węzłowi wpis znajduje się w rejestrze, połączenie przechodzi w stan \mbox{\code{Session}}.
+		
+		\item \mbox{\code{Session}} -- stan właściwy, służący do obsługi regularnej wymiany pakietów. Jeśli odebranie lub wysłanie pakietu zakończy się błędem, automat przechodzi w stan \mbox{\code{TerminatedState}}.
+		
+		\item \mbox{\code{TerminatedState}} -- stan końcowy oznaczający, że dana sesja nie może już wymieniać wiadomości, lecz powiązane z nią dane dostępowe nadal pozostają zapisane w rejestrze.
+	\end{itemize}
+	Każdy stan realizuje interfejs \code{IConnectionHandler}, diagram klas realizujących ten interfejs zaprezentowany został na rysunku \ref{session}. Relacja między \code{IConnectionHandler} oraz \code{ConnectionDecorator} przedstawiona została na rysunku \ref{sessdec}. 
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.4\linewidth]{impl/sessionfsm}
+		\caption{Diagram stanów sesji}
+		\label{sessionfsm}
+	\end{figure}
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.85\linewidth]{impl/sessiondec}
+		\caption{Relacja między \code{IConnectionHandler} oraz \code{ConnectionDecorator}}
+		\label{sessdec}
+	\end{figure}
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=1.05\linewidth]{impl/session}
+		\caption{Diagram klas sesji} 
+		\label{session}
+	\end{figure}
+	
+	
+
+
+	Na diagramie stanów sesji (rys.~\ref{sessionfsm}) nie występuje bezpośrednie przejście ze stanu \\\mbox{\code{TerminatedState}} do stanu \mbox{\code{ReconnectState}}, mimo że system wspiera mechanizm wznawiania sesji. Wynika to z faktu, że każdy ze stanów przechowuje strukturę poświadczeń \mbox{\code{UserAuth}} (listing~\ref{usrauth}), zawierającą login, hasło, sekret oraz maskę uprawnień. Podczas próby wznowienia komunikacji stan \mbox{\code{ReconnectState}} nie reaktywuje zakończonego obiektu sesji, lecz wyszukuje w rejestrze powiązaną z nim strukturę \mbox{\code{UserAuth}} i na jej podstawie tworzy nową instancję klasy \mbox{\code{Session}}. Poprzedni obiekt, pozostający w stanie końcowym \mbox{\code{TerminatedState}}, jest następnie automatycznie zwalniany z pamięci po wyzerowaniu jego licznika referencji. Takie rozwiązanie eliminuje cykle na diagramie przejść, upraszczając zarządzanie cyklem życia obiektów i zapobiegając niekontrolowanemu zapętleniu maszyny stanów. 
+	
+	
+	\begin{lstlisting}[caption={Struktura \code{UserAuth}, przechowująca dane dostępowe węzła},label=usrauth]
+struct UserAuth {
+	std::string login;
+	std::string password;
+	std::string secret;
+	uint8_t rights;
+};
+\end{lstlisting}
+	
+	Od razu po nawiązaniu połączenia z brokerem węzeł wysyła informację określającą, czy zamierza przejść do stanu \mbox{\code{Handshaker}}, czy do stanu \mbox{\code{ReconnectState}}. Odbywa się to przez przesłanie jednobajtowego pakietu, zawierającego wyłącznie wartość dyskryminującą intencję węzła. Implementację metody \mbox{\code{InitialState::recv()}}, odpowiadającej za zmianę stanu połączenia na podstawie odebranego bajtu, przedstawiono na listingu~\ref{initrecv}. Klasa \code{InitialState} przechowuje wskaźnik na kontekst, węwnątrz którego się wywołuje, dlatego w zależności od odebranego bajtu może wywołać metody \code{changeStateReconnect()} lub \code{changeStateHandshaker()}. 
+	
+	\begin{lstlisting}[caption={Metoda \code{InitialState::recv()}, decydująca o namiarze węzła},label=initrecv]
+IConnection::Status InitialState::recv(Packet& packet, int flag) {
+	const char* methodName = "InitialState::recv(Packet&)";
+	
+	auto status = connection->recv(packet, flag);
+	if(packet.header.size() == 0) return(IConnection::Status::ERROR);
+	
+	if(status != IConnection::Status::SUCCESS) {
+		logError << std::string{methodName} + ": recv failed";
+		return(status);
+	}
+	
+	if(isHandshake(packet)) {
+		auto strong = context.lock();
+		if(strong) {
+			strong->changeStateHandshake(std::move(connection), strong);
+		} else 
+		logError << "InitialState::recv() failed: context ptr is nullptr";
+		
+	} else if(isReconnect(packet)) { 
+		if(auto strong = context.lock()) {
+			strong->changeStateReconnect(std::move(connection), strong);
+		} else 
+		logError << "InitialState::recv() failed: context ptr is nullptr";
+	}
+	
+	return(status);
+}
+\end{lstlisting}
+	
+	Dostęp do bazy danych odbywa się przez interfejs \code{IDataAccessor}, który realizują dwie klasy: \code{CacheAccessor}, przechowująca dane w pamięci podręcznej, którą wykorzystywano dla testów systemu; oraz \code{DatabaseAccessor}, która wykorzystuje system do zarządzania relacyjnymi bazami danych (ang. \textit{Relational Database Management System}, RDBMS) SQLite. Diagram klas, realizujących interfejs \code{IDataAccessor} oraz relacje z strukturą \code{UserAuth} przedstawiono na rysunku \ref{db}. Stany \code{Handshaker} oraz \code{ReconnectState} sesji (rys. \ref{session}) przechowują wskaźnik na interfejs \code{IDataAccessor}. 
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.75\linewidth]{impl/db}
+		\caption{Diagram klas, realizujących interfejs \code{IDataAccessor} oraz relacja z \code{UserAuth}}
+		\label{db}
+	\end{figure}
+	
+	
 	
 	\subsection{Przedstawienie węzła w systemie} 
 	
+	Klasa \mbox{\code{MonitoredNode}} implementuje interfejs \mbox{\code{IStateContext}} i pełni rolę kontekstu dla maszyny stanów sesji (rys. \ref{session}), reprezentując pojedynczy węzeł połączony z brokerem. Jej głównym zadaniem jest przechowywanie danych klienta (roli oraz subskrybowanego tematu), utrzymywanie współdzielonych zależności systemowych i delegowanie operacji sieciowych (\mbox{\code{recv()}}, \mbox{\code{send()}}) do bieżącego obiektu stanu \mbox{\code{connection}}. Dodatkowo klasa zarządza bezpiecznym cyklem przejść między stanami za pomocą metod rodziny \mbox{\code{changeState()}}, dzięki którym stan sesji może samodzielnie zmodyfikować kontekst, oraz buforując poprzedni stan w polu \code{oldConn}, aby zapobiec jego przedwczesnej destrukcji w trakcie trwania bieżącego wywołania. Diagram klas przedstawiono na rysunku \ref{monitorednode}. 
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.9\linewidth]{impl/monitorednode}
+		\caption{Diagram klas, realizujących interfejs \code{IStateContext} oraz relacja z \code{IConnectionHandler}}
+		\label{monitorednode}
+	\end{figure}
+	
+	Pole \mbox{\code{oldConn}} tymczasowo podtrzymuje czas życia poprzedniego obiektu stanu podczas zmiany stanu sesji. Zapobiega to przedwczesnemu wywołaniu destruktora aktywnego stanu (błąd typu use-after-free) w sytuacji, gdy przejście do nowego stanu jest inicjowane od wewnątrz jego własnej metody.
 	
 	\subsection{Warstwa dystrybucji danych} 
 	
-	\newpage
-	\section{Zewnętrzna aplikacja konsumenta} 
+	Podsystem dystrybucji danych (por. rozd.~\ref{distr}) wykorzystuje wzorzec projektowy Reaktor~\cite{posa}, polegający na rozdzieleniu mechanizmu detekcji zdarzeń od ich  obsługi. W kontekście transmisji pakietów przez zdarzenie rozumie się gotowość gniazda sieciowego do odczytu lub zapisu, zamknięcie połączenia lub wystąpienie błędu.
+
+	Za detekcję zdarzeń odpowiada klasa \mbox{\code{Demultiplexer}}, realizująca interfejs \mbox{\code{IPoll}}. Wykorzystuje ona systemowy mechanizm \mbox{\code{epoll}}, w którym wątek wywołujący funkcję \mbox{\code{epoll_wait()}} zostaje zablokowany do momentu wystąpienia zdarzenia na jednym z obserwowanych deskryptorów. Na diagramie komponentów (rys.~\ref{comp_broker}) moduł ten został oznaczony jako "Demultiplekser". 
+	
+	Wewnętrzna struktura \mbox{\code{EventEntity}} reprezentuje parę powiązanych obiektów: kontekst węzła (\mbox{\code{node}}), na którym wystąpiło zdarzenie, oraz przypisany do niego obiekt obsługujący zdarzenia (\mbox{\code{handler}}). Z kolei metoda \mbox{\code{wait()}} zwraca strukturę \mbox{\code{ReadyEvent}}, zawierającą wskaźnik na obiekt \mbox{\code{EventEntity}} wraz z maską bitową flag (\mbox{\code{flags}}) określających rodzaj zaistniałego zdarzenia. Definicję interfejsu \mbox{\code{IPoll}} przedstawiono na listingu~\ref{ipoll}.
+	\begin{lstlisting}[caption={Interfejs \code{IPoll}},label=ipoll]
+class IPoll {
+	public:
+	struct EventEntity {
+		std::shared_ptr<IStateContext> node;
+		std::shared_ptr<EventHandler> handler;
+	};
+	
+	struct ReadyEvent {
+		std::shared_ptr<EventEntity> entity;
+		uint32_t flags;
+	};
+	
+	virtual std::vector<IPoll::ReadyEvent> wait() const = 0;
+	virtual void registerNode(std::shared_ptr<IStateContext> node,
+	std::shared_ptr<EventHandler> handler) = 0;
+	
+	virtual void deregisterNode(std::shared_ptr<IStateContext> node) = 0;
+	virtual void deregisterHandler(std::shared_ptr<EventHandler> handler) = 0;
+	
+	virtual ~IPoll() = default;
+};
+\end{lstlisting}
+	
+	
+	
+	Za obsługę zdarzeń odpowiada interfejs \code{EventHandler}, który posiada metody do obróbki wszystkich możliwych zdarzeń na gniazdach. Każda z metod przyjmuje jako argument węzeł, na którym pojawiło się zdarzenie. Interfejs przedstawiono na listingu \ref{handler}. 
+	
+	\begin{lstlisting}[caption={Interfejs \code{EventHandler}}, label=handler]
+class EventHandler {
+public:
+	virtual void handleRead(std::shared_ptr<IStateContext> node) = 0;
+	virtual void handleError(std::shared_ptr<IStateContext> node) = 0;
+	virtual void handleHup(std::shared_ptr<IStateContext> node) = 0;
+	virtual void handleWrite(std::shared_ptr<IStateContext> node) = 0;
+	virtual ~EventHandler() = default;
+};
+\end{lstlisting}
+	
+	Za przekazywanie wiadomości od producentów do konsumentów odpowiada klasa \mbox{\code{MessageRouter}}, implementująca interfejs \mbox{\code{EventHandler}}. Przechowuje ona odwzorowania powiązań między węzłami a tematami komunikacji w dwóch polach: \mbox{\code{topicsToConnections}} przyporządkowuje poszczególnym tematom zbiór powiązanych z nimi połączeń, co umożliwia sprawne rozsyłanie wiadomości do odpowiednich odbiorców. Z kolei pole \mbox{\code{nodeToTopics}} przechowuje zbiór tematów przypisanych do konkretnego węzła, ułatwiając szybką rejestrację oraz wyrejestrowanie\footnote{W tym przypadku rejestracja oznacza rejestracje na obsługę zdarzeń, a nie subskrypcję na temat.} subskrypcji. Fragment klasy \mbox{\code{MessageRouter}} przedstawiono na listingu~\ref{messrouter}.
+	
+	\begin{lstlisting}[caption={Fragment klasy \code{MessageRouter}},label=messrouter]
+class MessageRouter: public EventHandler {
+public:
+	struct DataHeader {
+		std::string topic;
+		uint16_t dataLen;
+	};
+private:
+	using NodeSet = std::vector<std::shared_ptr<IStateContext>>;
+	
+	std::weak_ptr<Reactor> reactor;
+	
+	std::unordered_map<std::string, NodeSet> topicsToConnections;
+	
+	std::unordered_map<std::shared_ptr<IStateContext>,
+				std::unordered_set<std::string>> nodeToTopics;
+	...
+\end{lstlisting}
+
+
+	Metoda \mbox{\code{MessageRouter::handleRead()}} jest wywoływana w momencie pojawienia się zdarzenia gotowości do odczytu na gnieździe sieciowym. W pierwszym kroku wywołuje ona metodę \mbox{\code{recv()}} przekazanego obiektu węzła w celu odebrania pakietu, a następnie analizuje jego nagłówek pod kątem typu wiadomości. W przypadku otrzymania pakietu danych (\mbox{\code{MSGTYPE_TOPICDATA}}) metoda parsuje nazwę docelowego tematu, odbudowuje nagłówek routera i rozsyła wiadomość do wszystkich powiązanych z tym tematem węzłów, dla których metoda \mbox{\code{isConsumer()}} zwraca wartość \mbox{\code{true}}. Jeśli temat wskazany w nagłówku jeszcze nie istnieje w mapie \mbox{\code{topicsToConnections}}, zostaje on automatycznie utworzony. W przypadku odebrania komunikatów sterujących \\(\mbox{\code{MSGTYPE_TOPICSUB}} lub \mbox{\code{MSGTYPE_TOPICUNSUB}}) metoda odpowiednio rejestruje lub wyrejestrowuje węzeł z podanego tematu. Implementację metody przedstawiono na listingu~\ref{messhanderead}.
+	\begin{lstlisting}[caption={Metoda \code{MessageRouter::handleRead()}},label=messhanderead]
+void MessageRouter::handleRead(std::shared_ptr<IStateContext> node) {
+	const char* methodName = "MessageRouter::handleRead(std::shared_ptr<IStateContext>)";
+	Packet packet; 
+	node->recv(packet, recvFlag);
+	
+	if(packet.header.empty())
+		logInfo << std::string{methodName} + ": got empty message";
+	
+	std::string_view currMsgTopic;
+	std::string topicToSubUnsub;
+	
+	uint8_t msgType = packet.header[0] & 0b11110000;
+	
+	if(msgType == MSGTYPE_TOPICDATA) {
+		DataHeader dh = this->parseMsg(packet);
+		
+		packet.header.clear();
+		
+		std::unordered_map<std::string, NodeSet>::iterator nodesOnTopic 
+			= topicsToConnections.find(dh.topic);
+		
+		if(nodesOnTopic == topicsToConnections.end()) {
+			NodeSet newSet;
+			newSet.push_back(node);
+			
+			auto result = topicsToConnections.emplace(dh.topic, std::move(newSet));
+			nodesOnTopic = result.first;
+		}
+		
+		currMsgTopic = nodesOnTopic->first;
+		
+		addRouterHeader(packet, currMsgTopic);
+		
+		const auto& nodes = nodesOnTopic->second;
+		
+		// send to all consumers
+		for(size_t i = 0; i < nodes.size(); ++i) {
+			if(nodes[i]->isConsumer()) 
+			nodes[i]->send(packet, sendFlag);
+		}
+		
+	} else if(msgType == MSGTYPE_TOPICSUB) {
+		uint8_t topicLen = packet.header[1];
+		topicToSubUnsub.assign(packet.header.begin() + 1, packet.header.begin() + 1 + topicLen);
+		registerNode(topicToSubUnsub, node);
+	} else if(msgType  == MSGTYPE_TOPICUNSUB) {
+		uint8_t topicLen = packet.header[1];
+		topicToSubUnsub.assign(packet.header.begin() + 1, packet.header.begin() + 1 + topicLen);
+		deregisterNode(topicToSubUnsub, node);
+	} else {
+		errorTrap(packet);
+	}
+}		
+\end{lstlisting}
+	
+	
+	
+	\subsection{Zewnętrzna aplikacja konsumenta} 
+	
+	
+	\subsection{Węzeł, produkujący dane}
+
+	
+	
 	
 	\newpage
 	\section{Pomiary i testy systemu}
