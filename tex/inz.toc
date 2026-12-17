@@ -23,8 +23,8 @@
 \contentsline {subsection}{\numberline {4.3}Warstwa sesji}{36}{}%
 \contentsline {subsection}{\numberline {4.4}Przedstawienie węzła w systemie}{40}{}%
 \contentsline {subsection}{\numberline {4.5}Warstwa dystrybucji danych}{41}{}%
-\contentsline {subsection}{\numberline {4.6}Zewnętrzna aplikacja konsumenta}{45}{}%
-\contentsline {subsection}{\numberline {4.7}Węzeł, produkujący dane}{45}{}%
-\contentsline {section}{\numberline {5}Pomiary i testy systemu}{46}{}%
-\contentsline {subsection}{\numberline {5.1}Testy jednostkowe}{46}{}%
-\contentsline {subsection}{\numberline {5.2}Test wydajnościowy}{46}{}%
+\contentsline {subsection}{\numberline {4.6}Aplikacja konsumenta}{45}{}%
+\contentsline {subsection}{\numberline {4.7}Węzeł, produkujący dane}{48}{}%
+\contentsline {section}{\numberline {5}Pomiary i testy systemu}{49}{}%
+\contentsline {subsection}{\numberline {5.1}Testy jednostkowe}{49}{}%
+\contentsline {subsection}{\numberline {5.2}Test wydajnościowy}{49}{}%

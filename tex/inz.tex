@@ -652,7 +652,7 @@
 		\end{tabular}
 	\end{table}
 	
-	\subsection{Aplikacja klienta} 
+	\subsection{Aplikacja klienta} \label{cons_proj}
 	
 	Aplikacja klienta subskrybuje się na każdy temat i zapisuje dane otrzymane od brokera w bazie danych. Blok ActiveQueue odpowiada za rozdzielenie zlecenia zapisu danych do bazy od jego faktycznego wykonania \cite{posa} \cite{conc}, dzięki czemu operacja ta nie blokuje głównego procesu aplikacji klienta. 
 
@@ -693,7 +693,7 @@ Oprogramowanie wbudowane mikrokontrolera realizuje cykliczną pętlę pomiarową
 \end{figure}
 	
 	\newpage
-	\section{Implementacja protokołu oraz brokera}
+	\section{Implementacja protokołu oraz brokera} \label{impl_prot_brok}
 	
 	W ramach implementacji wprowadzono ograniczoną funkcjonalność systemu:
 	\begin{itemize}
@@ -1220,10 +1220,101 @@ void MessageRouter::handleRead(std::shared_ptr<IStateContext> node) {
 }		
 \end{lstlisting}
 	
+	Bezpośrednim wywołaniem metod zajmuje się klasa \code{Invoker}, która w metodzie \code{Invoker::dispatch()} przyjmuje jako argument obiekt typu \code{ReadyEvent} (patrz listing \ref{ipoll}). Metoda \code{Invoker::dispatch()} zaprezentowana została na listingu \ref{dispatch}. 
+	
+	\begin{lstlisting}[caption={Metoda \code{Invoker::dispatch()}},label=dispatch]
+void Invoker::dispatch(std::vector<IPoll::ReadyEvent>& events) {
+	size_t vecSiz = events.size();
+	int eventFlags;
+	
+	for(size_t i = 0; i < vecSiz; ++i) {
+		
+		if(events[i].entity && events[i].entity->handler && events[i].entity->node) {
+			eventFlags = events[i].flags;
+			
+			if(eventFlags & EPOLLERR)
+			events[i].entity->handler->handleError(events[i].entity->node);
+			
+			if(eventFlags & (EPOLLHUP | EPOLLRDHUP))
+			events[i].entity->handler->handleHup(events[i].entity->node);
+			
+			if(eventFlags & EPOLLIN)
+			events[i].entity->handler->handleRead(events[i].entity->node);
+			
+			if(eventFlags & EPOLLOUT)
+			events[i].entity->handler->handleWrite(events[i].entity->node);
+			
+		} else continue;
+	}
+}
+\end{lstlisting}
 	
 	
-	\subsection{Zewnętrzna aplikacja konsumenta} 
+	Łączy funkcjonalność interfejsów \code{EventHandler} oraz \code{IPoll} klasa \code{Reactor}, która 
 	
+	
+	
+	
+	\subsection{Aplikacja konsumenta} 
+	
+	Aplikacja konsumenta (por. rozd. \ref{cons_proj}) dodaje wyniki pomiarów do bazy danych, wykorzystując wzorzec Aktywna kolejka~\cite{posa}, który pozwala rozdzielić wywołanie od wykonania metody. Motywacją stosowania jest ten fakt, że tematów, na które subskrybuje się aplikacja jest potencjalnie dużo (patrz początek rozd. \ref{impl_prot_brok}). Każde zapytanie o dodanie wyniku pomiaru blokuje proces, co uniemożliwia odebranie wyników pomiarów od brokera i dodanie ich do bazy danych. Dlatego aplikacja planuje wywołanie metody \code{ClientDatabaseAccessor::append()} za pomocą klasy \code{AppendRequest}, realizującej interfejs \code{MethodRequest}, w głównym wątku, a faktyczne wykonanie się odbywa wewnątrz wątku, utworzonego przez konstruktor klasy \mbox{\code{Scheduler}}. Diagram klas zaprezentowano na rysunku \ref{activequeue}.
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.7\linewidth]{impl/activequeue}
+		\caption{Diagram klas aplikacji klienta}
+		\label{activequeue}
+	\end{figure}
+	
+	Klasa \mbox{\code{ActiveQueue}} pełni rolę synchronizowanego kontenera żądań (obiektów typu \mbox{\code{MethodRequest}}), stanowiącego element wzorca projektowego Aktywny Obiekt~\cite{posa}. Jeśli wewnętrzna lista żądań jest pusta, wywołanie metody \mbox{\code{ActiveQueue::begin()}} blokuje bieżący wątek do momentu dodania nowego zadania za pomocą metody \mbox{\code{ActiveQueue::insert()}}. Konstruktor klasy \mbox{\code{Scheduler}} uruchamia dedykowany wątek roboczy, wewnątrz którego wykonywana jest metoda \mbox{\code{Scheduler::dispatch()}}. Pobiera ona kolejne żądania z kolejki, weryfikuje możliwość ich realizacji za pomocą predykatu \mbox{\code{canRun()}}, a następnie usuwa je z kontenera i uruchamia metodą \mbox{\code{run()}}. Implementację funkcji startowej wątku, konstruktora klasy \mbox{\code{Scheduler}} oraz metody \mbox{\code{dispatch()}} zamieszczono na listingu~\ref{sch}.
+	
+	\begin{lstlisting}[caption={Implementacja konstruktora klasy \code{Scheduler} oraz metody \code{dispatch()}},label=sch]
+void* thr_func(void* arg) {
+	if(arg == nullptr) {
+		return(nullptr);
+	}
+	
+	Scheduler* thisObj = static_cast<Scheduler*>(arg);
+	
+	if(thisObj) thisObj->dispatch();
+	
+	return(nullptr);
+}
+
+Scheduler::Scheduler(std::unique_ptr<ActiveQueue> que):
+activeQueue{std::move(que)} {
+	
+	thr = std::thread{func, this}; // new thread
+}
+
+void Scheduler::dispatch() {
+	// begin() blocks the thread if list is empty
+	for(auto request = activeQueue->begin(); request != activeQueue->end();) {
+		if(request->canRun()) {
+			activeQueue->remove(std::move(request));
+			request->run();
+		}
+	}
+}
+\end{lstlisting}
+	Klasa \mbox{\code{ClientDatabaseAccessor}} zapewnia komunikację z bazą danych szeregów czasowych InfluxDB za pośrednictwem biblioteki \mbox{\code{influxdb-cxx}}. Udostępnia ona dwa przeciążone konstruktory: pierwszy przyjmuje adres sieciowy (URL) serwera bazy danych, natomiast drugi pozwala na bezpośrednie wstrzyknięcie istniejącego obiektu połączenia. Zapis pojedynczego pomiaru realizowany jest przez metodę \mbox{\code{ClientDatabaseAccessor::append()}}, która przyjmuje stałą referencję do struktury \mbox{\code{Sample}}. Struktura ta agreguje nazwę tematu (\mbox{\code{topic}}), zmierzoną wartość liczbową (\mbox{\code{value}}) oraz znacznik czasu (\mbox{\code{timePoint}}), niezbędny do poprawnego chronologicznego odwzorowania danych na wykresach w systemie Grafana. Deklarację struktury \mbox{\code{Sample}} oraz klasy \mbox{\code{ClientDatabaseAccessor}} zamieszczono na listingu~\ref{sample}.
+	
+	\begin{lstlisting}[caption={Deklaracja struktury \code{Sample} oraz klasy \code{ClientDatabaseAccessor}},label=sample]
+struct Sample {
+	std::string topic{};
+	double value{};
+	std::chrono::system_clock::time_point timePoint{};
+};
+
+class ClientDatabaseAccessor {
+	std::unique_ptr<influxdb::InfluxDB> connection;
+public:
+	ClientDatabaseAccessor(std::unique_ptr<influxdb::InfluxDB> conn);
+	ClientDatabaseAccessor(std::string const& url);
+	DBStatus append(Sample const& sample);
+};
+
+\end{lstlisting}
 	
 	\subsection{Węzeł, produkujący dane}
 

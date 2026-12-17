@@ -130,6 +130,7 @@
 \@writefile{lot}{\contentsline {table}{\numberline {3.4}{\ignorespaces Wyjaśnienie pól nagłówka, wprowadzanego przez podsystem dystrybucji danych\relax }}{24}{}\protected@file@percent }
 \newlabel{router_header_table}{{3.4}{24}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Aplikacja klienta}{24}{}\protected@file@percent }
+\newlabel{cons_proj}{{3.2}{24}}
 \@writefile{lof}{\setforeignlanguage {polish}}
 \@writefile{lot}{\setforeignlanguage {polish}}
 \@writefile{lof}{\contentsline {figure}{\numberline {3.11}{\ignorespaces Diagram komponentów aplikacji\relax }}{25}{}\protected@file@percent }
@@ -141,6 +142,7 @@
 \newlabel{pcb}{{3.12}{26}}
 \citation{gang}
 \@writefile{toc}{\contentsline {section}{\numberline {4}Implementacja protokołu oraz brokera}{27}{}\protected@file@percent }
+\newlabel{impl_prot_brok}{{4}{27}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Warstwa transportowa}{27}{}\protected@file@percent }
 \@writefile{lof}{\setforeignlanguage {polish}}
 \@writefile{lot}{\setforeignlanguage {polish}}
@@ -218,15 +220,27 @@
 \@writefile{lol}{\contentsline {lstlisting}{\numberline {4.12}{\ignorespaces Fragment klasy \small  {\texttt  {MessageRouter}}\normalsize  \xspace  }}{43}{}\protected@file@percent }
 \newlabel{messhanderead}{{4.13}{43}}
 \@writefile{lol}{\contentsline {lstlisting}{\numberline {4.13}{\ignorespaces Metoda \small  {\texttt  {MessageRouter::handleRead()}}\normalsize  \xspace  }}{43}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.6}Zewnętrzna aplikacja konsumenta}{45}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.7}Węzeł, produkujący dane}{45}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {5}Pomiary i testy systemu}{46}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Testy jednostkowe}{46}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Test wydajnościowy}{46}{}\protected@file@percent }
+\citation{posa}
+\newlabel{dispatch}{{4.14}{45}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {4.14}{\ignorespaces Metoda \small  {\texttt  {Invoker::dispatch()}}\normalsize  \xspace  }}{45}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.6}Aplikacja konsumenta}{45}{}\protected@file@percent }
+\citation{posa}
 \@writefile{lof}{\setforeignlanguage {polish}}
 \@writefile{lot}{\setforeignlanguage {polish}}
-\@writefile{lof}{\contentsline {figure}{\numberline {5.1}{\ignorespaces Zrzut ekranu z aplikacji użytkownika. Aplikacja zasubskrybowała się na dwa tematy ("Humidity" i "Temperature") i dwanaście godzin wyświetla wyniki pomiarów temperatury oraz wilgotności\relax }}{48}{}\protected@file@percent }
-\newlabel{grafana-scr}{{5.1}{48}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4.11}{\ignorespaces Diagram klas aplikacji klienta\relax }}{46}{}\protected@file@percent }
+\newlabel{activequeue}{{4.11}{46}}
+\newlabel{sch}{{4.15}{46}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {4.15}{\ignorespaces Implementacja konstruktora klasy \small  {\texttt  {Scheduler}}\normalsize  \xspace   oraz metody \small  {\texttt  {dispatch()}}\normalsize  \xspace  }}{46}{}\protected@file@percent }
+\newlabel{sample}{{4.16}{47}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {4.16}{\ignorespaces Deklaracja struktury \small  {\texttt  {Sample}}\normalsize  \xspace   oraz klasy \small  {\texttt  {ClientDatabaseAccessor}}\normalsize  \xspace  }}{47}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.7}Węzeł, produkujący dane}{48}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {5}Pomiary i testy systemu}{49}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Testy jednostkowe}{49}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Test wydajnościowy}{49}{}\protected@file@percent }
+\@writefile{lof}{\setforeignlanguage {polish}}
+\@writefile{lot}{\setforeignlanguage {polish}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5.1}{\ignorespaces Zrzut ekranu z aplikacji użytkownika. Aplikacja zasubskrybowała się na dwa tematy ("Humidity" i "Temperature") i dwanaście godzin wyświetla wyniki pomiarów temperatury oraz wilgotności\relax }}{51}{}\protected@file@percent }
+\newlabel{grafana-scr}{{5.1}{51}}
 \bibcite{protocolOverviewV2I}{1}
 \bibcite{mqttV2I}{2}
 \bibcite{vehIoT}{3}
@@ -239,4 +253,4 @@
 \bibcite{energyMenegmentForEVOwners}{10}
 \bibcite{chemIndustryIoT}{11}
 \bibcite{IoTinV2I}{12}
-\gdef \@abspage@last{50}
+\gdef \@abspage@last{53}
