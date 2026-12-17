@@ -76,6 +76,7 @@
 		\textbf{ADC} & \textit{Analog-ot-Digital Converter} -- przetwornik analogowo-cyfrowy \\ 
 		\textbf{API} & \textit{Application Programming Interface} -- interfejs programowania aplikacji \\[4pt]
 		\textbf{DTLS} & \textit{Datagram Transport Layer Security} -- protokół kryptograficzny zapewniający poufność i integralność komunikacji datagramowej (UDP) \\[4pt]
+		\textbf{DDS} & \textit{Distributed Data Service} -- przemysłowy protokół dla sieci rozproszonych \\ 
 		\textbf{EV} & \textit{Electric Vehicle} -- pojazd elektryczny \\[4pt]
 		\textbf{I\textsuperscript{2}C} & \textit{Inter-Integrated Circuit} -- szeregowa magistrala komunikacji międzyukładowej \\[4pt]
 		\textbf{IoT} & \textit{Internet of Things} -- Internet Rzeczy \\[4pt]
@@ -168,7 +169,7 @@
 	Zwiększanie poziomu niezawodności, realizowane przez mechanizmy potwierdzania odbioru, retransmisji oraz kontroli błędów, wiąże się zazwyczaj ze wzrostem opóźnień czasowych wynikającym z przetwarzania dodatkowych wiadomości. Wymagania dotyczącyme niezawodności i bezpieczeństwa skutkują również wzrostem złożoności wdrożenia (przykładem są rozbudowane protokoły przemysłowe, takie jak zunifikowana architektura OPC (ang. \textit{OPC unified architecture}, OPC UA), przemysłowa sieć obiektowa PROFINET (ang. \textit{\textbf{pro}cess \textbf{fi}eld \textbf{net}work}), czy usług dystrybucji danych (ang. \textit{data disribution service,} DDS). Przyjęta architektura komunikacji (np. model klient–serwer lub publikacja/subskrypcja) wyznacza docelowy obszar zastosowania danego protokołu.
 	
 
-	Protokół MQTT (ang. \textit{message~queuing~telemetry~transport}) jest protokołem zorientowanym na połączenie, wykorzystującym protokół kontroli transmisji (ang. \textit{transmission control protocol}, TCP) w warstwie transportowej~\cite{protocolOverviewV2I}. Protokół przewiduje trzy poziomy jakości usług  (ang. \textit{quality of service}, QoS). Drugi i trzeci poziom QoS wykorzystują mechanizm potwierdzenia odbioru wiadomości, co sprawia, że nadawca wiadomości ma pewność, że transmisja przebiegła poprawnie.
+	Protokół MQTT (ang. \textit{message~queuing~telemetry~transport}) jest protokołem zorientowanym na połączenie, wykorzystującym protokół kontroli transmisji (ang. \textit{transmission control protocol}, TCP) w warstwie transportowej~\cite{protocolOverviewV2I}. Protokół przewiduje trzy poziomy jakości usług  (ang. \textit{quality of service}, QoS) (patrz rozd. \ref{connmonitor}). Drugi i trzeci poziom QoS wykorzystują mechanizm potwierdzenia odbioru wiadomości, co sprawia, że nadawca wiadomości ma pewność, że transmisja przebiegła poprawnie.
 	
 	
 
@@ -334,6 +335,7 @@
 			
 			
 			\stepnfr & Logowanie &  Dostępne są trzy poziomy logowania: \code{INFO}, \code{WARNING}, \code{ERROR} . \\ \hline 
+			\stepfr & System operacyjny & Broker powinien pracować na systemie opepacyjnym GNU/Linux \\ \hline 
 		\end{tabular}
 	\end{table}
 	
@@ -421,14 +423,32 @@
 		\begin{tabular}{|l|c|p{9cm}|}
 			\hline 
 			\textbf{№} & \textbf{Nazwa wymagania} & \textbf{Opis wymagania} \\ \hline \hline 
-\stepnfr & Obsługa stosu TCP/IP & Węzeł zapewnia komunikację sieciową w oparciu o standardowy stos protokołów TCP/IP \\ \hline
-\stepnfr & Obsługa stosu lwIP & Węzeł wspiera lekki stos sieciowy (ang. \textit{Lightweight IP}, lwIP) \\ \hline
-\stepnfr & Szyfrowanie transmisji & Węzeł obsługuje bezpieczną komunikację z brokerem z wykorzystaniem protokołu kryptograficznego TLS \\ \hline
-\stepnfr & Limit czujników analogowych & Architektura węzła umożliwia jednoczesną obsługę maksymalnie 2 czujników analogowych \\ \hline
-\stepnfr & Limit czujników cyfrowych & Architektura węzła umożliwia jednoczesną obsługę maksymalnie 255 czujników cyfrowych \\ \hline
+			\stepnfr & Obsługa stosu TCP/IP & Węzeł zapewnia komunikację sieciową w oparciu o standardowy stos protokołów TCP/IP \\ \hline
+			\stepnfr & Obsługa stosu lwIP & Węzeł wspiera lekki stos sieciowy (ang. \textit{Lightweight IP}, lwIP) \\ \hline
+			\stepnfr & Szyfrowanie transmisji & Węzeł obsługuje bezpieczną komunikację z brokerem z wykorzystaniem protokołu kryptograficznego TLS \\ \hline
+			\stepnfr & Limit czujników analogowych & Architektura węzła umożliwia jednoczesną obsługę maksymalnie 2 czujników analogowych \\ \hline
+			\stepnfr & Limit czujników cyfrowych & Architektura węzła umożliwia jednoczesną obsługę maksymalnie 255 czujników cyfrowych \\ \hline
 		\end{tabular}
 	\end{table}
 	
+	
+	Na rysunku \ref{usecase-connect} przedstawiono przypadek podłączenia węzła do tematu z uwzględnieniem wymagań z tabeli \ref{fr_broker}. Aktorem inicjującym oraz aktorem czerpiącym korzyść na tym diagramie jest ten sam węzeł. Na rysunku \ref{usecase-process} zaprezentowano przypadek użycia przetworzenia jednej wiadomości przez brokera. Aktorem czerpiącym korzyść jest węzeł, który wcześniej zasubskrybował się na temat, natomiast aktorem inicjującym jest węzeł producent, który wysyła wynik pomiaru do brokera.
+	
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.8\linewidth]{intro/usecase-connect}
+		\caption{Przypadek użycia: próba węzła podłączyć się do tematu} 
+		\label{usecase-connect}
+	\end{figure}
+	
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.9\linewidth]{intro/usecase-process}
+		\caption{Przypadek użycia: przetwarzanie wiadomości} 
+		\label{usecase-process}
+	\end{figure}
 	
 	
 	\newpage
@@ -543,11 +563,12 @@
 	
 	\subsubsection{Warstwa sesji} \label{sessproj}
 	
-	Warstwa sesji odpowiada za uwierzytelnianie węzłów oraz zarządzanie stanem ich sesji. Podczas procedury uwierzytelniania węzeł przesyła do brokera nazwę żądanego tematu, swoje poświadczenia (login i hasło) oraz sekret określający poziom uprawnień dostępu do tego tematu. Format nagłówków wiadomości z zapytaniem na subskrypcję oraz potwierdzenia zaprezentowany został na rysunku \ref{handshake_header}. Broker weryfikuje otrzymane dane: w przypadku pozytywnej autoryzacji przypisuje węzeł do wskazanego tematu i nadaje mu prawo do publikacji lub subskrypcji danych; w przeciwnym razie odsyła komunikat o błędzie uwierzytelniania i zamyka połączenie.
+	Warstwa sesji odpowiada za uwierzytelnianie węzłów oraz zarządzanie stanem ich sesji. Podczas procedury uwierzytelniania (por. rys. \ref{usecase-connect}) węzeł przesyła do brokera nazwę żądanego tematu, swoje poświadczenia (login i hasło) oraz sekret określający poziom uprawnień dostępu do tego tematu. Format nagłówków wiadomości z zapytaniem na subskrypcję oraz potwierdzenia zaprezentowany został na rysunku \ref{handshake_header}. Broker weryfikuje otrzymane dane: w przypadku pozytywnej autoryzacji przypisuje węzeł do wskazanego tematu i nadaje mu prawo do publikacji lub subskrypcji danych; w przeciwnym razie odsyła komunikat o błędzie uwierzytelniania i zamyka połączenie.
 	
 	Przy ponownym nawiązywaniu połączenia węzeł przesyła zamiast pełnych danych dostępowych unikalny identyfikator sesji przydzielony przez broker bezpośrednio po pierwszym zalogowaniu. Jeżeli wznowienie połączenia nastąpi przed upływem czasu życia sesji, broker przywraca kontekst połączenia na podstawie danych zapisanych w pamięci podręcznej, pomijając ponowne odpytywanie bazy danych. Diagram sekwencji (rys. \ref{reconnect}) przedstawia procedurę wznowienia sesji. 
 	
-	W ramach regularnej wymiany pakietami węzeł do nagłówka dodaje identyfikator sesji, który broker weryfikuje przy każdym odebraniu wiadomości, oraz stempel czasowy, który służy od oceny opóźnienia transmisji pakietu przez połączenie sieciowe. Format nagłówka, wprowadzanego przez sesję przedstawiono na rysunku \ref{session_header}. Wyjaśnienie pól tego nagłówka umieszczone zostało w tabeli \ref{session_header_table}.
+	W ramach regularnej wymiany pakietami (przypadek użycia przedstawiono na rys. \ref{usecase-process}) węzeł do nagłówka dodaje identyfikator sesji, który broker weryfikuje przy każdym odebraniu wiadomości, oraz stempel czasowy, który służy od oceny opóźnienia transmisji pakietu przez połączenie sieciowe. Format nagłówka, wprowadzanego przez sesję przedstawiono na rysunku \ref{session_header}. Wyjaśnienie pól tego nagłówka umieszczone zostało w tabeli \ref{session_header_table}.
+	
 	
 	
 	\begin{figure}[H]
@@ -668,7 +689,7 @@
 	
 	
 	
-	\subsection{Płytka obwodu drukowanego}
+	\subsection{Płytka obwodu drukowanego} \label{pcbproj}
 	
 Projektowana płytka drukowana (PCB) pełni w systemie telemetrycznym funkcję fizycznego węzła pomiarowego, występującego w architekturze publikacja--subskrypcja w roli producenta danych. Jej projekt schematyczny oraz rozmieszczenie komponentów przedstawiono na rysunku~\ref{pcb}. Jednostkę centralną modułu stanowi mikrokontroler \mbox{\code{ESP32-S3}}, odpowiadający za akwizycję danych z sensorów, ich wstępne przetwarzanie oraz komunikację bezprzewodową z brokerem.
 
@@ -1229,7 +1250,8 @@ void Invoker::dispatch(std::vector<IPoll::ReadyEvent>& events) {
 	
 	for(size_t i = 0; i < vecSiz; ++i) {
 		
-		if(events[i].entity && events[i].entity->handler && events[i].entity->node) {
+		if(events[i].entity && events[i].entity->handler 
+					&& events[i].entity->node) {
 			eventFlags = events[i].flags;
 			
 			if(eventFlags & EPOLLERR)
@@ -1273,11 +1295,8 @@ void* thr_func(void* arg) {
 	if(arg == nullptr) {
 		return(nullptr);
 	}
-	
 	Scheduler* thisObj = static_cast<Scheduler*>(arg);
-	
 	if(thisObj) thisObj->dispatch();
-	
 	return(nullptr);
 }
 
@@ -1315,9 +1334,42 @@ public:
 };
 
 \end{lstlisting}
+	W celu wizualizacji pomiarów w systemie Grafana niezbędne jest skonfigurowanie źródła danych (ang. \textit{data source}), z którego będą pobierane informacje do wyświetlenia. W opisywanej aplikacji klienckiej rolę źródła danych pełni baza szeregów czasowych InfluxDB. Na rysunku~\ref{grafana} przedstawiono konfigurację pulpitu (ang. \textit{dashboard}) w systemie Grafana, natomiast przykładowy widok działającej aplikacji użytkownika zaprezentowano na rysunku~\ref{grafana-scr}.
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=1\linewidth]{impl/grafana-config}
+		\caption{Środowisko do konfiguracji pulpitu w Grafana}
+		\label{grafana}
+	\end{figure}
+	
 	
 	\subsection{Węzeł, produkujący dane}
 
+
+	Role producenta w systemie telemetrycznym pełni PCB z czujnikami (por. rozd. \ref{pcbproj}). 
+	Podczas inicjalizacji czujników moduł ESP32-S3 przy zapytaniu do czujników pod ich adresemi na magistrali $\text{I}^2\text{C}$ nie dostawał odpowiedzi. Próbowano obniżyć częstotliwość komunikacji z 400 kHz do 40 kHz, co nie poprawiło sytuacji. Hipotetycznie sygnały na ścieżkach \code{SDA} oraz \code{SCL} wzajemnie się zakłucają, co prowadzi do zmiany wartości bitów przesyłanych na magistralę. Do testu na rysunku \ref{grafana-scr} użyto układu z rysunku \ref{poorsys}. 
+	
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.8\linewidth]{impl/pcb}
+		\caption{Płytka obwodu drukowanego z modułem komunikacyjnym i czujnikami} 
+		\label{pcb_real}
+	\end{figure}
+	
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.8\linewidth]{impl/poorsys}
+		\caption{Układ, wykorzystany do testu} 
+		\label{poorsys}
+	\end{figure}
+	
+	
+	
+	
+	% TODO: logi z esp-idf, oscyloskop 
 	
 	
 	
@@ -1413,5 +1465,8 @@ public:
 		Journal of Artificial Intelligence \& Cloud Computing, 2022
 	\end{thebibliography}
 	
+	
+	\newpage
+	\section{Aneks}
 	
 \end{document}

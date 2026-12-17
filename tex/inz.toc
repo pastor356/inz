@@ -8,23 +8,24 @@
 \contentsline {subsubsection}{\numberline {2.3.2}Broker i protokół komunikacyjny}{10}{}%
 \contentsline {subsubsection}{\numberline {2.3.3}Odbiorca danych -- zewnętrzna aplikacja}{11}{}%
 \contentsline {subsection}{\numberline {2.4}Wymagania projektowe wobec systemu telemetrycznego V2H}{11}{}%
-\contentsline {section}{\numberline {3}Projekt systemu}{17}{}%
-\contentsline {subsection}{\numberline {3.1}Broker}{17}{}%
-\contentsline {subsubsection}{\numberline {3.1.1}Warstwa transportowa}{18}{}%
-\contentsline {subsubsection}{\numberline {3.1.2}Nadzorowanie połączenia}{18}{}%
-\contentsline {subsubsection}{\numberline {3.1.3}Warstwa sesji}{21}{}%
-\contentsline {subsubsection}{\numberline {3.1.4}Przedstawienie węzła w systemie}{23}{}%
-\contentsline {subsubsection}{\numberline {3.1.5}Warstwa dystrybucji danych}{24}{}%
-\contentsline {subsection}{\numberline {3.2}Aplikacja klienta}{24}{}%
-\contentsline {subsection}{\numberline {3.3}Płytka obwodu drukowanego}{25}{}%
-\contentsline {section}{\numberline {4}Implementacja protokołu oraz brokera}{27}{}%
-\contentsline {subsection}{\numberline {4.1}Warstwa transportowa}{27}{}%
-\contentsline {subsection}{\numberline {4.2}Warstwa nadzorowania połączenia}{32}{}%
-\contentsline {subsection}{\numberline {4.3}Warstwa sesji}{36}{}%
-\contentsline {subsection}{\numberline {4.4}Przedstawienie węzła w systemie}{40}{}%
-\contentsline {subsection}{\numberline {4.5}Warstwa dystrybucji danych}{41}{}%
-\contentsline {subsection}{\numberline {4.6}Aplikacja konsumenta}{45}{}%
-\contentsline {subsection}{\numberline {4.7}Węzeł, produkujący dane}{48}{}%
-\contentsline {section}{\numberline {5}Pomiary i testy systemu}{49}{}%
-\contentsline {subsection}{\numberline {5.1}Testy jednostkowe}{49}{}%
-\contentsline {subsection}{\numberline {5.2}Test wydajnościowy}{49}{}%
+\contentsline {section}{\numberline {3}Projekt systemu}{18}{}%
+\contentsline {subsection}{\numberline {3.1}Broker}{18}{}%
+\contentsline {subsubsection}{\numberline {3.1.1}Warstwa transportowa}{19}{}%
+\contentsline {subsubsection}{\numberline {3.1.2}Nadzorowanie połączenia}{19}{}%
+\contentsline {subsubsection}{\numberline {3.1.3}Warstwa sesji}{22}{}%
+\contentsline {subsubsection}{\numberline {3.1.4}Przedstawienie węzła w systemie}{24}{}%
+\contentsline {subsubsection}{\numberline {3.1.5}Warstwa dystrybucji danych}{25}{}%
+\contentsline {subsection}{\numberline {3.2}Aplikacja klienta}{25}{}%
+\contentsline {subsection}{\numberline {3.3}Płytka obwodu drukowanego}{26}{}%
+\contentsline {section}{\numberline {4}Implementacja protokołu oraz brokera}{28}{}%
+\contentsline {subsection}{\numberline {4.1}Warstwa transportowa}{28}{}%
+\contentsline {subsection}{\numberline {4.2}Warstwa nadzorowania połączenia}{33}{}%
+\contentsline {subsection}{\numberline {4.3}Warstwa sesji}{37}{}%
+\contentsline {subsection}{\numberline {4.4}Przedstawienie węzła w systemie}{41}{}%
+\contentsline {subsection}{\numberline {4.5}Warstwa dystrybucji danych}{42}{}%
+\contentsline {subsection}{\numberline {4.6}Aplikacja konsumenta}{46}{}%
+\contentsline {subsection}{\numberline {4.7}Węzeł, produkujący dane}{49}{}%
+\contentsline {section}{\numberline {5}Pomiary i testy systemu}{51}{}%
+\contentsline {subsection}{\numberline {5.1}Testy jednostkowe}{51}{}%
+\contentsline {subsection}{\numberline {5.2}Test wydajnościowy}{51}{}%
+\contentsline {section}{\numberline {6}Aneks}{55}{}%
