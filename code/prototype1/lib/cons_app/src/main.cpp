@@ -1,5 +1,5 @@
 #include "AppendRequest.hpp"
-#include "DatabaseAccessor.hpp"
+#include "ClientDatabaseAccessor.hpp"
 #include "Scheduler.hpp"
 #include "Qos1.hpp"
 #include "IConnection.hpp"
@@ -33,7 +33,7 @@ int main(int argc, char* argv[]) {
 	sigaction(SIGINT, &act, NULL);
 
 	
-	auto db = std::make_shared<DatabaseAccessor>(
+	auto db = std::make_shared<ClientDatabaseAccessor>(
 				 std::string{"http://localhost:8086?db=consAppDB"});
 
 	Resolver resolver;

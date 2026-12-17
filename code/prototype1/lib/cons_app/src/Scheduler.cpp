@@ -1,5 +1,6 @@
 #include "Scheduler.hpp"
 
+void* (*Scheduler::func)(void* arg) = thr_func;
 void* thr_func(void* arg) {
 	if(arg == nullptr) {
 		return(nullptr);
@@ -7,25 +8,16 @@ void* thr_func(void* arg) {
 
 	Scheduler* thisObj = static_cast<Scheduler*>(arg);
 
-	thisObj->dispatch();
+	if(thisObj) thisObj->dispatch();
 
 	return(nullptr);
 }
-
-
-void* (*Scheduler::func)(void* arg) = thr_func;
-
 
 Scheduler::Scheduler(std::unique_ptr<ActiveQueue> que): 
 	activeQueue{std::move(que)} {
 
 	thr = std::thread{func, this};
 }
-
-void Scheduler::insert(std::shared_ptr<MethodRequest> request) {
-	activeQueue->insert(std::move(request));
-}
-
 
 void Scheduler::dispatch() {
 
@@ -35,8 +27,13 @@ void Scheduler::dispatch() {
 			request->run();
 		}
 	}
-
 }
+
+void Scheduler::insert(std::shared_ptr<MethodRequest> request) {
+	activeQueue->insert(std::move(request));
+}
+
+
 
 Scheduler::~Scheduler() {
 	thr.join();

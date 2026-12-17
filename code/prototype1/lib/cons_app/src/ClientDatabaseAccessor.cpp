@@ -1,11 +1,11 @@
-#include "DatabaseAccessor.hpp"
+#include "ClientDatabaseAccessor.hpp"
 #include "ConsoleLogger.hpp"
 
-DatabaseAccessor::DatabaseAccessor(std::unique_ptr<influxdb::InfluxDB> conn):
+ClientDatabaseAccessor::ClientDatabaseAccessor(std::unique_ptr<influxdb::InfluxDB> conn):
 	connection{std::move(conn)} {}
 
 
-DatabaseAccessor::DatabaseAccessor(std::string const& url) {
+ClientDatabaseAccessor::ClientDatabaseAccessor(std::string const& url) {
 	using namespace influxdb;
 	connection = InfluxDBFactory::Get(url);
 	connection->createDatabaseIfNotExists();
@@ -20,7 +20,7 @@ DatabaseAccessor::DatabaseAccessor(std::string const& url) {
 }
 
 
-DBStatus DatabaseAccessor::append(Sample const& sample) {
+DBStatus ClientDatabaseAccessor::append(Sample const& sample) {
     if (!connection) {
         return DBStatus::ERROR;
     }

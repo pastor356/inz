@@ -1,6 +1,6 @@
 #include "AppendRequest.hpp"
 
-AppendRequest::AppendRequest(std::shared_ptr<DatabaseAccessor> db, Sample sample, 
+AppendRequest::AppendRequest(std::shared_ptr<ClientDatabaseAccessor> db, Sample sample, 
 		std::promise<DBStatus> prom): 
 	dbAcc{db}, sampleToAppend{sample}, fut{std::move(prom)} {}
 

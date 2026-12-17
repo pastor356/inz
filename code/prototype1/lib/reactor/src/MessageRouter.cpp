@@ -28,7 +28,6 @@ void MessageRouter::handleRead(std::shared_ptr<IStateContext> node) {
 
 		packet.header.clear();
 
-		// map query
 		std::unordered_map<std::string, NodeSet>::iterator nodesOnTopic 
 				= topicsToConnections.find(dh.topic);
 

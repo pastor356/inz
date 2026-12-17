@@ -13,7 +13,7 @@ set(HEADERS
 	MethodRequest.hpp
 	ActiveQueue.hpp
 	Scheduler.hpp
-	DatabaseAccessor.hpp
+	ClientDatabaseAccessor.hpp
 	AppendRequest.hpp
 )
 
@@ -21,7 +21,7 @@ set(SOURCES
 	ActiveQueue.cpp
 	Scheduler.cpp
 	AppendRequest.cpp
-	DatabaseAccessor.cpp
+	ClientDatabaseAccessor.cpp
 )
 
 list(TRANSFORM HEADERS PREPEND ${INCLUDEDIR})

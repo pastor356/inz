@@ -15,10 +15,10 @@ struct Sample {
 	std::chrono::system_clock::time_point timePoint{};
 };
 
-class DatabaseAccessor {
+class ClientDatabaseAccessor {
 	std::unique_ptr<influxdb::InfluxDB> connection;
 public:
-	DatabaseAccessor(std::unique_ptr<influxdb::InfluxDB> conn);
-		DatabaseAccessor(std::string const& url);
+	ClientDatabaseAccessor(std::unique_ptr<influxdb::InfluxDB> conn);
+	ClientDatabaseAccessor(std::string const& url);
 	DBStatus append(Sample const& sample);
 };
