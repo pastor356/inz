@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999995 (TeX Live 2023) (preloaded format=xelatex 2026.12.19)  19 DEC 2026 22:16
+This is XeTeX, Version 3.141592653-2.6-0.999995 (TeX Live 2023) (preloaded format=xelatex 2026.12.19)  19 DEC 2026 23:16
 entering extended mode
  \write18 enabled.
  %&-line parsing enabled.
@@ -1283,12 +1283,12 @@ File: mt-cmr.cfg 2013/05/19 v2.2 microtype config. file: Computer Modern Roman
 LaTeX Info: Redefining \rmfamily on input line 1.
 LaTeX Info: Redefining \sffamily on input line 1.
 LaTeX Info: Redefining \ttfamily on input line 1.
-)
+
+[1])
 \tf@toc=\write6
 \openout6 = `inz.toc'.
 
-
-[1] [2]
+ [2]
 Underfull \hbox (badness 10000) in paragraph at lines 85--85
 []|\TU/lmr/m/it/12 Inter-- Integrated Circuit \TU/lmr/m/n/12 – szeregowa magist
 rala komunikacji
@@ -1478,8 +1478,8 @@ File: ./img//grafana-scr.png Graphic file (type bmp)
 File: ./img//impl/grafana-seput.png Graphic file (type bmp)
 <./img//impl/grafana-seput.png>
  [59] [60]
-Overfull \hbox (4.23592pt too wide) in paragraph at lines 1489--1490
-[]\TU/lmr/m/n/12 Niezbyt trafną decyzją architektoniczną okazało się przeniesie
+Overfull \hbox (1.95592pt too wide) in paragraph at lines 1490--1491
+[]\TU/lmr/m/n/12 niezbyt trafną decyzją architektoniczną okazało się przeniesie
 nie odpowiedzialności za okre-
  []
 

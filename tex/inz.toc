@@ -31,3 +31,5 @@
 \contentsline {subsection}{\numberline {5.1}Testy jednostkowe oraz integracyjne}{57}{}%
 \contentsline {subsection}{\numberline {5.2}Test wydajnościowy}{58}{}%
 \contentsline {subsection}{\numberline {5.3}Uruchomienie platformy telemetrycznej}{59}{}%
+\contentsline {section}{Podsumowanie}{61}{}%
+\contentsline {section}{Literatura}{63}{}%
