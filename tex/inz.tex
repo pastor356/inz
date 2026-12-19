@@ -1481,8 +1481,9 @@ load_test.py: error: the following arguments are required: count
 	\newpage
 	\section*{Podsumowanie}
 	
-	W ramach pracy inżynierskiej udało się zaprojektować protokół komunikacyjny w architekturze publikacja-subskrypcja oraz zweryfikować jego użyteczność za pomocą testów oraz uruchomienia platformy telemetrycznej. 
-	
+	W ramach niniejszej pracy inżynierskiej zaprojektowano autorski protokół komunikacyjny oparty na architekturze publikacja--subskrypcja, w którym dostęp do poszczególnych tematów jest zabezpieczony hasłem (sekretem). Na bazie specyfikacji zaimplementowano wielowątkowy prototyp brokera w języku C++ działający w środowisku GNU/Linux na komputerze Raspberry Pi 4B, wspierany bazą danych SQLite do zarządzania danymi dostępowymi węzłów.
+
+	Użyteczność oraz spełnienie postawionych wymagań funkcjonalnych i niefunkcjonalnych zweryfikowano za pomocą testów jednostkowych, integracyjnych oraz wydajnościowych. Ostatecznym potwierdzeniem działania systemu było uruchomienie kompletnej platformy telemetrycznej, producenta danych z mikrokontrolerem ESP32-S3 i czujnikami w roli producenta danych oraz aplikację użytkownika z bazą InfluxDB w roli konsumenta.
 	
 	\begin{itemize}
 	\item Niezbyt trafną decyzją architektoniczną okazało się przeniesienie odpowiedzialności za określanie roli węzła na klasę \code{MonitoredNode} (reprezentującą gotowe do pracy połączenie sieciowe). Takie rozwiązanie prowadzi do sytuacji, w której pojedyncze połączenie sieciowe może pełnić rolę \textit{wyłącznie} konsumenta albo \textit{wyłącznie} producenta w obrębie wielu tematów jednocześnie. Informację o roli węzła powinna przechowywać klasa \code{MessageRouter} -- wówczas jeden obiekt \code{MonitoredNode} mógłby być konsumentem w jednym temacie i producentem w innym.
