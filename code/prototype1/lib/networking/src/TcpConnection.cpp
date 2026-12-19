@@ -1,7 +1,10 @@
 #include "TcpConnection.hpp"
 
 TcpConnection::TcpConnection(int sockFd, struct sockaddr_storage addr): 
-	connectionFd{sockFd}, addr{addr} {}
+	connectionFd{sockFd}, addr{addr} {
+	
+	logInfo << "TcpConnection::TcpConnection() with fd=" + std::to_string(connectionFd);
+}
 
 
 IConnection::Status TcpConnection::recv(std::string& msg, int flag) const {
@@ -18,7 +21,6 @@ IConnection::Status TcpConnection::recv(std::string& msg, int flag) const {
 	} else if(nrecv == 0) {
 		return(IConnection::Status::HUP);
 	}
-
 
 	msg = std::string{buffer, buffer + nrecv};
 
@@ -85,6 +87,9 @@ TcpConnection::~TcpConnection() {
 	shutdown(connectionFd, SHUT_RDWR);
 	close(connectionFd);
 	std::string log{"connection "};
+
+	logInfo << "TcpConnection::~TcpConnection() called for node with fd=" 
+		+ std::to_string(connectionFd);
 
 	log += this->sock_ntop() + " closed";
 }

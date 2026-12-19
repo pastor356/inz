@@ -45,7 +45,7 @@ TEST_F(ReactorUTest, NodeInitializerTest) {
 		.WillOnce(Return(3));
 
 	EXPECT_CALL(*(monitoredNode.get()), getTopic())
-		.WillOnce(Return(std::string{"dupa"}));
+		.WillOnce(Return(std::string{"topic1"}));
 
 	EXPECT_CALL(*(monitoredNode.get()), isInitialized()).Times(2)
 		.WillOnce(Return(false))

@@ -22,13 +22,14 @@
 #include <unistd.h>
 
 volatile sig_atomic_t quitflag = 0;
+
 void sigint(int signo) {
 	(void) signo;
 	quitflag = 1;
 }
 
 int main(int argc, char* argv[]) {
-	enableLogger();
+	//enableLogger();
 	sigset_t mask;
 	struct sigaction act;
 
@@ -40,13 +41,15 @@ int main(int argc, char* argv[]) {
 	sigaction(SIGINT, &act, NULL);
 
 	if(argc < 4) {
-		std::cout << "client usage: ./client topic login password" << std::endl;
+		std::cout << "client usage: ./prod_loadtest port topic login password" << std::endl;
 		exit(1);
 	}
 
+	std::string port{argv[1]};
+
 	Resolver resolver;
 	std::unique_ptr<ISocket> socket = std::make_unique<TcpSocket>(
-			resolver.resolve("127.0.0.1", "4243", 
+			resolver.resolve("127.0.0.1", port, 
 				SocketParams{AF_INET, SOCK_STREAM, SockRole::CLI, true}));
 
 
@@ -66,10 +69,10 @@ int main(int argc, char* argv[]) {
 		false,
 		false,
 		RIGHTS_USR,
-		argv[1], // topic
-		argv[2], // login
-		argv[3], // password
-		"dupa");
+		argv[2], // topic
+		argv[3], // login
+		argv[4], // password
+		"secret");
 	
 	conn->send(packet); // Handshake
 	Packet incoming;
@@ -85,49 +88,34 @@ int main(int argc, char* argv[]) {
 	incoming.payload.clear();
 
 	Packet data;
-	data = Serializer::serializeData(argv[1]);
+	data = Serializer::serializeData(argv[2]);
 
-	double valToSend;
-	double phase = 0;
+	double valToSend = 0;
 
 	data.payload.resize(valToSend);
 
-	int pres = 10;
+	for(size_t i = 0; i < 50 && (quitflag != 1); ++i) {
+		sleep(3);
 
-	auto calcSin = [pres](double x) -> double {
-        double sum = 0;
-        double curr = x;
-        for (int i = 0; i < pres; i++){
-            sum += curr;
-            curr = curr*(-x*x)/((2*i + 3) * (2*i + 2));
-        }
+		auto timepoint = std::chrono::system_clock::now();
+		auto dur = timepoint.time_since_epoch();
+		auto micros = 
+			std::chrono::duration_cast<std::chrono::microseconds>(dur).count();
 
-		return(sum);
-	};
-
-
-	for(size_t i = 0; i < 50; ++i) {
-		//usleep(5 * 100 * 1000);
-		sleep(1);
-
-		phase += 0.1;
-		valToSend = calcSin(phase);
-		std::cout << valToSend << std::endl;
-
-		data = Serializer::serializeData(argv[1]);
-		data.payload.resize(sizeof(valToSend));
-		std::memcpy(data.payload.data(), &valToSend, sizeof(valToSend));
+		data = Serializer::serializeData(argv[2]);
+		data.payload.resize(sizeof(micros));
+		std::memcpy(data.payload.data(), &micros, sizeof(micros));
 
 		sess->send(data);
 		sess->recv(incoming, MSG_DONTWAIT);
+
 		if(quitflag) break;
 
 		data.header.clear();
 		data.payload.clear();
 	}
 
+	std::cout << RED << "PROD CLIENT QUITS" << RESET << std::endl;
+
 	return(0);
 }
-
-
-

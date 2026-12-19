@@ -80,12 +80,15 @@ IConnection::Status TimerQueue::recv(Packet& packet, int flag) {
 	std::vector<TimerQueue::callback> cbs;
 	auto now = TimerQueue::clock::now();
 
-	auto it = timePointToCb.begin();
-	while(!timePointToCb.empty() &&  timePointToCb.begin()->first <= now) {
-		it = timePointToCb.begin();
 
-		idToTime.erase(it->second.first);
-		cbs.push_back(std::move(it->second.second));
+	while(!timePointToCb.empty() &&  timePointToCb.begin()->first <= now) {
+		auto it = timePointToCb.begin();
+
+		auto tid = it->second.first;
+		auto cb = std::move(it->second.second);
+
+		idToTime.erase(tid);
+		cbs.push_back(std::move(cb));
 		timePointToCb.erase(it);
 	}
 

@@ -85,7 +85,7 @@ int main(int argc, char* argv[]) {
 
 		sess->recv(incoming);
 
-		if(incoming.header.empty()) break;
+		if(incoming.header.empty()) continue;
 
 		topicLen = incoming.header[0];
 

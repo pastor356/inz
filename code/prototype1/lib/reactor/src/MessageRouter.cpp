@@ -9,12 +9,19 @@ MessageRouter::MessageRouter(std::shared_ptr<Reactor> poll,
 void MessageRouter::handleRead(std::shared_ptr<IStateContext> node) {
 	const char* methodName = "MessageRouter::handleRead(std::shared_ptr<IStateContext>)";
 	Packet packet; 
-	node->recv(packet, recvFlag);
+	auto status = node->recv(packet, recvFlag);
+
+	if(IConnection::Status::ERROR == status 
+				|| IConnection::Status::HUP == status) {
+		logError << std::string{methodName} + " got error on fd=" 
+			+ std::to_string(node->getDescriptor());
+	}
 
 	logInfo << std::string{methodName} + ": got pack: " + packet.payload;
 
 	if(packet.header.empty()) {
 		logInfo << std::string{methodName} + ": got empty message";
+
 		return;
 	}
 	
@@ -41,13 +48,15 @@ void MessageRouter::handleRead(std::shared_ptr<IStateContext> node) {
 
 		currMsgTopic = nodesOnTopic->first;
 
-		addRouterHeader(packet, currMsgTopic);
 
 		const auto& nodes = nodesOnTopic->second;
 
 		for(size_t i = 0; i < nodes.size(); ++i) {
-			if(nodes[i]->isConsumer()) 
+			if(nodes[i]->isConsumer()) {
+				packet.header.clear();
+				addRouterHeader(packet, currMsgTopic);
 				nodes[i]->send(packet, sendFlag);
+			}
 		}
 
 	} else if(msgType == MSGTYPE_TOPICSUB) {

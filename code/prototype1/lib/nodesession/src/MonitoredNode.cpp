@@ -61,6 +61,7 @@ void MonitoredNode::changeStateTerminated(std::shared_ptr<IStateContext> ctx,
 
 	oldConn = std::move(connection);
 	connection = std::make_shared<TerminatedState>(ctx, authUser);
+	oldConn.reset();
 }
 
 

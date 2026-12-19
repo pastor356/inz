@@ -66,7 +66,7 @@ int main(int argc, char* argv[]) {
 		argv[1], // topic
 		argv[2], // login
 		argv[3], // password
-		"dupa");
+		"secret");
 	
 	conn->send(packet); // Handshake
 	Packet incoming;

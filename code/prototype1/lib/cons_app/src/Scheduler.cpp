@@ -1,6 +1,5 @@
 #include "Scheduler.hpp"
 
-void* (*Scheduler::func)(void* arg) = thr_func;
 void* thr_func(void* arg) {
 	if(arg == nullptr) {
 		return(nullptr);
@@ -12,6 +11,8 @@ void* thr_func(void* arg) {
 
 	return(nullptr);
 }
+
+void* (*Scheduler::func)(void* arg) = thr_func;
 
 Scheduler::Scheduler(std::unique_ptr<ActiveQueue> que): 
 	activeQueue{std::move(que)} {

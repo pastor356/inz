@@ -21,14 +21,13 @@
 \contentsline {subsection}{\numberline {3.3}Płytka obwodu drukowanego}{27}{}%
 \contentsline {section}{\numberline {4}Implementacja protokołu oraz brokera}{29}{}%
 \contentsline {subsection}{\numberline {4.1}Warstwa transportowa}{29}{}%
-\contentsline {subsection}{\numberline {4.2}Warstwa nadzorowania połączenia}{35}{}%
-\contentsline {subsection}{\numberline {4.3}Warstwa sesji}{39}{}%
-\contentsline {subsection}{\numberline {4.4}Przedstawienie węzła w systemie}{44}{}%
-\contentsline {subsection}{\numberline {4.5}Warstwa dystrybucji danych}{45}{}%
-\contentsline {subsection}{\numberline {4.6}Aplikacja konsumenta}{51}{}%
-\contentsline {subsection}{\numberline {4.7}Węzeł produkujący dane}{54}{}%
-\contentsline {section}{\numberline {5}Pomiary i testy systemu}{56}{}%
-\contentsline {subsection}{\numberline {5.1}Testy jednostkowe oraz integracyjne}{56}{}%
-\contentsline {subsection}{\numberline {5.2}Test wydajnościowy}{57}{}%
-\contentsline {subsection}{\numberline {5.3}Uruchomienie platformy telemetrycznej}{58}{}%
-\contentsline {section}{Aneks}{62}{}%
+\contentsline {subsection}{\numberline {4.2}Warstwa nadzorowania połączenia}{36}{}%
+\contentsline {subsection}{\numberline {4.3}Warstwa sesji}{40}{}%
+\contentsline {subsection}{\numberline {4.4}Przedstawienie węzła w systemie}{45}{}%
+\contentsline {subsection}{\numberline {4.5}Warstwa dystrybucji danych}{46}{}%
+\contentsline {subsection}{\numberline {4.6}Aplikacja konsumenta}{52}{}%
+\contentsline {subsection}{\numberline {4.7}Węzeł produkujący dane}{55}{}%
+\contentsline {section}{\numberline {5}Pomiary i testy systemu}{57}{}%
+\contentsline {subsection}{\numberline {5.1}Testy jednostkowe oraz integracyjne}{57}{}%
+\contentsline {subsection}{\numberline {5.2}Test wydajnościowy}{58}{}%
+\contentsline {subsection}{\numberline {5.3}Uruchomienie platformy telemetrycznej}{59}{}%

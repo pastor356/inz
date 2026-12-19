@@ -19,7 +19,7 @@ using namespace ::testing;
  */
 TEST(QosMockTest, PendingMsgTest_OnSend) {
 	auto owner = std::make_unique<StrictMock<ConnectionMock>>();
-	std::string message = "dupa";
+	std::string message = "hello";
 
 	auto* connMock = owner.get();
 
@@ -87,7 +87,7 @@ TEST(QosMockTest, PendingMsgTest_Puback) {
 	TestableQos::PendingMessage pending_msg;
 	pending_msg.packetId = qos.currentId();
 	pending_msg.msgType = TestableQos::MsgType::DATA;
-	pending_msg.packet.payload = "dupa";
+	pending_msg.packet.payload = "hello";
 	pending_msg.state = TestableQos::QosState::WAIT_PUBACK;
 
 	qos.insertPending(qos.currentId(), pending_msg); 

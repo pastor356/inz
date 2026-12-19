@@ -21,6 +21,17 @@ void Demultiplexer::registerNode(std::shared_ptr<IStateContext> node,
 		std::shared_ptr<EventHandler> handler) {
 	const char* methodName = 
 		"Demultiplexer::registerNode(std::shared_ptr<IStateContext>, std::shared_ptr<EventHandler>)";
+
+	int fd = node->getDescriptor();
+
+	if (fdToEntity.find(fd) != fdToEntity.end()) {
+		logError << std::string{methodName} + 
+			" failed: stale fd already in fdToEntity: " + std::to_string(fd);
+		auto entity = std::make_shared<EventEntity>(
+				EventEntity{node, handler, node->getDescriptor()});
+		fdToEntity[fd] = entity;
+		return;
+	}
 	
 	struct epoll_event ev;
 	ev.data.fd = node->getDescriptor();
@@ -48,20 +59,21 @@ void Demultiplexer::registerNode(std::shared_ptr<IStateContext> node,
 void Demultiplexer::deregisterNode(std::shared_ptr<IStateContext> node) {
 	const char* methodName = "Demultiplexer::deregisterNode(std::shared_ptr<IStateContext>)";
 
-	int fdToRemove = node->getDescriptor();
-
-	logInfo << std::string{methodName} + " node deregistered";
-
-	removeFromFdToEntity(fdToRemove);
-
 	auto it = nodeToFd.find(node);
-	if(it != nodeToFd.end()) {
-		nodeToFd.erase(it);
 
-		if(waiter->ctl(epollFd, EPOLL_CTL_DEL, node->getDescriptor(), nullptr) < 0) {
+	if(it != nodeToFd.end()) {
+
+		if(waiter->ctl(epollFd, EPOLL_CTL_DEL, it->second, nullptr) < 0) {
 			logError << std::string{methodName} + " failed: epoll_ctl(EPOLL_CTL_DEL) failed";
 		}
 
+		removeFromFdToEntity(it->second);
+
+		logInfo << std::string{methodName} + " node deregistered, fd=" + 
+			std::to_string(it->second);
+
+		nodeToFd.erase(it);
+		logInfo << std::string{methodName} + " node deregistered";
 	} else {
 		logError << std::string{methodName} + " failed to erase node with fd " + 
 			std::to_string(node->getDescriptor());
@@ -125,9 +137,10 @@ void Demultiplexer::removeFromFdToEntity(int fdToRemove) {
 
 	if(iter != fdToEntity.end()) 
 		fdToEntity.erase(iter);
-	else 
+	else {
 		logError << std::string{methodName} + " failed to erase node with fd " + 
 			std::to_string(fdToRemove);
+	}
 
 	return;
 }

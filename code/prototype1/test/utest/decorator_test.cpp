@@ -43,7 +43,7 @@ TEST_F(QosTest, MessageExhchangeTest) {
 
 	EXPECT_NE(connection->getDescriptor(), -1);
 
-	auto status = connection->send("dupa!");
+	auto status = connection->send("hello!");
 
 	EXPECT_EQ(status, IConnection::Status::SUCCESS);
 

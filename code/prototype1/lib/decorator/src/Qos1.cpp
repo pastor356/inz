@@ -137,3 +137,15 @@ void Qos1::retry(uint16_t packetId) const {
 
 	return;
 }
+
+Qos1::~Qos1() {
+    if (!timer) {
+        return;
+    }
+
+    for (const auto& [packetId, pending] : pendingMessages) {
+        timer->cancelTimer(pending.timerId);
+    }
+
+    pendingMessages.clear();
+}

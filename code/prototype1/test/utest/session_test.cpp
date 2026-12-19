@@ -21,7 +21,6 @@ TEST_F(SessionTest, InitState) {
 					SetArgReferee<0>(packet), 
 					Return(IConnection::Status::SUCCESS)));
 
-
 	Packet incoming;
 	auto status = state->recv(incoming, 0);
 

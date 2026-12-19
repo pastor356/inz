@@ -28,9 +28,16 @@ void sigint(int signo) {
 	if(signo == SIGINT) reactor->quit();
 }
 
-int main() {
+int main(int argc, char* argv[]) {
 	enableLogger();
 	configureLogger("BROKER");
+
+	if(argc < 2) {
+		std::cout << "broker usage: ./prototype address" << std::endl;
+		return(1);
+	}
+
+	std::string addr{argv[1]};
 
 	sigset_t sigset;
 	sigfillset(&sigset);
@@ -48,7 +55,7 @@ int main() {
 
 	Resolver resolver;
 	std::unique_ptr<ISocket> tcpSocket = std::make_unique<TcpSocket>(
-			resolver.resolve("192.168.0.228", "4242", 
+			resolver.resolve(addr, "4242", 
 				SocketParams{AF_INET, SOCK_STREAM, SockRole::SERV, true}));
 
 	tcpSocket->bind();
