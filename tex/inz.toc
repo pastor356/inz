@@ -1,31 +1,34 @@
 \selectlanguage *{polish}
-\contentsline {section}{\numberline {1}Motywacja i cele pracy}{4}{}%
-\contentsline {section}{\numberline {2}Przegląd technologii IoT oraz analiza współczesnych rozwiązań}{6}{}%
-\contentsline {subsection}{\numberline {2.1}Architektura publikacja-subskrypcja}{6}{}%
-\contentsline {subsection}{\numberline {2.2}Przegląd protokołów komunikacyjnych w IoT do zastosowań w elektromobilności}{8}{}%
-\contentsline {subsection}{\numberline {2.3}Idea projektowanego systemu telemetrycznego}{9}{}%
-\contentsline {subsubsection}{\numberline {2.3.1}Źródło danych}{10}{}%
-\contentsline {subsubsection}{\numberline {2.3.2}Broker i protokół komunikacyjny}{10}{}%
-\contentsline {subsubsection}{\numberline {2.3.3}Odbiorca danych -- zewnętrzna aplikacja}{11}{}%
-\contentsline {subsection}{\numberline {2.4}Wymagania projektowe wobec systemu telemetrycznego V2H}{11}{}%
+\contentsline {section}{Spis skrótów i oznaczeń}{3}{}%
+\contentsline {section}{Wstęp}{5}{}%
+\contentsline {section}{\numberline {1}Motywacja i cele pracy}{6}{}%
+\contentsline {section}{\numberline {2}Przegląd technologii IoT oraz analiza współczesnych rozwiązań}{7}{}%
+\contentsline {subsection}{\numberline {2.1}Architektura publikacja-subskrypcja}{7}{}%
+\contentsline {subsection}{\numberline {2.2}Przegląd protokołów komunikacyjnych w IoT do zastosowań w elektromobilności}{9}{}%
+\contentsline {subsection}{\numberline {2.3}Idea projektowanego systemu telemetrycznego}{10}{}%
+\contentsline {subsubsection}{\numberline {2.3.1}Źródło danych}{11}{}%
+\contentsline {subsubsection}{\numberline {2.3.2}Broker i protokół komunikacyjny}{11}{}%
+\contentsline {subsubsection}{\numberline {2.3.3}Odbiorca danych -- zewnętrzna aplikacja}{12}{}%
+\contentsline {subsection}{\numberline {2.4}Wymagania projektowe wobec systemu telemetrycznego V2H}{12}{}%
 \contentsline {section}{\numberline {3}Projekt systemu}{18}{}%
 \contentsline {subsection}{\numberline {3.1}Broker}{18}{}%
 \contentsline {subsubsection}{\numberline {3.1.1}Warstwa transportowa}{19}{}%
 \contentsline {subsubsection}{\numberline {3.1.2}Nadzorowanie połączenia}{19}{}%
 \contentsline {subsubsection}{\numberline {3.1.3}Warstwa sesji}{22}{}%
-\contentsline {subsubsection}{\numberline {3.1.4}Przedstawienie węzła w systemie}{24}{}%
+\contentsline {subsubsection}{\numberline {3.1.4}Przedstawienie węzła w systemie}{25}{}%
 \contentsline {subsubsection}{\numberline {3.1.5}Warstwa dystrybucji danych}{25}{}%
-\contentsline {subsection}{\numberline {3.2}Aplikacja klienta}{25}{}%
-\contentsline {subsection}{\numberline {3.3}Płytka obwodu drukowanego}{26}{}%
-\contentsline {section}{\numberline {4}Implementacja protokołu oraz brokera}{28}{}%
-\contentsline {subsection}{\numberline {4.1}Warstwa transportowa}{28}{}%
-\contentsline {subsection}{\numberline {4.2}Warstwa nadzorowania połączenia}{33}{}%
-\contentsline {subsection}{\numberline {4.3}Warstwa sesji}{37}{}%
-\contentsline {subsection}{\numberline {4.4}Przedstawienie węzła w systemie}{41}{}%
-\contentsline {subsection}{\numberline {4.5}Warstwa dystrybucji danych}{42}{}%
-\contentsline {subsection}{\numberline {4.6}Aplikacja konsumenta}{46}{}%
-\contentsline {subsection}{\numberline {4.7}Węzeł, produkujący dane}{49}{}%
-\contentsline {section}{\numberline {5}Pomiary i testy systemu}{51}{}%
-\contentsline {subsection}{\numberline {5.1}Testy jednostkowe}{51}{}%
-\contentsline {subsection}{\numberline {5.2}Test wydajnościowy}{51}{}%
-\contentsline {section}{\numberline {6}Aneks}{55}{}%
+\contentsline {subsection}{\numberline {3.2}Aplikacja klienta}{26}{}%
+\contentsline {subsection}{\numberline {3.3}Płytka obwodu drukowanego}{27}{}%
+\contentsline {section}{\numberline {4}Implementacja protokołu oraz brokera}{29}{}%
+\contentsline {subsection}{\numberline {4.1}Warstwa transportowa}{29}{}%
+\contentsline {subsection}{\numberline {4.2}Warstwa nadzorowania połączenia}{35}{}%
+\contentsline {subsection}{\numberline {4.3}Warstwa sesji}{39}{}%
+\contentsline {subsection}{\numberline {4.4}Przedstawienie węzła w systemie}{44}{}%
+\contentsline {subsection}{\numberline {4.5}Warstwa dystrybucji danych}{45}{}%
+\contentsline {subsection}{\numberline {4.6}Aplikacja konsumenta}{51}{}%
+\contentsline {subsection}{\numberline {4.7}Węzeł produkujący dane}{54}{}%
+\contentsline {section}{\numberline {5}Pomiary i testy systemu}{56}{}%
+\contentsline {subsection}{\numberline {5.1}Testy jednostkowe oraz integracyjne}{56}{}%
+\contentsline {subsection}{\numberline {5.2}Test wydajnościowy}{57}{}%
+\contentsline {subsection}{\numberline {5.3}Uruchomienie platformy telemetrycznej}{58}{}%
+\contentsline {section}{Aneks}{62}{}%
