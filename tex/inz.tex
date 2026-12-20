@@ -91,41 +91,43 @@
 	\textbf{PROFINET} & \textit{Process Field Network} -- przemysłowa sieć obiektowa oparta na standardzie Ethernet \\[4pt]
 	\textbf{Pub/Sub} & \textit{Publish--Subscribe} -- wzorzec architektoniczny publikacja--subskrypcja \\[4pt]
 	\textbf{QoS} & \textit{Quality of Service} -- jakość usług zapewniana przez protokół \\[4pt]
-	\textbf{QUIC} & \textit{Quick UDP Internet Connections} -- nowoczesny protokół warstwy transportowej oparty na UDP, zapewniający szyfrowanie i niskie opóźnienia \\[4pt]
-	\textbf{RAII} & \textit{Resource Acquisition Is Initialization} -- wzorzec projektowt do zarządzania zasobami w języku C++ wiążący czas życia zasobu z czasem życia obiektu \\[4pt]
+	\textbf{QUIC} & \textit{Quick UDP Internet Connections} -- nowoczesny protokół warstwy transportowej bazujący na UDP, zapewniający szyfrowanie i niewielkie opóźnienia \\[4pt]
+	\textbf{RAII} & \textit{Resource Acquisition Is Initialization} -- wzorzec projektowt do zarządzania zasobami wiążący czas trwania zasobu z czasem życia obiektu \\[4pt]
 	\textbf{RDBMS} & \textit{Relational Database Management System} -- system zarządzania relacyjną bazą danych \\[4pt]
-	\textbf{SoC} & \textit{State of Charge} -- stan naładowania baterii, jeśli używasz tego znaczenia w rozdziale o EV \\[4pt]
+	\textbf{SoC} & \textit{State of Charge} -- stan naładowania baterii\\[4pt]
 	\textbf{TCP} & \textit{Transmission Control Protocol} -- połączeniowy protokół warstwy transportowej zapewniający niezawodną transmisję strumieniową \\[4pt]
 	\textbf{TLS} & \textit{Transport Layer Security} -- protokół kryptograficzny zapewniający poufność i integralność komunikacji sieciowej \\[4pt]
-	\textbf{UDP} & \textit{User Datagram Protocol} -- bezpołączeniowy protokół warstwy transportowej oparty na przesyłaniu datagramów \\[4pt]
-	\textbf{UML} & \textit{Unified Modeling Language} -- zunifikowany język modelowania systemów \\[4pt]
+	\textbf{UDP} & \textit{User Datagram Protocol} -- bezpołączeniowy protokół warstwy transportowej bazujący przesyłaniu datagramów \\[4pt]
+	\textbf{UML} & \textit{Unified Modeling Language} -- zunifikowany język modelowania  \\[4pt]
 	\textbf{URL} & \textit{Uniform Resource Locator} -- ujednolicony lokalizator zasobów sieciowych \\[4pt]
-	\textbf{V2H} & \textit{Vehicle-to-Home} -- technologia dwukierunkowego przesyłu energii między pojazdem elektrycznym a instalacją domową \\
+	\textbf{V2H} & \textit{Vehicle-to-Home} -- technologia do wymiany energią oraz danymi między samochodem elektrycznym a instalacją domową \\
 \end{longtable}
 	\newpage
 	\def\intro{Wstęp}
 	\section*{\intro}
 	\addcontentsline{toc}{section}{\intro}
 	
-	Współczesne systemy Internetu Rzeczy (ang. \textit{internet of things}, IoT) znajdują coraz szersze zastosowanie w automatyce budynkowej oraz infrastrukturze ładowania pojazdów elektrycznych. Efektywne zarządzanie przepływem energii i diagnostyka urządzeń w takich środowiskach opierają się na rozproszonych sieciach sensorycznych, które w czasie rzeczywistym gromadzą i przesyłają dane pomiarowe do centralnych systemów nadzoru.
+	Współczesne systemy Internetu Rzeczy (ang. \textit{Internet of Things}, IoT) znajdują coraz szersze zastosowanie w automatyce budynkowej oraz infrastrukturze ładowania pojazdów elektrycznych. Efektywne zarządzanie przepływem energii i diagnostyka urządzeń w takich środowiskach bazują na rozproszonych sieciach sensorycznych, które w czasie rzeczywistym gromadzą i przesyłają dane pomiarowe do centralnych systemów nadzoru.
 	
-	Wobec protokołów komunikacyjnych działających w sieciach sensorycznych z udziałem pojazdów elektrycznych stawia się wysokie wymagania w zakresie niezawodności oraz bezpieczeństwa transmisji danych, ponieważ architektura V2H (\textit{vehicle-to-home}) stanowi szczególny przypadek komunikacji V2I (\textit{vehicle-to-infrastructure}).
+	Wobec protokołów komunikacyjnych, działających w sieciach sensorycznych z udziałem pojazdów elektrycznych, stawia się wysokie wymagania w zakresie niezawodności oraz bezpieczeństwa transmisji danych, ponieważ układ pojazd-dom (ang. \textit{vehicle-to-home}, V2H) stanowi szczególny przypadek komunikacji w układzie pojazd-infrastruktura  (ang. \textit{vehicle-to-infrastructure}, V2I).
 	
-	Celem pracy jest wykazanie użyteczności architektury publikacja-subskrypcja w sieciach sensorycznych, zaprojektowanie protokołu komunikacyjnego, w którym dostęp do poszczególnych tematów jest ograniczony za pomocą hasła (sekretu), implementacja pionowego prototypu brokera oraz uruchomienie platformy telemetrycznej, w której rolę producenta danych pełni płytka drukowana z czujnikami, a konsumenta -- aplikacja użytkownika. W celu weryfikacji wymagań przeprowadzono testy jednostkowe, integracyjne oraz wydajnościowe. 
+
+	Broker w systemie telemetrycznym został zaimplementowany w języku C++ i uruchomiony na komputerze jednopłytkowym Raspberry Pi 4B w systemie operacyjnym GNU/Linux. Dodatkowo zastosowano relacyjną bazę danych, korzystając z systemu SQLite, do przechowywania danych dostępowych węzłów oraz bazę InfluxDB w aplikacji użytkownika, służącą do gromadzenia wyników pomiarów odebranych od brokera.	
 	
-	Broker w systemie telemetrycznym został zaimplementowany w języku C++ i uruchomiony na komputerze jednopłytkowym Raspberry Pi 4B w systemie operacyjnym GNU/Linux. Dodatkowo zastosowano bazę danych SQLite do przechowywania danych dostępowych węzłów oraz bazę InfluxDB w aplikacji użytkownika, służącą do gromadzenia wyników pomiarów odebranych od brokera.	
-	
-	Praca została podzielona na pięć rozdziałów. W rozdziale pierwszym przedstawiono motywację do zaprojektowania nowego protokołu; w rozdziale drugim zawarto przegląd literatury oraz ideę projektowanego systemu telemetrycznego; w rozdziale trzecim zaprezentowano projekt protokołu komunikacyjnego oraz węzłów sieci telemetrycznej; w rozdziale czwartym omówiono wybrane elementy implementacji brokera oraz węzłów; rozdział piąty opisuje przeprowadzone testy oraz uruchomienie platformy telemetrycznej.
+	Praca została podzielona na pięć rozdziałów. W rozdziale pierwszym przedstawiono motywację do zaprojektowania nowego protokołu i sformułowano cele projektowe; w rozdziale drugim scharakteryzowano projektowany system telemetryczny; w rozdziale trzecim zaprezentowano projekt protokołu komunikacyjnego oraz węzłów sieci telemetrycznej; w rozdziale czwartym omówiono wybrane elementy implementacji brokera oraz węzłów; rozdział piąty opisuje przeprowadzone testy oraz uruchomienie platformy telemetrycznej. Wnioski końcowe z uzyskanych wyników zawarte są w podsumowaniu pracy.
 	
 	\newpage
-	\section{Motywacja i cele pracy}
+	\section{Motywacja i cele pracy} \label{cele}
 	Współczesne pojazdy elektryczne wyposażone są w rozbudowane układy sensoryczne monitorujące zarówno otoczenie i bezpieczeństwo jazdy:
 	lidary, radary, kamery,	przeciwblokujący układ hamulcowy (ang. \textit{anti-lock braking system}, ABS) i system elektronicznej stabilizacji jazdy (ang. \textit{electronic stability program}, ESP); 
 	jak i kluczowe parametry napędu, takie jak natężenie prądu uzwojeń czy prędkość obrotowa silnika. Pozyskiwane dane telemetryczne są~niezbędne nie tylko w bieżącej eksploatacji, lecz także na~etapie projektowania i diagnostyki — pozwalają na~dobór nastaw regulatorów, analizę procesów starzeniowych oraz ocenę zachowania podzespołów w skrajnych warunkach, bez konieczności stosowania kosztownych badań inwazyjnych.
 	
-Same wyniki pomiarów wymagają mechanizmu dystrybucji do odbiorców końcowych, co wymusza budowę sieci sensorycznej. Jej centralnym elementem jest broker pośredniczący w wymianie danych między producentami a konsumentami, które zazwyczaj komunikują się bezprzewodowo zgodnie z normą ISO/IEC~7498-1.
+	Same wyniki pomiarów wymagają mechanizmu dystrybucji do odbiorców końcowych, co wymusza budowę sieci sensorycznej. Jej centralnym elementem jest broker pośredniczący w wymianie danych między producentami a konsumentami, które zazwyczaj komunikują się bezprzewodowo zgodnie z normą ISO/IEC~7498-1.
 
 	Motywacją do podjęcia tematu jest brak protokołów komunikacyjnych, które byłyby jednocześnie bezpieczne, wydajne oraz łatwe do wdrożenia. Celem pracy jest wykazanie praktycznego zastosowania zaprojektowanego protokołu oraz uruchomienie platformy telemetrycznej dystrybucji danych w systemie pojazd–dom (ang. \textit{Vehicle-to-Home}, V2H). W ramach pracy przewidziano również przeprowadzenie testów wydajnościowych aplikacji brokera z wykorzystaniem węzłów wirtualnych, które posłużą do jego obciążenia i weryfikacji poprawności działania protokołu. 
+	
+	% TODO: przeczytać 
+	Celem pracy jest wykazanie użyteczności architektury publikacja-subskrypcja w sieciach sensorycznych, zaprojektowanie protokołu komunikacyjnego, w którym dostęp do poszczególnych tematów jest ograniczony za pomocą hasła (sekretu), implementacja pionowego prototypu brokera oraz uruchomienie platformy telemetrycznej, w której rolę producenta danych pełni płytka drukowana z czujnikami, a konsumenta -- aplikacja użytkownika. W celu weryfikacji wymagań przewidziano testy jednostkowe, integracyjne oraz wydajnościowe. 
 	
 	Rysunek~\ref{gemini} ilustruje przykładowy system V2H, w którym dane telemetryczne z pojazdu elektrycznego trafiają przez platformę pośredniczącą (brokera) do aplikacji klienckich, wspierając dwukierunkowe zarządzanie energią między pojazdem, instalacją domową a siecią elektroenergetyczną. 
 	
@@ -133,7 +135,7 @@ Same wyniki pomiarów wymagają mechanizmu dystrybucji do odbiorców końcowych,
 	
 	\begin{figure}[H]
 		\centering
-		\includegraphics[width=0.6\linewidth]{intro/gemini_img}
+		\includegraphics[width=0.8\linewidth]{intro/gemini_img}
 		\caption{Schemat ideowy platformy telemetrycznej [wygenerowano za pomocą Google Gemini]}
 		\label{gemini}
 	\end{figure}
@@ -462,7 +464,7 @@ Same wyniki pomiarów wymagają mechanizmu dystrybucji do odbiorców końcowych,
 	
 	
 	\newpage
-	\section{Projekt systemu}
+	\section{Projekt systemu} \label{projekt_sys}
 	
 	
 
@@ -1309,7 +1311,7 @@ void Reactor::run() {
 	
 
 	
-	\subsection{Aplikacja konsumenta} 
+	\subsection{Aplikacja konsumenta} \label{cons_app}
 	
 	Aplikacja konsumenta (por. rozd. \ref{cons_proj}) dodaje wyniki pomiarów do bazy danych, wykorzystując wzorzec Aktywna kolejka~\cite{posa}, który pozwala rozdzielić wywołanie od wykonania metody. Motywacją stosowania jest ten fakt, że tematów, na które subskrybuje się aplikacja jest potencjalnie dużo (patrz początek rozd. \ref{impl_prot_brok}). Każde zapytanie o dodanie wyniku pomiaru blokuje proces, co uniemożliwia odebranie wyników pomiarów od brokera i dodanie ich do bazy danych. Dlatego aplikacja planuje wywołanie metody \code{ClientDatabaseAccessor::append()} za pomocą klasy \code{AppendRequest}, realizującej interfejs \code{MethodRequest}, w głównym wątku, a faktyczne wykonanie się odbywa wewnątrz wątku, utworzonego przez konstruktor klasy \mbox{\code{Scheduler}}. Diagram klas zaprezentowano na rysunku \ref{activequeue}.
 	
@@ -1378,16 +1380,18 @@ public:
 	\end{figure}
 	
 	
-	\subsection{Węzeł produkujący dane}
+	\subsection{Węzeł produkujący dane} \label{pcb_reeel}
 
-	Role producenta w systemie telemetrycznym pełni płytka obwodu drukowanego (rysunek \ref{pcb_real}) z czujnikami (por. rozdział \ref{pcbproj}). 
-	Podczas inicjalizacji czujników moduł ESP32-S3 przy zapytaniu do czujników pod ich adresemi na magistrali $\text{I}^2\text{C}$ nie dostawał odpowiedzi. Próbowano obniżyć częstotliwość komunikacji z 400~kHz do 40~kHz, co nie poprawiło sytuacji. Hipotetycznie sygnały na ścieżkach \code{SDA} oraz \code{SCL} wzajemnie się zakłucają, co prowadzi do zmiany wartości bitów przesyłanych na magistralę. Na analizatorze logicznym widoczne (rysunek \ref{noise}) są niepożądane impulsy, wynikające najprawdopodobniej z zakłóceń na liniach sygnałowych. 
+	Rolę producenta w systemie telemetrycznym pełni płytka obwodu drukowanego (rysunek~\ref{pcb_real}) z czujnikami (por. rozdział \ref{pcbproj}). 
+	Podczas inicjalizacji czujników, moduł ESP32-S3 nie dostawał odpowiedzi pod ich adresemi na magistrali $\text{I}^2\text{C}$. Obniżenie częstotliwości taktowania magistrali z 400~kHz do 40~kHz nie poprawiło sytuacji. Przypuszczalnie sygnały na ścieżkach \code{SDA} oraz \code{SCL} wzajemnie się zakłócają na odcinku prowadzącym do czujników (zjawisko to nie było widoczne na wyprowadzeniach pomiarowych analizatora logicznego), co prowadzi do zniekształcenia wartości bitów, przesyłanych przez magistralę. Na analizatorze logicznym widoczna jest próba przesłania danych do czujnika LIS2DW12 (rysunek \ref{noise}), oraz brak odpowiedzi od czujnika (ang. \textit{not acknowledge}, NAK). 
+	
+	Do pinu \code{GPIO0} mikrokontrolera podłączono jedno z wyprowadzeń czujnika BNO055. Gdy podczas resetu na tym pinie panuje stan niski (GND), mikrokontroler przechodzi w tryb programowania (ang.~\textit{download mode}) i oczekuje na przesłanie oprogramowania układowego przez interfejs UART, na skutek czego przy zamontowanym czujniku BNO055 na płytce właściwy program użytkownika nie zostaje uruchomiony.
 	
 	
 	\begin{figure}[H]
 		\centering
 		\includegraphics[width=0.9\linewidth]{impl/logic1}
-		\caption{Szum na magistrali $\text{I}^2\text{C}$}
+		\caption{Próba inicjalizacji akcelerometra (z adresem \code{0x19}) na magistrali $\text{I}^2\text{C}$}
 		\label{noise}
 	\end{figure}
 	
@@ -1407,7 +1411,7 @@ public:
 	
 	
 	\newpage
-	\section{Pomiary i testy systemu}
+	\section{Testy systemu} \label{tests}
 	
 	
 	
@@ -1415,25 +1419,25 @@ public:
 	\subsection{Testy jednostkowe oraz integracyjne}
 	
 	
-	Testy jednostkowe oraz integracyjne przeprowadzono za pomocą bibliotek \code{gtest} oraz \code{gmock}. Na potrzeby testów zaimplementowano klasę \code{ConnectionMock} służącej do podmiany klasy realizującej intefejs \code{IConnection} (listing \ref{iconnection}), żeby zimitować logikę wysłania pakietów. Klasa \code{PollMock} realizuje interfejs \code{IPoll} (listing \ref{ipoll}) i służy do imitacji detekcji zdarzenia na połączeniach sieciowych. Zestaw testów z wyjaśnieniami przedstawiono w tabeli \ref{testtable}. 
+	Testy jednostkowe oraz integracyjne wdrożono z wykorzystaniem bibliotek \code{gtest} oraz \code{gmock}. Na potrzeby testów zaimplementowano klasę \code{ConnectionMock}, realizującą intefejs \code{IConnection} (listing \ref{iconnection}), żeby zasymulpować logikę wysłania pakietów. Klasa \code{PollMock} realizuje interfejs \code{IPoll} (listing \ref{ipoll}) i służy do~symulacji detekcji zdarzenia na~połączeniach sieciowych. Zestaw testów z objaśnieniami przedstawiono w tabeli \ref{testtable}. 
 	
 \begin{table}[H]
 	\centering
-	\caption{Lista testów wraz ze scenariuszami testowymi}
+	\caption{Lista testów wraz z opisami scenariuszy testowych}
 	\label{testtable} 
 	
 	\begin{tabular}{|l|p{8cm}|}
 		\hline
 		\textbf{Nazwa testu} & \textbf{Scenariusz testowy} \\ \hline \hline 
-		\code{QosMockTest.PendingMsgTest_OnSend} & Weryfikacja, czy po wysłaniu pakietu jego stan został dodany do mapy \code{pendingMessages}. \\ \hline
-		\code{QosMockTest.PendingMsgTest_Puback} & Sprawdzenie, czy po otrzymaniu pakietu \code{PubAck} mapa \code{pendingMessages} jest pusta. \\ \hline 
-		\code{SessionTest.InitState} & Weryfikacja poprawności odebrania pakietu w stanie początkowym (\code{InitState}). \\ \hline 
-		\code{SessionTest.HandshakePacketHandling} & Sprawdzenie sekwencji przejścia sesji ze stanu \code{InitState} do stanu \code{Session}. \\ \hline 
-		\code{SessionTest.TransitionToSession} & Weryfikacja, czy przy przejściu do stanu \code{Session} w rejestrze sesji pojawił się wpis z danymi dostępowymi węzła. \\ \hline 
-		\code{SessionTest.TransitionToTerminated} & Sprawdzenie przejścia sesji do stanu \code{TerminatedState}. \\ \hline 
-		\code{SessionTest.TransitionInitToSession} & Weryfikacja, czy przy przejściu sesji do stanu \code{Session} utworzono odpowiedni wpis w bazie danych. \\ \hline 
-		\code{ReactorUTest.InitTest} & Sprawdzenie, czy za pośrednictwem klasy \code{Reactor} możliwe jest zaakceptowanie połączenia węzła. \\ \hline 
-		\code{ReactorUTest.InitSequenceTest} & Weryfikacja sekwencji inicjalizacji węzła przeprowadzonej za pośrednictwem klasy \code{Reactor}. \\ \hline 
+		\code{QosMockTest.PendingMsgTest_OnSend} & Weryfikacja, czy po wysłaniu pakietu jego stan został dodany do mapy \code{pendingMessages} \\ \hline
+		\code{QosMockTest.PendingMsgTest_Puback} & Sprawdzenie, czy po otrzymaniu pakietu \code{PubAck} mapa \code{pendingMessages} jest pusta \\ \hline 
+		\code{SessionTest.InitState} & Weryfikacja poprawności odebrania pakietu w stanie początkowym (\code{InitState}) \\ \hline 
+		\code{SessionTest.HandshakePacketHandling} & Sprawdzenie sekwencji przejścia sesji ze stanu \code{InitState} do stanu \code{Session} \\ \hline 
+		\code{SessionTest.TransitionToSession} & Weryfikacja, czy przy przejściu do stanu \code{Session} w rejestrze sesji pojawił się wpis z danymi dostępowymi węzła \\ \hline 
+		\code{SessionTest.TransitionToTerminated} & Sprawdzenie przejścia sesji do stanu \code{TerminatedState} \\ \hline 
+		\code{SessionTest.TransitionInitToSession} & Weryfikacja, czy przy przejściu sesji do stanu \code{Session} utworzono odpowiedni wpis w bazie danych \\ \hline 
+		\code{ReactorUTest.InitTest} & Sprawdzenie, czy za pośrednictwem klasy \code{Reactor} możliwe jest zaakceptowanie połączenia węzła \\ \hline 
+		\code{ReactorUTest.InitSequenceTest} & Weryfikacja sekwencji inicjalizacji węzła przeprowadzonej za pośrednictwem klasy \code{Reactor} \\ \hline 
 	\end{tabular}
 \end{table}
 	
@@ -1442,7 +1446,7 @@ public:
 	
 	\subsection{Test wydajnościowy}
 	
-		W celu weryfikacji wymagania NFR4 (tab.~\ref{nfr_broker}) przeprowadzono test obciążeniowy. W jego ramach producent publikuje w określonym temacie znacznik czasu wygenerowany tuż przed wysłaniem pakietu (za pomocą funkcji \mbox{\code{std::chrono::system_clock::now()}}). Konsument po odebraniu wiadomości od brokera rejestruje lokalny znacznik czasu i oblicza różnicę względem wartości odczytanej z pakietu, co pozwala na ocenę opóźnienia w dystrybucji danych. Dodatkowym celem eksperymentu było wyznaczenie zależności tego opóźnienia od liczby aktywnych węzłów w systemie -- podczas pomiarów połowa z nich pełniła rolę producentów, a druga połowa konsumentów. W celu automatyzacji uruchamiania wielu węzłów zaimplementowano skrypty w języku Python, które przekazują niezbędne argumenty do plików binarnych realizujących role konsumentów oraz producentów. Funkcjonalność, oferowaną przez jeden ze skryptów, przedstawiono na listingu \ref{loadtest_scr}. Wyniki testu (rysunek \ref{loadtest}) są zgodne z oczekiwaniami: czas przetwarzania jest proporcjonalny do wzrostu liczby węzłów w sieci. Broker spełnia wymaganie NFR4 dla mniej niż dwustu węzłów jednocześnie publikujących wiadomości.
+		W celu weryfikacji wymagania NFR4 (tab.~\ref{nfr_broker}) przeprowadzono test obciążeniowy, w ramach którego producent publikuje w określonym temacie znacznik czasu wygenerowany tuż przed wysłaniem pakietu (za pomocą funkcji \mbox{\code{std::chrono::system_clock::now()}}). Konsument po~odebraniu wiadomości od brokera rejestruje aktualny znacznik czasu i oblicza różnicę względem wartości odczytanej z pakietu, co pozwala na ocenę opóźnienia w dystrybucji danych. Dodatkowym celem eksperymentu było wyznaczenie zależności tego opóźnienia od liczby aktywnych węzłów w systemie -- podczas pomiarów połowa z nich pełniła rolę producentów, a druga połowa konsumentów. W celu automatyzacji uruchamiania wielu węzłów zaimplementowano skrypty w języku Python, które przekazują niezbędne argumenty do plików binarnych realizujących role konsumentów oraz producentów. Funkcjonalność, oferowaną przez jeden ze skryptów, przedstawiono na listingu \ref{loadtest_scr}. Wyniki testu (rysunek \ref{loadtest}) są zgodne z oczekiwaniami: czas przetwarzania rośnie wraz ze wzrostem liczby węzłów. Broker spełnia wymaganie NFR4 dla mniej niż dwustu węzłów jednocześnie znajdujących się w sieci sensorycznej.
 	
 	\begin{lstlisting}[caption={Funkcjonalność skryptu do automatyzacji testu wydajności},label=loadtest_scr] 
 load_test.py [-h] [--topic TOPIC] [--start-port START_PORT] [--bin BIN] count
@@ -1456,55 +1460,57 @@ load_test.py: error: the following arguments are required: count
 		\label{loadtest}
 	\end{figure}
 	
-	\subsection{Uruchomienie platformy telemetrycznej}
+	\subsection{Uruchomienie platformy telemetrycznej} \label{uruchomienie}
 	
-	Role producenta w uruchomionej platformie pełni układ z rysunku \ref{poorsys}, publikujący dane o temperaturze oraz wilgotności z czujnika AHT20. Broker został uruchomiony na komputerze jednopłytkowym Rasbperry Pi 4B z systemem operacyjnym GNU/Linux. Wykresy publikowanych wielkości z systemu Grafana zaprezentowano na rysunku \ref{grafana-scr}.
+	Rolę producenta w uruchomionej platformie pełni układ składający się z modułu komunikacyjnego oraz czujnika AHT20 (rysunek \ref{poorsys}), publikujący dane o temperaturze oraz wilgotności z czujnika AHT20. Broker został uruchomiony na komputerze jednopłytkowym Rasbperry Pi 4B z systemem operacyjnym GNU/Linux. Wykresy publikowanych wielkości z systemu Grafana zaprezentowano na rysunku \ref{grafana-scr}. 
+	
+	
+		
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.8\linewidth]{impl/grafana-seput}
+		\caption{Układ wykorzystany do testu} 
+		\label{poorsys}
+	\end{figure}
+	
 	
 	\begin{figure}[H]
 		\centering
 		\includegraphics[width=1\linewidth]{grafana-scr}
-		\caption{Zrzut ekranu z systemu Grafana. Aplikacja zasubskrybowała się na dwa tematy "Humidity" i "Temperature"}
+		\caption{Widok z systemu Grafana. Aplikacja klienta zasubskrybowała się na dwa tematy: "Humidity" i "Temperature". Oś pozioma oznacza czas opublikowanej wiadomości, natomiast oś pionowa przedstawia wartość wyniku pomiaru}
 		\label{grafana-scr} 
-	\end{figure}
-	
-	
-	
-	\begin{figure}[H]
-		\centering
-		\includegraphics[width=0.8\linewidth]{impl/grafana-seput}
-		\caption{Układ, wykorzystany do testu} 
-		\label{poorsys}
 	\end{figure}
 	
 	
 	
 	\newpage
 	\section*{Podsumowanie}
-		\addcontentsline{toc}{section}{Podsumowanie}
-	W ramach niniejszej pracy inżynierskiej zaprojektowano autorski protokół komunikacyjny oparty na architekturze publikacja--subskrypcja, w którym dostęp do poszczególnych tematów jest zabezpieczony sekretem. Na bazie specyfikacji zaimplementowano prototyp pionowy brokera w języku C++ działający w środowisku GNU/Linux na komputerze jednopłytkowym Raspberry Pi 4B, wspierany bazą danych SQLite do zarządzania danymi dostępowymi węzłów.
-
-	Użyteczność oraz spełnienie postawionych wymagań funkcjonalnych i niefunkcjonalnych zweryfikowano za pomocą testów jednostkowych, integracyjnych oraz wydajnościowych. Ostatecznym potwierdzeniem działania systemu było uruchomienie kompletnej platformy telemetrycznej, producenta danych z mikrokontrolerem ESP32-S3 i czujnikami w roli producenta danych oraz aplikację użytkownika z bazą InfluxDB w roli konsumenta.
+	\addcontentsline{toc}{section}{Podsumowanie}
 	
-	Na podstawie procesu projektowania, implementacji oraz przeprowadzonych badań sformułowano następujące wnioski i kierunki dalszego rozwoju systemu:
+	W ramach niniejszej pracy inżynierskiej zrealizowano wszystkie cele projektowe wymienione w rozdziale \ref{cele}: zaprojektowano protokół komunikacyjny bazujący na architekturze publikacja--subskrypcja (rozdział~\ref{projekt_sys}), w~którym dostęp do poszczególnych tematów jest zabezpieczony sekretem; na podstawie opracowanej specyfikacji zaimplementowano prototyp pionowy brokera w~języku C++ (rozdział~\ref{impl_prot_brok}), działający w~środowisku GNU/Linux na komputerze jednopłytkowym Raspberry Pi~4B i~wykorzystujący bazę danych SQLite do zarządzania danymi dostępowymi węzłów; użyteczność rozwiązania oraz spełnienie postawionych wymagań funkcjonalnych i~niefunkcjonalnych zweryfikowano za pomocą testów jednostkowych, integracyjnych oraz wydajnościowych (rozdział~\ref{tests}); ostatecznym potwierdzeniem działania systemu było uruchomienie kompletnej platformy telemetrycznej, obejmującej producenta danych z~mikrokontrolerem ESP32-S3 i~czujnikami oraz aplikację użytkownika z~bazą InfluxDB w~roli konsumenta (rozdział~\ref{uruchomienie}).
+
+
+	Na podstawie przeprowadzonych prac implementacyjnych oraz badań sformułowano następujące wnioski i kierunki dalszego rozwoju systemu:
 	\begin{itemize}
-	\item niezbyt trafną decyzją architektoniczną okazało się przeniesienie odpowiedzialności za określanie roli węzła na klasę \code{MonitoredNode} (reprezentującą gotowe do pracy połączenie sieciowe). Takie rozwiązanie prowadzi do sytuacji, w której pojedyncze połączenie sieciowe może pełnić rolę \textit{wyłącznie} konsumenta albo \textit{wyłącznie} producenta w obrębie wielu tematów jednocześnie. Informację o roli węzła powinna przechowywać klasa \code{MessageRouter} -- wówczas jeden obiekt \code{MonitoredNode} mógłby być konsumentem w jednym temacie i producentem w innym;
+	\item błedną decyzją architektoniczną okazało się przeniesienie odpowiedzialności za określanie roli węzła na klasę \code{MonitoredNode} (reprezentującą gotowe do pracy połączenie sieciowe). Takie rozwiązanie prowadzi do sytuacji, w której pojedyncze połączenie sieciowe może pełnić rolę \textit{wyłącznie} konsumenta albo \textit{wyłącznie} producenta w obrębie wielu tematów jednocześnie. Informację o roli węzła powinna przechowywać klasa \code{MessageRouter} -- wówczas jeden obiekt \code{MonitoredNode} mógłby być konsumentem w jednym temacie i producentem w innym;
 
-	\item wzorzec projektowy Dekorator zapewnia liniowe skalowanie zestawu funkcjonalności protokołu, umożliwiając dynamiczną konfigurację stosu usług protokołu w czasie wykonania pod kątem konkretnego węzła;
+	\item wzorzec projektowy Dekorator zapewnia liniowe skalowanie zestawu funkcjonalności protokołu, umożliwiając dynamiczną konfigurację stosu usług protokołu dla konkretnego węzła w czasie wykonania;
 
-	\item maszyna stanów na poziomie sesji stanowi trafny wybór do zarządzania sesją. Ponieważ każdy stan przechowuje wskaźnik na kontekst, sam kontekst nie musi wiedzieć, w jakim stanie aktualnie się znajduje, pełniąc jedynie rolę fasady dla wymiany wiadomości;
+	\item maszyna stanów stanowi trafny wybór do zarządzania sesją; ponieważ każdy stan przechowuje wskaźnik na kontekst, sam kontekst nie musi wiedzieć, w jakim stanie aktualnie się znajduje, pełniąc jedynie rolę fasady dla wymiany wiadomości;
 
-	\item klasa \code{MessageRouter} przechowuje listę tematów w tablicy mieszającej, bez korzystania z bazy danych. W rezultacie lista tematów jest utrzymywana w dwóch miejscach jednocześnie, bez jednego źródła prawdy (ang. \textit{single source of truth}) ani mechanizmu synchronizacji. Przechowywanie listy tematów wyłącznie w bazie danych wymusiłoby jednak wykonywanie zapytań przy przetwarzaniu każdej wiadomości, co wiązałoby się ze stosunkowo dużymi opóźnieniami. Efektywnym rozwiązaniem architektonicznym w tym przypadku byłoby zdjęcie z warstwy sesji odpowiedzialności za subskrypcje oraz wydzielenie dedykowanych żądań (\code{pub}, \code{sub}, \code{unsub}), obsługiwanych bezpośrednio przez klasę \code{MessageRouter};
+	\item klasa \code{MessageRouter} przechowuje listę tematów w tablicy mieszającej, bez korzystania z bazy danych. W rezultacie lista tematów jest utrzymywana w dwóch miejscach jednocześnie, bez jednego źródła prawdy (ang. \textit{single source of truth}) ani mechanizmu synchronizacji. Przechowywanie listy tematów wyłącznie w bazie danych wymusiłoby jednak wykonywanie zapytań przy przetwarzaniu każdej wiadomości, co wiązałoby się ze~stosunkowo dużymi opóźnieniami. Efektywnym rozwiązaniem architektonicznym w tym przypadku byłoby zdjęcie z warstwy sesji odpowiedzialności za subskrypcje oraz wydzielenie dodatkowych poleceń (\code{pub}, \code{sub}, \code{unsub}), obsługiwanych bezpośrednio przez klasę \code{MessageRouter};
 	
 	
 	\item płytka obwodu drukowanego wymaga przeprojektowania. Sygnały na liniach SDA oraz SCL wzajemnie zakłócają się, dlatego w celu zapewnienia poprawnej pracy magistrali $\text{I}^2\text{C}$ warto poprowadzić między nimi ścieżkę ekranującą o potencjale GND, która ograniczy sprzężenie elektromagnetyczne między liniami;
 	
-	\item ponieważ klasa \code{MessageRouter} odpowiada za dystrybucję wiadomości między tematami, w przyszłości można w prosty sposób wprowadzić jej wielowątkową implementację. Rozwiązanie to bazowałoby na puli wątków (ang. \textit{thread pool}), które współbieżnie przetwarzałyby napływające wiadomości \cite{conc}. Doprowadziłoby to do skrócenia czasu obsługi wiadomości (rysunek~\ref{loadtest}) przy wielu połączonych węzłach.
+	\item ponieważ klasa \code{MessageRouter} odpowiada za dystrybucję wiadomości między tematami, w przyszłości można w prosty sposób wprowadzić jej wielowątkową implementację. Rozwiązanie to bazowałoby na puli wątków (ang. \textit{thread pool}), które współbieżnie przetwarzałyby odbierane wiadomości \cite{conc}. Doprowadziłoby to do skrócenia czasu obsługi wiadomości (rysunek~\ref{loadtest}) przy wielu połączonych węzłach.
 	\end{itemize}
 	
+
+	
 	
 
 
-	
 
 
 	\newpage
